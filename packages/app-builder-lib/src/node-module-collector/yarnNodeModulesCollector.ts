@@ -130,9 +130,8 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     const parseTree = async (node: YarnListTree, parentDir: string, isOptionalDependency: boolean): Promise<YarnDependency> => {
       const { name, version } = this.parseNameVersion(node.name)
 
-
+      const json = await readJson(path.join(parentDir, "package.json"))
       const dir = await this.resolveModuleDir({ pkg: name, base: parentDir, isOptionalDependency })
-          const json = await readJson(path.join(parentDir, "package.json"))
 
       const dependencies: Record<string, YarnDependency> = {}
       const optionalDependencies: Record<string, YarnDependency> = {}
@@ -142,8 +141,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
             // skip shadowed dependencies, they're deduped/replaced by another version higher in the tree
             continue
           }
-          const type = this.getDependencyType(name, json)
-          const isOptionalDep = type === "optional"
+          const isOptionalDep = this.getDependencyType(name, json) === "optional"
           const dep = await parseTree(child, dir, isOptionalDep)
           if (isOptionalDep) {
             optionalDependencies[dep.name] = dep

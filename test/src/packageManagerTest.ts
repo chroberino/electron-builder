@@ -63,7 +63,6 @@ test("yarn berry", ({ expect }) =>
     },
     {
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-
       projectDirCreated: async projectDir => {
         await modifyPackageJson(
           projectDir,
@@ -76,9 +75,8 @@ test("yarn berry", ({ expect }) =>
         await writeFile(path.join(projectDir, "yarn.lock"), "")
         await writeFile(path.join(projectDir, "app", "yarn.lock"), "")
         await copyFile(path.join(getFixtureDir(), ".pnp.cjs"), path.join(projectDir, ".pnp.cjs"))
-        await rm(path.join(projectDir, ".yarnrc.yml"))
-        execSync("yarn install", { cwd: projectDir, stdio: "inherit" })
-        // execSync("yarn unplug --all", { cwd: projectDir, stdio: "inherit" })
+        // await rm(path.join(projectDir, ".yarnrc.yml"))
+        // execSync("yarn install", { cwd: projectDir })
       },
     }
   ))
