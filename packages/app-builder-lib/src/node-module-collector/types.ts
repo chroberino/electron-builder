@@ -1,7 +1,7 @@
 export type ResolveModuleOptions = {
   pkg: string
   base: string
-  virtualPath?: string
+  virtualPath?: string // e.g. for file: dependencies or symlinked dependencies
   isOptionalDependency?: boolean
 }
 

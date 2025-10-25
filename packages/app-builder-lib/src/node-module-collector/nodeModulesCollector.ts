@@ -107,17 +107,21 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     // Handle file:// or file: style dependencies
     if (virtualPath?.startsWith("file:")) {
       const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
-      const resolvedPath = path.resolve(this.rootDir, "node_modules", filePath) // always resolve from searchRoot
-      const real = await fs.realpath(resolvedPath)
-      return real
+      if (path.isAbsolute(filePath)) {
+        return fs.realpath(filePath)
+      }
+      // always resolve from rootDir as it's configured in `deps` or `overrides` in root package.json
+      const resolvedPath = path.resolve(this.rootDir, "node_modules", filePath)
+      return fs.realpath(resolvedPath)
     }
 
     try {
       let entry: string
       try {
         entry = require.resolve(pkg, { paths: [searchRoot] })
+        entry = path.isAbsolute(entry) ? entry : path.resolve(this.rootDir, "node_modules", entry) // if not absolute, then searchRoot is already package root
       } catch {
-        // for when `main` entrypoint is missing in package.json
+        // for when `main` entrypoint is missing in package.json (apparently that's allowed)
         entry = require.resolve(path.join(pkg, "package.json"), { paths: [searchRoot] })
         entry = path.dirname(entry)
       }
@@ -129,17 +133,14 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     } catch {
       // ignore
     }
-    if (!isOptionalDependency) {
-      log.debug({ pkg, searchRoot, base }, "failed to resolve module path's package.json, falling back to manual node_modules path construction")
-    }
-    const searchPath = path.join(searchRoot, "node_modules", pkg)
     // validate path exists or throw early (we'd rather exit early than have dependencies silently not-found)
+    const searchPath = path.join(searchRoot, "node_modules", pkg)
     try {
       await access(searchPath)
       return searchPath
     } catch (error: any) {
       if (!isOptionalDependency) {
-        log.error({ pkg, searchPath, searchRoot }, "cannot access module path")
+        log.error({ pkg, searchPath, base }, "failed to resolve module path's package.json, even after falling back to manual node_modules path construction")
       } else {
         log.debug({ pkg, searchPath, searchRoot }, "cannot access optionalDependency module path, skipping since it may not be installed")
       }
