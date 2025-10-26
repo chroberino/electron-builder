@@ -36,9 +36,10 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     const tree: ProdDepType = await this.getDependenciesTree(this.installOptions.manager)
     await this.collectAllDependencies(tree) // Parse from the root, as npm list can host and deduplicate across projects in the workspace
     const realTree: ProdDepType = this.getTreeFromWorkspaces(tree)
-    await this.extractProductionDependencyGraph(realTree, "." /*root project name*/)
+    const stubRootName = "."  /*root project name*/
+    await this.extractProductionDependencyGraph(realTree, stubRootName)
 
-    const hoisterResult: HoisterResult = hoist(this.transToHoisterTree(this.productionGraph, "."), { check: true })
+    const hoisterResult: HoisterResult = hoist(this.transToHoisterTree(this.productionGraph, stubRootName), { check: true })
     const nodeModules: NodeModuleInfo[] = await this._getNodeModules(hoisterResult.dependencies)
 
     return nodeModules
@@ -116,16 +117,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     }
 
     try {
-      let entry: string
-      // try {
-      //   entry = require.resolve(pkg, { paths: [searchRoot] })
-      //   entry = path.isAbsolute(entry) ? entry : path.resolve(this.rootDir, "node_modules", entry) // if not absolute, then searchRoot is already package root
-      // } catch {
-        // for when `main` entrypoint is missing in package.json (apparently that's allowed)
-        entry = require.resolve(path.join(pkg, "package.json"), { paths: [searchRoot] })
-        // entry = path.dirname(entry)
-        entry = path.isAbsolute(entry) ? entry : path.resolve(this.rootDir, "node_modules", entry) // if not absolute, then searchRoot is already package root
-      // }
+      const entry = require.resolve(path.join(pkg, "package.json"), { paths: [searchRoot] })
       const realEntry = await fs.realpath(entry)
       const dir = path.dirname(realEntry)
       if (await exists(dir)) {
@@ -158,11 +150,6 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
    * Parse a dependency identifier like "@scope/pkg@1.2.3" or "pkg@1.2.3"
    */
   protected parseNameVersion(identifier: string): { name: string; version: string } {
-    //   const match = identifier.match(/^(@[^/]+\/[^@]+)@(.+)$/) || identifier.match(/^([^@]+)@(.+)$/)
-    //   if (match) {
-    //     return { name: match[1], version: match[2] }
-    //   }
-    //   return { name: identifier, version: "unknown" }
     const lastAt = identifier.lastIndexOf("@")
     if (lastAt <= 0) {
       // fallback for scoped packages or malformed strings
@@ -172,38 +159,6 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     const version = identifier.slice(lastAt + 1)
     return { name, version }
   }
-
-  // protected async collectAllDependencies(tree: ProdDepType) {
-  //   const collect = async (deps: ProdDepType["dependencies"] | ProdDepType["optionalDependencies"] = {}, isOptionalDependency: boolean) => {
-  //     for (const [, value] of Object.entries(deps)) {
-  //       let p: string
-  //       try {
-  //         p = await this.resolveModuleDir({ pkg: value.name, base: value.path, isOptionalDependency })
-  //       } catch (e) {
-  //         if (isOptionalDependency) {
-  //           // ignore. optional dependency may not be installed (we throw in resolveModuleDir in this case)
-  //           continue
-  //         }
-  //         log.error({ pkg: value.name }, "failed to resolve module directory")
-  //         throw e
-  //       }
-  //       const m = {
-  //         ...value,
-  //         path: p,
-  //       }
-  //       const moduleKey = this.moduleKeyGenerator(m)
-  //       if (this.allDependencies.has(moduleKey)) {
-  //         continue
-  //       }
-  //       this.allDependencies.set(moduleKey, m)
-  //       await this.collectAllDependencies(m)
-  //     }
-  //   }
-  //   // Collect regular dependencies
-  //   await collect(tree.dependencies, false)
-  //   // Collect optional dependencies if they exist
-  //   await collect(tree.optionalDependencies, true)
-  // }
 
   private getTreeFromWorkspaces(tree: ProdDepType): ProdDepType {
     if (tree.workspaces && tree.dependencies) {
@@ -215,14 +170,12 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         }
       }
     }
-
     return tree
   }
 
   private transToHoisterTree(obj: DependencyGraph, key: string, nodes: Map<string, HoisterTree> = new Map()): HoisterTree {
     let node = nodes.get(key)
     const { name, version: reference } = this.parseNameVersion(key)
-    // const reference = key.match(/@?[^@]+@?(.+)?/)![1] || ``
     if (!node) {
       node = {
         name,

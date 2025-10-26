@@ -23,9 +23,6 @@ interface YarnListTree {
   children: YarnListTree[]
   // "shadow": true => Dependency is shadowed, replaced/deduped by another version.
   shadow?: boolean
-  // for some reason this is always null though?
-  // https://github.com/yarnpkg/yarn/blob/7cafa512a777048ce0b666080a24e80aae3d66a9/src/cli/commands/list.js#L70
-  hint?: "dev" | "optional" | "extraneous" | "deduped" | "missing" | "peer" | "invalid" | "workspace" | "linked" | "bundled" | "incompatible" | "shadow"
 }
 
 export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependency, YarnDependency> {
@@ -60,7 +57,25 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       throw new Error(`Failed to extract Yarn tree: no "type":"tree" line found in \`yarn list\` output: ${lines}`)
     }
 
-    return this.normalizeTree(parsed, this.rootDir)
+    const workspaceTree = await this.normalizeTree(parsed, this.rootDir)
+
+    const dependencies = workspaceTree.reduce(
+      (acc, cur) => {
+        if (cur.path === this.rootDir) {
+          return acc // skip root project entry
+        }
+        acc[cur.name] = cur
+        return acc
+      },
+      {} as Record<string, YarnDependency>
+    )
+
+    return {
+      name: ".", // root package name stub
+      version: "unknown",
+      path: this.rootDir,
+      dependencies,
+    }
   }
 
   protected async collectAllDependencies(tree: YarnDependency) {
@@ -126,7 +141,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     return "prod" // default to prod if not specified
   }
 
-  private async normalizeTree(data: YarnListTree[], root: string): Promise<YarnDependency> {
+  private async normalizeTree(data: YarnListTree[], root: string): Promise<YarnDependency[]> {
     const parseTree = async (node: YarnListTree, parentDir: string, isOptionalDependency: boolean): Promise<YarnDependency> => {
       const { name, version } = this.parseNameVersion(node.name)
 
@@ -160,26 +175,6 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       }
     }
 
-    const dependencies = (
-      await Promise.all(
-        data.map(async i => {
-          return parseTree(i, root, false)
-        })
-      )
-    ).reduce(
-      (acc, cur) => {
-        const current = cur
-        acc[current.name] = current
-        return acc
-      },
-      {} as Record<string, YarnDependency>
-    )
-
-    return {
-      name: ".", // root package name stub
-      version: "unknown",
-      path: root,
-      dependencies,
-    }
+    return await Promise.all(data.map(i => parseTree(i, root, false)))
   }
 }

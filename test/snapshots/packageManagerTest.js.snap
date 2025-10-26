@@ -536,11 +536,11 @@ exports[`yarn multi-package workspace 2`] = `
 {
   "files": {
     "index.html": {
-      "offset": "24419",
+      "offset": "29181",
       "size": 841,
     },
     "index.js": {
-      "offset": "25260",
+      "offset": "30022",
       "size": 2501,
     },
     "node_modules": {
@@ -550,6 +550,26 @@ exports[`yarn multi-package workspace 2`] = `
             "LICENSE": {
               "offset": "0",
               "size": 1139,
+            },
+            "node_modules": {
+              "files": {
+                "ms": {
+                  "files": {
+                    "index.js": {
+                      "offset": "20109",
+                      "size": 3024,
+                    },
+                    "license.md": {
+                      "offset": "23133",
+                      "size": 1079,
+                    },
+                    "package.json": {
+                      "offset": "24212",
+                      "size": 497,
+                    },
+                  },
+                },
+              },
             },
             "package.json": {
               "offset": "1139",
@@ -577,18 +597,30 @@ exports[`yarn multi-package workspace 2`] = `
             },
           },
         },
+        "foo": {
+          "files": {
+            "index.js": {
+              "offset": "24709",
+              "size": 35,
+            },
+            "package.json": {
+              "offset": "24744",
+              "size": 127,
+            },
+          },
+        },
         "ms": {
           "files": {
             "index.js": {
-              "offset": "20109",
+              "offset": "24871",
               "size": 2764,
             },
             "license.md": {
-              "offset": "22873",
+              "offset": "27635",
               "size": 1077,
             },
             "package.json": {
-              "offset": "23950",
+              "offset": "28712",
               "size": 469,
             },
           },
@@ -596,7 +628,7 @@ exports[`yarn multi-package workspace 2`] = `
       },
     },
     "package.json": {
-      "offset": "27761",
+      "offset": "32523",
       "size": 362,
     },
   },
