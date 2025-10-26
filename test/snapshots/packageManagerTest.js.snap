@@ -296,17 +296,12 @@ exports[`yarn berry 1`] = `
 exports[`yarn berry 2`] = `
 {
   "files": {
-    ".pnp.cjs": {
-      "executable": true,
-      "offset": "24709",
-      "size": 611604,
-    },
     "index.html": {
-      "offset": "636313",
+      "offset": "24709",
       "size": 378,
     },
     "index.js": {
-      "offset": "636691",
+      "offset": "25087",
       "size": 619,
     },
     "node_modules": {
@@ -362,13 +357,13 @@ exports[`yarn berry 2`] = `
       },
     },
     "package.json": {
-      "offset": "637310",
+      "offset": "25706",
       "size": 316,
     },
     "path": {
       "files": {
         "app.asar": {
-          "offset": "637626",
+          "offset": "26022",
           "size": 714,
         },
       },

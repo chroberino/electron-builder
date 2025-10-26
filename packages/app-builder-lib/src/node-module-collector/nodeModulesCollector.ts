@@ -117,14 +117,15 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
     try {
       let entry: string
-      try {
-        entry = require.resolve(pkg, { paths: [searchRoot] })
-        entry = path.isAbsolute(entry) ? entry : path.resolve(this.rootDir, "node_modules", entry) // if not absolute, then searchRoot is already package root
-      } catch {
+      // try {
+      //   entry = require.resolve(pkg, { paths: [searchRoot] })
+      //   entry = path.isAbsolute(entry) ? entry : path.resolve(this.rootDir, "node_modules", entry) // if not absolute, then searchRoot is already package root
+      // } catch {
         // for when `main` entrypoint is missing in package.json (apparently that's allowed)
         entry = require.resolve(path.join(pkg, "package.json"), { paths: [searchRoot] })
-        entry = path.dirname(entry)
-      }
+        // entry = path.dirname(entry)
+        entry = path.isAbsolute(entry) ? entry : path.resolve(this.rootDir, "node_modules", entry) // if not absolute, then searchRoot is already package root
+      // }
       const realEntry = await fs.realpath(entry)
       const dir = path.dirname(realEntry)
       if (await exists(dir)) {
