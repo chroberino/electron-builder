@@ -36,7 +36,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     const tree: ProdDepType = await this.getDependenciesTree(this.installOptions.manager)
     await this.collectAllDependencies(tree) // Parse from the root, as npm list can host and deduplicate across projects in the workspace
     const realTree: ProdDepType = this.getTreeFromWorkspaces(tree)
-    const stubRootName = "."  /*root project name*/
+    const stubRootName = "." /*root project name*/
     await this.extractProductionDependencyGraph(realTree, stubRootName)
 
     const hoisterResult: HoisterResult = hoist(this.transToHoisterTree(this.productionGraph, stubRootName), { check: true })
@@ -116,10 +116,24 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       return fs.realpath(resolvedPath)
     }
 
+    const wonkySearchMethodDueToScopedPackageExports = (pkg: string): string => {
+      const entry = require.resolve(pkg, { paths: [searchRoot] })
+      let dir = path.dirname(entry)
+
+      while (dir !== path.dirname(dir)) {
+        if (fs.existsSync(path.join(dir, "package.json"))) {
+          return dir
+        }
+        dir = path.dirname(dir)
+      }
+
+      throw new Error(`Could not find package root for ${pkg}`)
+    }
+
     try {
-      const entry = require.resolve(path.join(pkg, "package.json"), { paths: [searchRoot] })
+      const entry = wonkySearchMethodDueToScopedPackageExports(pkg)
       const realEntry = await fs.realpath(entry)
-      const dir = path.dirname(realEntry)
+      const dir = realEntry // path.dirname(realEntry)
       if (await exists(dir)) {
         return dir
       }
