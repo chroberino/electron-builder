@@ -65,7 +65,7 @@ test("yarn several workspaces and asarUnpack", ({ expect }) =>
     }
   ))
 
-test.ifLinux("yarn two package.json w/ native module", ({ expect }) =>
+test.ifLinux("yarn two package.json w/ native mac-only module (optional dep)", ({ expect }) =>
   assertPack(
     expect,
     "test-app-two-native-modules",
@@ -223,359 +223,357 @@ test.ifNotWindows("should throw when attempting to package a symlink to a system
   )
 })
 
-describe("isInstallDepsBefore=true", () => {
-  test("yarn workspace for scope name", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-yarn-several-workspace",
-      {
-        targets: linuxDirTarget,
-        projectDir: "packages/test-app",
+test("yarn workspace for scope name", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-yarn-several-workspace",
+    {
+      targets: linuxDirTarget,
+      projectDir: "packages/test-app",
+    },
+    {
+      packageManager: PM.YARN,
+      projectDirCreated: async projectDir => {
+        const subAppDir = path.join(projectDir, "packages", "test-app")
+        return modifyPackageJson(subAppDir, data => {
+          data.name = "@scope/xxx-app"
+          data.dependencies = {
+            "is-odd": "3.0.1",
+          }
+        })
       },
-      {
-        packageManager: PM.YARN,
-        projectDirCreated: async projectDir => {
-          const subAppDir = path.join(projectDir, "packages", "test-app")
-          return modifyPackageJson(subAppDir, data => {
-            data.name = "@scope/xxx-app"
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+
+// https://github.com/electron-userland/electron-builder/issues/8493
+test("pnpm es5-ext without hoisted config", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
             data.dependencies = {
-              "is-odd": "3.0.1",
+              "es5-ext": "0.10.53",
             }
-          })
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
-
-  // https://github.com/electron-userland/electron-builder/issues/8493
-  test("pnpm es5-ext without hoisted config", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+          }),
+        ])
       },
-      {
-        packageManager: PM.PNPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "es5-ext": "0.10.53",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
 
-  test("pnpm optional dependencies", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
-      },
-      {
-        packageManager: PM.PNPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "electron-clear-data": "^1.0.5",
-              }
-              data.optionalDependencies = {
-                debug: "3.1.0",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
-
-  test.ifLinux("pnpm optional dependency not installable on linux", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
-      },
-      {
-        packageManager: PM.PNPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "electron-clear-data": "^1.0.5",
-              }
-              data.optionalDependencies = {
-                "node-mac-permissions": "2.3.0",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    )
-  )
-
-  test("yarn electron-clear-data", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: Platform.WINDOWS.createTarget(DIR_TARGET, Arch.x64),
-      },
-      {
-        packageManager: PM.YARN,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "electron-clear-data": "^1.0.5",
-              }
-              data.optionalDependencies = {
-                debug: "3.1.0",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.WINDOWS)),
-      }
-    ))
-
-  test("npm electron-clear-data", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: Platform.WINDOWS.createTarget(DIR_TARGET, Arch.x64),
-      },
-      {
-        packageManager: PM.NPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "electron-clear-data": "^1.0.5",
-              }
-              data.optionalDependencies = {
-                debug: "3.1.0",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.WINDOWS)),
-      }
-    ))
-
-  // https://github.com/electron-userland/electron-builder/issues/8842
-  test("yarn some module add by manual instead of install", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: Platform.WINDOWS.createTarget(DIR_TARGET, Arch.x64),
-      },
-      {
-        packageManager: PM.YARN,
-        projectDirCreated: async projectDir => {
-          await outputFile(path.join(projectDir, "node_modules", "foo", "package.json"), `{"name":"foo","version":"9.0.0","main":"index.js","license":"MIT"}`)
-          await modifyPackageJson(projectDir, data => {
+test("pnpm optional dependencies", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
             data.dependencies = {
+              "electron-clear-data": "^1.0.5",
+            }
+            data.optionalDependencies = {
               debug: "3.1.0",
             }
-          })
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.WINDOWS)),
-      }
-    ))
+          }),
+        ])
+      },
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
 
-  //https://github.com/electron-userland/electron-builder/issues/8857
-  test("yarn max stack", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+test.ifLinux("pnpm optional dependency not installable on linux", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              "electron-clear-data": "^1.0.5",
+            }
+            data.optionalDependencies = {
+              "node-mac-permissions": "2.3.0",
+            }
+          }),
+        ])
       },
-      {
-        packageManager: PM.YARN,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "npm-run-all": "^4.1.5",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  )
+)
 
-  test("pnpm max stack", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+test("yarn electron-clear-data", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: Platform.WINDOWS.createTarget(DIR_TARGET, Arch.x64),
+    },
+    {
+      packageManager: PM.YARN,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              "electron-clear-data": "^1.0.5",
+            }
+            data.optionalDependencies = {
+              debug: "3.1.0",
+            }
+          }),
+        ])
       },
-      {
-        packageManager: PM.PNPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "npm-run-all": "^4.1.5",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.WINDOWS)),
+    }
+  ))
 
-  //github.com/electron-userland/electron-builder/issues/8842
-  test("yarn ms", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+test("npm electron-clear-data", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: Platform.WINDOWS.createTarget(DIR_TARGET, Arch.x64),
+    },
+    {
+      packageManager: PM.NPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              "electron-clear-data": "^1.0.5",
+            }
+            data.optionalDependencies = {
+              debug: "3.1.0",
+            }
+          }),
+        ])
       },
-      {
-        packageManager: PM.YARN,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "@sentry/electron": "5.11.0",
-                "electron-clear-data": "^1.0.5",
-              }
-              data.devDependencies = {
-                electron: "34.0.2",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.WINDOWS)),
+    }
+  ))
 
-  //github.com/electron-userland/electron-builder/issues/8426
-  test("yarn parse-asn1", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+// https://github.com/electron-userland/electron-builder/issues/8842
+test("yarn some module add by manual instead of install", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: Platform.WINDOWS.createTarget(DIR_TARGET, Arch.x64),
+    },
+    {
+      packageManager: PM.YARN,
+      projectDirCreated: async projectDir => {
+        await outputFile(path.join(projectDir, "node_modules", "foo", "package.json"), `{"name":"foo","version":"9.0.0","main":"index.js","license":"MIT"}`)
+        await modifyPackageJson(projectDir, data => {
+          data.dependencies = {
+            debug: "3.1.0",
+          }
+        })
       },
-      {
-        packageManager: PM.YARN,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                "parse-asn1": "5.1.7",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.WINDOWS)),
+    }
+  ))
 
-  //github.com/electron-userland/electron-builder/issues/8431
-  test("npm tar", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+//https://github.com/electron-userland/electron-builder/issues/8857
+test("yarn max stack", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.YARN,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              "npm-run-all": "^4.1.5",
+            }
+          }),
+        ])
       },
-      {
-        packageManager: PM.NPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                tar: "7.4.3",
-              }
-            }),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
 
-  //github.com/electron-userland/electron-builder/issues/8881
-  test("pnpm node-linker=hoisted", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+test("pnpm max stack", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              "npm-run-all": "^4.1.5",
+            }
+          }),
+        ])
       },
-      {
-        packageManager: PM.PNPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                dayjs: "1.11.13",
-              }
-            }),
-            outputFile(path.join(projectDir, ".npmrc"), "node-linker=hoisted"),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
-  test("pnpm shamefully-hoist=true", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+
+//github.com/electron-userland/electron-builder/issues/8842
+test("yarn ms", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.YARN,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              "@sentry/electron": "5.11.0",
+              "electron-clear-data": "^1.0.5",
+            }
+            data.devDependencies = {
+              electron: "34.0.2",
+            }
+          }),
+        ])
       },
-      {
-        packageManager: PM.PNPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                dayjs: "1.11.13",
-              }
-            }),
-            outputFile(path.join(projectDir, ".npmrc"), "shamefully-hoist=true"),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
-  test("pnpm public-hoist-pattern=*", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-hoisted",
-      {
-        targets: linuxDirTarget,
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+
+//github.com/electron-userland/electron-builder/issues/8426
+test("yarn parse-asn1", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.YARN,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              "parse-asn1": "5.1.7",
+            }
+          }),
+        ])
       },
-      {
-        packageManager: PM.PNPM,
-        projectDirCreated: projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              data.dependencies = {
-                dayjs: "1.11.13",
-              }
-            }),
-            outputFile(path.join(projectDir, ".npmrc"), "public-hoist-pattern=*"),
-          ])
-        },
-        packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-      }
-    ))
-})
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+
+//github.com/electron-userland/electron-builder/issues/8431
+test("npm tar", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.NPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              tar: "7.4.3",
+            }
+          }),
+        ])
+      },
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+
+//github.com/electron-userland/electron-builder/issues/8881
+test("pnpm node-linker=hoisted", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              dayjs: "1.11.13",
+            }
+          }),
+          outputFile(path.join(projectDir, ".npmrc"), "node-linker=hoisted"),
+        ])
+      },
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+test("pnpm shamefully-hoist=true", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              dayjs: "1.11.13",
+            }
+          }),
+          outputFile(path.join(projectDir, ".npmrc"), "shamefully-hoist=true"),
+        ])
+      },
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+test("pnpm public-hoist-pattern=*", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-hoisted",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
+            data.dependencies = {
+              dayjs: "1.11.13",
+            }
+          }),
+          outputFile(path.join(projectDir, ".npmrc"), "public-hoist-pattern=*"),
+        ])
+      },
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))

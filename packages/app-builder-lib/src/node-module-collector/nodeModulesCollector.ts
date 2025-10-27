@@ -14,6 +14,7 @@ const execAsync = promisify(exec)
 export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDepType, OptionalDepType>, OptionalDepType> {
   protected allDependencies: Map<string, ProdDepType> = new Map()
   protected productionGraph: DependencyGraph = {}
+  protected pkgJsonCache: Map<string, string> = new Map()
 
   protected isHoisted = new Lazy<boolean>(async () => {
     const command = getPackageManagerCommand(this.installOptions.manager)
@@ -100,6 +101,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     )
   }
 
+  // TODO: cache returned path to avoid system calls on repeated requests per same module
   protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string> {
     const { pkg, base, virtualPath, isOptionalDependency = false } = options
     const isHoisted = await this.isHoisted.value

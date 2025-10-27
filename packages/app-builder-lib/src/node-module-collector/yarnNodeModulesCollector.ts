@@ -1,9 +1,9 @@
 import { log } from "builder-util"
+import { readJson } from "fs-extra"
+import * as path from "path"
 import { NodeModulesCollector } from "./nodeModulesCollector"
 import { PM } from "./packageManager"
 import { YarnDependency } from "./types"
-import { readJson } from "fs-extra"
-import * as path from "path"
 
 type YarnListJsonLine =
   | {
@@ -87,9 +87,10 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
         } catch (e) {
           if (isOptionalDependency) {
             // ignore. optional dependency may not be installed (we throw in resolveModuleDir in this case)
+            log.debug({ pkg: value.name, base: value.path }, "failed to resolve module directory, but this is an optional dependency, so ignoring")
             continue
           }
-          log.error({ pkg: value.name }, "failed to resolve module directory")
+          log.error({ pkg: value.name, base: value.path }, "failed to resolve module directory")
           throw e
         }
         const m = {
@@ -128,6 +129,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
   }
 
   protected getDependencyType(pkgName: string, pkgJson: any): "prod" | "dev" | "optional" {
+    log.debug({ pkgName, pkgJson: JSON.stringify(pkgJson, null, 2) }, "determining dependency type")
     if (pkgJson.optionalDependencies?.[pkgName]) {
       return "optional"
     }
@@ -141,27 +143,100 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     return "prod" // default to prod if not specified
   }
 
-  private async normalizeTree(data: YarnListTree[], root: string): Promise<YarnDependency[]> {
-    const parseTree = async (node: YarnListTree, parentDir: string, isOptionalDependency: boolean): Promise<YarnDependency> => {
+  // holy hell, yarn's tree output is a nightmare to parsd
+  async normalizeTree(data: YarnListTree[], root: string): Promise<YarnDependency[]> {
+    const readPackageJson = async (dir: string) => {
+      if (this.pkgJsonCache.has(dir)) return this.pkgJsonCache.get(dir)
+      try {
+        const json = await readJson(path.join(dir, "package.json"))
+        this.pkgJsonCache.set(dir, json)
+        return json
+      } catch {
+        return null
+      }
+    }
+
+    const parseTree = async (node: YarnListTree, parentDir: string, inheritedOptional: boolean): Promise<YarnDependency | undefined> => {
       const { name, version } = this.parseNameVersion(node.name)
 
-      const json = await readJson(path.join(parentDir, "package.json"))
-      const dir = await this.resolveModuleDir({ pkg: name, base: parentDir, isOptionalDependency })
+      // Determine if parent declares this as optional
+      const parentPkgJson = await readPackageJson(parentDir)
+      const parentDeclaresOptional = !!parentPkgJson?.optionalDependencies?.[name]
+      const effectiveOptional = inheritedOptional || parentDeclaresOptional
+
+      // Try to read package.json if it exists (for OS/CPU/platform checks)
+      const pkgJsonPath = path.join(parentDir, "node_modules", name, "package.json")
+      let pkgJson: any
+      try {
+        pkgJson = await readJson(pkgJsonPath)
+      } catch {
+        pkgJson = null
+      }
+
+      // Short-circuit: skip if optional, missing, or incompatible with OS/CPU
+      if (effectiveOptional || !pkgJson || (pkgJson.os && !pkgJson.os.includes(process.platform)) || (pkgJson.cpu && !pkgJson.cpu.includes(process.arch))) {
+        log.debug({ pkg: name }, "Skipping optional or OS/CPU-incompatible dependency")
+        return undefined
+      }
+
+      // Only now resolve module directory
+      let dir: string
+      try {
+        dir = await this.resolveModuleDir({
+          pkg: name,
+          base: parentDir,
+          isOptionalDependency: effectiveOptional,
+        })
+      } catch (e) {
+        if (effectiveOptional) {
+          log.debug({ pkg: name, parentDir }, "Cannot access optional dependency, skipping")
+          return undefined
+        }
+        throw e
+      }
+
+      // Determine dependency type (prod / dev / optional)
+      const depType = this.getDependencyType(name, pkgJson)
+      const isCurrentOptional = depType === "optional"
+      const finalOptional = effectiveOptional || depType !== "prod" || isCurrentOptional
 
       const dependencies: Record<string, YarnDependency> = {}
       const optionalDependencies: Record<string, YarnDependency> = {}
+
       if (Array.isArray(node.children)) {
         for (const child of node.children) {
+          const { name: childName } = this.parseNameVersion(child.name)
+
+          // Handle shadowed/deduped nodes
           if (child.shadow === true) {
-            // skip shadowed dependencies, they're deduped/replaced by another version higher in the tree
+            if (finalOptional) {
+              const existingDep = dependencies[childName] || optionalDependencies[childName]
+              if (existingDep && !optionalDependencies[childName]) {
+                optionalDependencies[childName] = existingDep
+                delete dependencies[childName]
+                log.debug({ child: childName, parent: name }, "Marked shadowed dep as optional due to optional parent")
+              }
+            }
             continue
           }
-          const isOptionalDep = this.getDependencyType(name, json) === "optional"
-          const dep = await parseTree(child, dir, isOptionalDep)
-          if (isOptionalDep) {
-            optionalDependencies[dep.name] = dep
-          } else {
-            dependencies[dep.name] = dep
+
+          // Parse child dependency recursively
+          try {
+            const dep = await parseTree(child, dir, finalOptional)
+            if (!dep) continue
+
+            if (finalOptional) {
+              optionalDependencies[dep.name] = dep
+            } else {
+              dependencies[dep.name] = dep
+            }
+          } catch (error: any) {
+            if (finalOptional) {
+              log.debug({ error: error.message, child: childName, parent: name }, "Failed to parse child, parent optional, skipping")
+              continue
+            }
+            log.error({ error: error.message, child: childName, parent: name }, "Failed to parse child dependency")
+            throw error
           }
         }
       }
@@ -175,6 +250,11 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       }
     }
 
-    return await Promise.all(data.map(i => parseTree(i, root, false)))
+    const results: YarnDependency[] = []
+    for (const item of data) {
+      const normalized = await parseTree(item, root, false)
+      if (normalized) results.push(normalized)
+    }
+    return results
   }
 }
