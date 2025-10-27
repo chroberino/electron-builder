@@ -155,15 +155,11 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       log.debug({ message: err.message, pkg, base, searchRoot }, "failed to resolve module path's package.json, falling back to manual node_modules path construction")
       // continue to fallback below
     }
+    const searchPaths = [path.join(this.rootDir, "node_modules", pkg), path.join(base, "node_modules", pkg), searchRoot].filter(it => it !== this.rootDir && it.includes(pkg))
     // validate path exists or throw early (we'd rather exit early than have dependencies silently not-found)
-    for (const dir of [path.join(this.rootDir, "node_modules", pkg), path.join(base, "node_modules", pkg), searchRoot]) {
-      const searchPath = path.join(dir, "package.json")
-      try {
-        if ((await exists(searchPath)) && (await fs.readJson(searchPath)).name === pkg) {
-          return path.dirname(searchPath)
-        }
-      } catch {
-        // continue searching
+    for (const dir of searchPaths) {
+      if (await exists(dir)) {
+        return dir
       }
     }
     if (!isOptionalDependency) {
