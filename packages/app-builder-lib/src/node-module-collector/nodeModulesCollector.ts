@@ -116,44 +116,62 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       return fs.realpath(resolvedPath)
     }
 
-    const wonkySearchMethodDueToScopedPackageExports = (pkg: string): string => {
-      const entry = require.resolve(pkg, { paths: [searchRoot] })
-      let dir = path.dirname(entry)
+    const wonkySearchMethodDueToScopedPackageExports = async (pkg: string): Promise<string> => {
+      let entry: string | null = null
 
+      try {
+        // Try resolving the entry point (most packages define one)
+        entry = require.resolve(pkg, { paths: [base, this.rootDir] })
+      } catch (err: any) {
+        // If package has no main export (e.g. "." export), fall back to path resolution
+        const paths = require.resolve.paths(pkg) ?? []
+        for (const p of paths) {
+          const potentialPackage = path.join(p, pkg)
+          if (await exists(potentialPackage)) {
+            return potentialPackage
+          }
+        }
+
+        // Re-throw if we couldn’t even find node_modules
+        throw err
+      }
+
+      // Walk upward from resolved file to find the package root
+      let dir = path.dirname(entry)
       while (dir !== path.dirname(dir)) {
-        if (fs.existsSync(path.join(dir, "package.json"))) {
+        if (await exists(path.join(dir, "package.json"))) {
           return dir
         }
         dir = path.dirname(dir)
       }
 
-      throw new Error(`Could not find package root for ${pkg}`)
+      throw new Error(`Could not find package.json for ${pkg}`)
     }
 
     try {
-      const entry = wonkySearchMethodDueToScopedPackageExports(pkg)
-      const realEntry = await fs.realpath(entry)
-      const dir = realEntry // path.dirname(realEntry)
-      if (await exists(dir)) {
-        return dir
-      }
-    } catch {
-      // ignore
+      const entry = await wonkySearchMethodDueToScopedPackageExports(pkg)
+      return entry
+    } catch (err: any) {
+      log.debug({ message: err.message, pkg, base, searchRoot }, "failed to resolve module path's package.json, falling back to manual node_modules path construction")
+      // continue to fallback below
     }
     // validate path exists or throw early (we'd rather exit early than have dependencies silently not-found)
-    const searchPath = path.join(searchRoot, "node_modules", pkg)
-    try {
-      await access(searchPath)
-      return searchPath
-    } catch (error: any) {
-      if (!isOptionalDependency) {
-        log.error({ pkg, searchPath, base }, "failed to resolve module path's package.json, even after falling back to manual node_modules path construction")
-      } else {
-        log.debug({ pkg, searchPath, searchRoot }, "cannot access optionalDependency module path, skipping since it may not be installed")
+    for (const dir of [path.join(this.rootDir, "node_modules", pkg), path.join(base, "node_modules", pkg), searchRoot]) {
+      const searchPath = path.join(dir, "package.json")
+      try {
+        if ((await exists(searchPath)) && (await fs.readJson(searchPath)).name === pkg) {
+          return path.dirname(searchPath)
+        }
+      } catch {
+        // continue searching
       }
-      // we throw regardless, caller will handle optional vs non-optional since returning undefined would be ambiguous
-      throw error
     }
+    if (!isOptionalDependency) {
+      log.error({ pkg, base }, "failed to resolve module path's package.json, even after falling back to manual node_modules path construction")
+    } else {
+      log.debug({ pkg, searchRoot }, "cannot access optionalDependency module path, skipping since it may not be installed")
+    }
+    throw new Error(`Module not found: ${pkg}`)
   }
 
   protected moduleKeyGenerator(pkg: ProdDepType): string {
