@@ -1,13 +1,13 @@
-import { hoist, type HoisterTree, type HoisterResult } from "./hoist"
-import * as path from "path"
-import * as fs from "fs-extra"
-import type { NodeModuleInfo, DependencyGraph, Dependency, ResolveModuleOptions } from "./types"
 import { exists, log, retry, TmpDir } from "builder-util"
-import { getPackageManagerCommand, PM } from "./packageManager"
 import { exec, spawn } from "child_process"
-import { promisify } from "util"
-import { access, createWriteStream } from "fs-extra"
+import * as fs from "fs-extra"
+import { createWriteStream } from "fs-extra"
 import { Lazy } from "lazy-val"
+import * as path from "path"
+import { promisify } from "util"
+import { hoist, type HoisterResult, type HoisterTree } from "./hoist"
+import { getPackageManagerCommand, PM } from "./packageManager"
+import type { Dependency, DependencyGraph, NodeModuleInfo, ResolveModuleOptions } from "./types"
 
 const execAsync = promisify(exec)
 

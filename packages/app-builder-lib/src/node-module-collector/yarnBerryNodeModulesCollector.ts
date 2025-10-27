@@ -85,50 +85,6 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
     }
   }
 
-  private getYarnPnPTree(cwd: string, pnpPath: string): NpmDependency | undefined {
-    try {
-      const pnpApi = require(pnpPath)
-      const topLocator = pnpApi.topLevel
-      const visited = new Set<string>()
-
-      const buildNode = (locator: any): NpmDependency => {
-        const info = pnpApi.getPackageInformation(locator)
-        const dir = info?.packageLocation ? path.resolve(info.packageLocation) : path.resolve(cwd)
-        if (dir.includes("virtual:")) {
-          log.error({ dir, locator }, "unable to extract file(s) from Yarn PnP virtual package")
-          throw new Error(
-            `Cannot resolve Yarn PnP virtual package [${locator.name}@${locator.reference}] at [${dir}], please force hoisted node_modules installation instead of PnP`
-          )
-        }
-
-        const node: NpmDependency = { name: locator.name, version: locator.reference, path: dir, dependencies: {}, resolved: dir }
-
-        if (!info?.packageDependencies) {
-          return node
-        }
-
-        for (const [depName, ref] of info.packageDependencies) {
-          if (!ref) {
-            continue
-          }
-          const key = `${depName}@${ref}`
-          if (visited.has(key)) {
-            continue
-          }
-          visited.add(key)
-          const depLocator = pnpApi.getLocator(depName, ref)
-          node.dependencies![depName] = buildNode(depLocator)
-        }
-        return node
-      }
-
-      return buildNode(topLocator)
-    } catch (err: any) {
-      log.error({ message: err.message }, "Yarn PnP extraction error")
-    }
-    return undefined
-  }
-
   private async detectPnP(rootDir: string): Promise<boolean> {
     try {
       if ((await exists(path.join(rootDir, ".pnp.cjs"))) || (await exists(path.join(rootDir, ".pnp.js")))) {
@@ -141,7 +97,7 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
           return true
         }
       }
-    } catch ( error: any) {
+    } catch (error: any) {
       log.warn({ error: error.message }, "failed to detect Yarn PnP configuration")
     }
     return false

@@ -1,9 +1,9 @@
-import { Platform, Arch, DIR_TARGET } from "electron-builder"
-import { outputFile, copySync, rmSync, readJsonSync, writeJsonSync, mkdirSync, symlink } from "fs-extra"
-import * as path from "path"
-import { spawn } from "builder-util/out/util"
 import { PM } from "app-builder-lib/out/node-module-collector"
-import { appThrows, appTwoThrows, assertPack, linuxDirTarget, modifyPackageJson, verifyAsarFileTree } from "./helpers/packTester"
+import { spawn } from "builder-util/out/util"
+import { Arch, DIR_TARGET, Platform } from "electron-builder"
+import { copySync, mkdirSync, outputFile, readJsonSync, rmSync, symlink, writeJsonSync } from "fs-extra"
+import * as path from "path"
+import { appTwoThrows, assertPack, linuxDirTarget, modifyPackageJson, verifyAsarFileTree } from "./helpers/packTester"
 import { ELECTRON_VERSION } from "./helpers/testConfig"
 
 test("yarn workspace", ({ expect }) =>

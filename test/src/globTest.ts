@@ -1,15 +1,13 @@
 import { Platform } from "app-builder-lib"
 import { readAsar } from "app-builder-lib/out/asar/asar"
+import { PM } from "app-builder-lib/out/node-module-collector/packageManager"
 import { outputFile } from "fs-extra"
 import * as fs from "fs/promises"
 import * as path from "path"
+import { ExpectStatic } from "vitest"
 import { assertThat } from "./helpers/fileAssert"
 import { app, appThrows, assertPack, linuxDirTarget, modifyPackageJson, PackedContext, removeUnstableProperties, verifyAsarFileTree } from "./helpers/packTester"
 import { verifySmartUnpack } from "./helpers/verifySmartUnpack"
-import { spawnSync } from "child_process"
-import { ExpectStatic } from "vitest"
-import { spawn } from "builder-util/out/util"
-import { PM } from "app-builder-lib/out/node-module-collector/packageManager"
 
 async function createFiles(appDir: string) {
   await Promise.all([
@@ -133,124 +131,121 @@ test.skip("outside link", ({ expect }) =>
       expect(error).toBeInstanceOf(Error)
       expect(error.message).toContain("outside the package to a system or unsafe path")
     }
+  ))
+test.ifNotWindows("symlinks everywhere with static framework", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-symlink-framework",
+    {
+      targets: linuxDirTarget,
+      config: {
+        files: ["!hello-world"],
+      },
+    },
+    {
+      packageManager: PM.NPM,
+      projectDirCreated: async projectDir => {
+        await modifyPackageJson(projectDir, data => {
+          data.dependencies = {
+            debug: "4.1.1",
+            ...data.dependencies,
+          }
+        })
+        await fs.symlink(path.join(projectDir, "index.js"), path.join(projectDir, "foo.js"))
+      },
+      packed: async context => {
+        const resources = context.getResources(Platform.LINUX)
+        expect((await readAsar(path.join(resources, "app.asar"))).getFile("foo.js", false)).toMatchSnapshot()
+        await verifySmartUnpack(expect, resources)
+      },
+    }
   )
 )
-describe("isInstallDepsBefore=true", { sequential: true }, () => {
-  test.ifNotWindows("symlinks everywhere with static framework", ({ expect }) =>
-    assertPack(
-      expect,
-      "test-app-symlink-framework",
-      {
-        targets: linuxDirTarget,
-        config: {
-          files: ["!hello-world"],
-        },
-      },
-      {
-        packageManager: PM.NPM,
-        projectDirCreated: async projectDir => {
-          await modifyPackageJson(projectDir, data => {
-            data.dependencies = {
-              debug: "4.1.1",
-              ...data.dependencies,
-            }
-          })
-          await fs.symlink(path.join(projectDir, "index.js"), path.join(projectDir, "foo.js"))
-        },
-        packed: async context => {
-          const resources = context.getResources(Platform.LINUX)
-          expect((await readAsar(path.join(resources, "app.asar"))).getFile("foo.js", false)).toMatchSnapshot()
-          await verifySmartUnpack(expect, resources)
-        },
-      }
-    )
-  )
 
-  // https://github.com/electron-userland/electron-builder/issues/611
-  test.ifDevOrLinuxCi("failed peer dep", ({ expect }) => {
-    return assertPack(
-      expect,
-      "test-app-one",
-      {
-        targets: linuxDirTarget,
-      },
-      {
-        packageManager: PM.YARN,
-        projectDirCreated: async projectDir => {
-          return Promise.all([
-            modifyPackageJson(projectDir, data => {
-              //noinspection SpellCheckingInspection
-              data.dependencies = {
-                debug: "4.1.1",
-                "rc-datepicker": "4.0.0",
-                react: "15.2.1",
-                "react-dom": "15.2.1",
-              }
-            }),
-          ])
-        },
-        packed: context => {
-          return verifySmartUnpack(expect, context.getResources(Platform.LINUX))
-        },
-      }
-    )
-  })
-
-  test.ifDevOrLinuxCi("ignore node_modules", ({ expect }) => {
-    return assertPack(
-      expect,
-      "test-app-one",
-      {
-        targets: linuxDirTarget,
-        config: {
-          asar: false,
-          files: ["!node_modules/**/*"],
-        },
-      },
-      {
-        packageManager: PM.NPM,
-        projectDirCreated: async projectDir => {
-          return modifyPackageJson(projectDir, data => {
+// https://github.com/electron-userland/electron-builder/issues/611
+test.ifDevOrLinuxCi("failed peer dep", ({ expect }) => {
+  return assertPack(
+    expect,
+    "test-app-one",
+    {
+      targets: linuxDirTarget,
+    },
+    {
+      packageManager: PM.YARN,
+      projectDirCreated: async projectDir => {
+        return Promise.all([
+          modifyPackageJson(projectDir, data => {
             //noinspection SpellCheckingInspection
             data.dependencies = {
-              "ci-info": "2.0.0",
-              // this contains string-width-cjs 4.2.3
-              "@isaacs/cliui": "8.0.2",
+              debug: "4.1.1",
+              "rc-datepicker": "4.0.0",
+              react: "15.2.1",
+              "react-dom": "15.2.1",
             }
-          })
-        },
-        packed: context => {
-          return assertThat(expect, path.join(context.getResources(Platform.LINUX), "app", "node_modules")).doesNotExist()
-        },
-      }
-    )
-  })
-
-  test.ifDevOrLinuxCi("asarUnpack node_modules", ({ expect }) => {
-    return assertPack(
-      expect,
-      "test-app-one",
-      {
-        targets: linuxDirTarget,
-        config: {
-          asarUnpack: "node_modules",
-        },
+          }),
+        ])
       },
-      {
-        packageManager: PM.NPM,
-        projectDirCreated: async projectDir => {
-          return modifyPackageJson(projectDir, data => {
-            data.dependencies = {
-              "ci-info": "2.0.0",
-            }
-          })
-        },
-        packed: async context => {
-          const nodeModulesNode = (await readAsar(path.join(context.getResources(Platform.LINUX), "app.asar"))).getNode("node_modules")
-          expect(removeUnstableProperties(nodeModulesNode)).toMatchSnapshot()
-          await assertThat(expect, path.join(context.getResources(Platform.LINUX), "app.asar.unpacked/node_modules/ci-info")).isDirectory()
-        },
-      }
-    )
-  })
+      packed: context => {
+        return verifySmartUnpack(expect, context.getResources(Platform.LINUX))
+      },
+    }
+  )
+})
+
+test.ifDevOrLinuxCi("ignore node_modules", ({ expect }) => {
+  return assertPack(
+    expect,
+    "test-app-one",
+    {
+      targets: linuxDirTarget,
+      config: {
+        asar: false,
+        files: ["!node_modules/**/*"],
+      },
+    },
+    {
+      packageManager: PM.NPM,
+      projectDirCreated: async projectDir => {
+        return modifyPackageJson(projectDir, data => {
+          //noinspection SpellCheckingInspection
+          data.dependencies = {
+            "ci-info": "2.0.0",
+            // this contains string-width-cjs 4.2.3
+            "@isaacs/cliui": "8.0.2",
+          }
+        })
+      },
+      packed: context => {
+        return assertThat(expect, path.join(context.getResources(Platform.LINUX), "app", "node_modules")).doesNotExist()
+      },
+    }
+  )
+})
+
+test.ifDevOrLinuxCi("asarUnpack node_modules", ({ expect }) => {
+  return assertPack(
+    expect,
+    "test-app-one",
+    {
+      targets: linuxDirTarget,
+      config: {
+        asarUnpack: "node_modules",
+      },
+    },
+    {
+      packageManager: PM.NPM,
+      projectDirCreated: async projectDir => {
+        return modifyPackageJson(projectDir, data => {
+          data.dependencies = {
+            "ci-info": "2.0.0",
+          }
+        })
+      },
+      packed: async context => {
+        const nodeModulesNode = (await readAsar(path.join(context.getResources(Platform.LINUX), "app.asar"))).getNode("node_modules")
+        expect(removeUnstableProperties(nodeModulesNode)).toMatchSnapshot()
+        await assertThat(expect, path.join(context.getResources(Platform.LINUX), "app.asar.unpacked/node_modules/ci-info")).isDirectory()
+      },
+    }
+  )
 })

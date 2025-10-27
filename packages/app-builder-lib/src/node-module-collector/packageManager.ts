@@ -1,8 +1,7 @@
-import * as path from "path"
-import * as fs from "fs-extra"
-import * as which from "which"
-import { execSync } from "child_process"
 import { exists, log } from "builder-util"
+import * as fs from "fs-extra"
+import * as path from "path"
+import * as which from "which"
 
 export enum PM {
   NPM = "npm",

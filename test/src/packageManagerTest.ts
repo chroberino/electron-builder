@@ -1,11 +1,11 @@
-import * as path from "path"
-import { app, assertPack, getFixtureDir, getPackageManagerWithVersion, linuxDirTarget, modifyPackageJson, verifyAsarFileTree } from "./helpers/packTester"
-import { ELECTRON_VERSION } from "./helpers/testConfig"
-import { copyFile, outputFile, rm, writeFile } from "fs-extra"
-import { execSync, spawnSync } from "child_process"
 import { Platform } from "app-builder-lib"
 import { PM } from "app-builder-lib/src/node-module-collector"
+import { execSync } from "child_process"
+import { copyFile, outputFile, rm, writeFile } from "fs-extra"
+import * as path from "path"
 import { assertThat } from "./helpers/fileAssert"
+import { app, assertPack, getFixtureDir, getPackageManagerWithVersion, linuxDirTarget, modifyPackageJson, verifyAsarFileTree } from "./helpers/packTester"
+import { ELECTRON_VERSION } from "./helpers/testConfig"
 
 const yarnVersion = getPackageManagerWithVersion(PM.YARN).prepareEntry
 const yarnBerryVersion = getPackageManagerWithVersion(PM.YARN_BERRY).prepareEntry
