@@ -225,7 +225,7 @@ Object.values(PM)
             await outputFile(path.join(localPath, "index.js"), `module.exports = require("ms")`)
 
             const pmCommand = getPackageManagerWithVersion(pm).cli
-            execSync(`${pmCommand} install`, { cwd: localPath, stdio: "inherit" })
+            execSync(`${pmCommand} install`, { cwd: localPath, stdio: "inherit", env: { ...process.env, YARN_ENABLE_IMMUTABLE_INSTALLS: "false" } })
             await modifyPackageJson(projectDir, data => {
               data.dependencies = {
                 foo: `file:${localPath}`,
@@ -233,7 +233,7 @@ Object.values(PM)
             })
 
             //`localPath` is dynamic and changes for every which causes `--frozen-lockfile` and `npm ci` to fail
-            execSync(`${pmCommand} install`, { cwd: projectDir, stdio: "inherit" })
+            execSync(`${pmCommand} install`, { cwd: projectDir, stdio: "inherit", env: { ...process.env, YARN_ENABLE_IMMUTABLE_INSTALLS: "false" } })
           },
           packed: async context => {
             const resources = context.getResources(Platform.LINUX)

@@ -18,6 +18,12 @@ exports[`local file:// protocol with yarn for project outside workspace 1`] = `
 }
 `;
 
+exports[`local file:// protocol with yarn-berry for project outside workspace 1`] = `
+{
+  "linux": [],
+}
+`;
+
 exports[`npm 1`] = `
 {
   "linux": [],
