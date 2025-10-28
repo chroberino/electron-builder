@@ -61,9 +61,9 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
 
     const dependencies = workspaceTree.reduce(
       (acc, cur) => {
-        if (cur.path === this.rootDir) {
-          return acc // skip root project entry
-        }
+        // if (cur.path === this.rootDir) {
+        //   return acc // skip root project entry
+        // }
         acc[cur.name] = cur
         return acc
       },
@@ -76,6 +76,25 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       path: this.rootDir,
       dependencies,
     }
+  }
+
+  protected async getTreeFromWorkspaces(tree: YarnDependency): Promise<YarnDependency> {
+    // Load the app's own package name
+    const appPkgPath = path.join(this.rootDir, "package.json")
+    const appPkg = await readJson(appPkgPath).catch(() => ({}))
+    const appName = appPkg.name
+
+    // Only exclude the current app's own package (e.g. @packageManager/app)
+    if (tree.dependencies && appName) {
+      for (const [key, dep] of Object.entries(tree.dependencies)) {
+        if (dep.name === appName) {
+          log.debug({ name: dep.name, path: dep.path }, "Skipping root app package from dependency tree")
+          delete tree.dependencies[key]
+        }
+      }
+    }
+
+    return tree
   }
 
   protected async collectAllDependencies(tree: YarnDependency) {
@@ -159,27 +178,11 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     const parseTree = async (node: YarnListTree, parentDir: string, inheritedOptional: boolean): Promise<YarnDependency | undefined> => {
       const { name, version } = this.parseNameVersion(node.name)
 
-      // Determine if parent declares this as optional
       const parentPkgJson = await readPackageJson(parentDir)
       const parentDeclaresOptional = !!parentPkgJson?.optionalDependencies?.[name]
       const effectiveOptional = inheritedOptional || parentDeclaresOptional
 
-      // Try to read package.json if it exists (for OS/CPU/platform checks)
-      const pkgJsonPath = path.join(parentDir, "node_modules", name, "package.json")
-      let pkgJson: any
-      try {
-        pkgJson = await readJson(pkgJsonPath)
-      } catch {
-        pkgJson = null
-      }
-
-      // Short-circuit: skip if optional, missing, or incompatible with OS/CPU
-      if (effectiveOptional || !pkgJson || (pkgJson.os && !pkgJson.os.includes(process.platform)) || (pkgJson.cpu && !pkgJson.cpu.includes(process.arch))) {
-        log.debug({ pkg: name }, "Skipping optional or OS/CPU-incompatible dependency")
-        return undefined
-      }
-
-      // Only now resolve module directory
+      // Resolve module dir first, even for optional deps
       let dir: string
       try {
         dir = await this.resolveModuleDir({
@@ -195,7 +198,17 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
         throw e
       }
 
-      // Determine dependency type (prod / dev / optional)
+      const pkgJson = await readPackageJson(dir)
+      if (!pkgJson) return undefined
+
+      // Only skip if OS/CPU fields are incompatible with the current machine
+      const incompatibleOS = pkgJson.os && !pkgJson.os.includes(process.platform)
+      const incompatibleCPU = pkgJson.cpu && !pkgJson.cpu.includes(process.arch)
+      if (incompatibleOS || incompatibleCPU) {
+        log.debug({ pkg: name, os: pkgJson.os, cpu: pkgJson.cpu }, "Skipping incompatible dependency")
+        return undefined
+      }
+
       const depType = this.getDependencyType(name, pkgJson)
       const isCurrentOptional = depType === "optional"
       const finalOptional = effectiveOptional || depType !== "prod" || isCurrentOptional
@@ -207,7 +220,6 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
         for (const child of node.children) {
           const { name: childName } = this.parseNameVersion(child.name)
 
-          // Handle shadowed/deduped nodes
           if (child.shadow === true) {
             if (finalOptional) {
               const existingDep = dependencies[childName] || optionalDependencies[childName]
@@ -220,7 +232,6 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
             continue
           }
 
-          // Parse child dependency recursively
           try {
             const dep = await parseTree(child, dir, finalOptional)
             if (!dep) continue

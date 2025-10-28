@@ -8,6 +8,7 @@ import { promisify } from "util"
 import { hoist, type HoisterResult, type HoisterTree } from "./hoist"
 import { getPackageManagerCommand, PM } from "./packageManager"
 import type { Dependency, DependencyGraph, NodeModuleInfo, ResolveModuleOptions } from "./types"
+import { CancellationToken } from "builder-util-runtime"
 
 const execAsync = promisify(exec)
 
@@ -15,6 +16,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
   protected allDependencies: Map<string, ProdDepType> = new Map()
   protected productionGraph: DependencyGraph = {}
   protected pkgJsonCache: Map<string, string> = new Map()
+  private memoResolvedModules = new Map<string, Promise<string | null>>()
 
   protected isHoisted = new Lazy<boolean>(async () => {
     const command = getPackageManagerCommand(this.installOptions.manager)
@@ -33,14 +35,20 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     private readonly tempDirManager: TmpDir
   ) {}
 
-  public async getNodeModules(): Promise<NodeModuleInfo[]> {
+  public async getNodeModules({ cancellationToken, packageName }: { cancellationToken: CancellationToken; packageName: string }): Promise<NodeModuleInfo[]> {
     const tree: ProdDepType = await this.getDependenciesTree(this.installOptions.manager)
+    if (cancellationToken.cancelled) {
+      return []
+    }
     await this.collectAllDependencies(tree) // Parse from the root, as npm list can host and deduplicate across projects in the workspace
-    const realTree: ProdDepType = this.getTreeFromWorkspaces(tree)
-    const stubRootName = "." /*root project name*/
-    await this.extractProductionDependencyGraph(realTree, stubRootName)
+    const realTree: ProdDepType = await this.getTreeFromWorkspaces(tree)
+    await this.extractProductionDependencyGraph(realTree, packageName)
 
-    const hoisterResult: HoisterResult = hoist(this.transToHoisterTree(this.productionGraph, stubRootName), { check: true })
+    if (cancellationToken.cancelled) {
+      return []
+    }
+
+    const hoisterResult: HoisterResult = hoist(this.transToHoisterTree(this.productionGraph, packageName), { check: true })
     const nodeModules: NodeModuleInfo[] = await this._getNodeModules(hoisterResult.dependencies)
 
     return nodeModules
@@ -101,74 +109,94 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     )
   }
 
-  // TODO: cache returned path to avoid system calls on repeated requests per same module
   protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string> {
     const { pkg, base, virtualPath, isOptionalDependency = false } = options
-    const isHoisted = await this.isHoisted.value
-    const searchRoot = isHoisted ? this.rootDir : base
 
-    // Handle file:// or file: style dependencies
-    if (virtualPath?.startsWith("file:")) {
-      const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
-      if (path.isAbsolute(filePath)) {
-        return fs.realpath(filePath)
-      }
-      // always resolve from rootDir as it's configured in `deps` or `overrides` in root package.json
-      const resolvedPath = path.resolve(this.rootDir, "node_modules", filePath)
-      return fs.realpath(resolvedPath)
+    const cacheKey = `${pkg}::${base}::${virtualPath ?? ""}`
+    const cached = this.memoResolvedModules.get(cacheKey)
+    if (cached) {
+      const result = await cached
+      if (result) return result
+      // If result was null (failed optional dep), continue to re-evaluate only if non-optional
+      if (!isOptionalDependency) throw new Error(`Module not found: ${pkg}`)
     }
 
-    const wonkySearchMethodDueToScopedPackageExports = async (pkg: string): Promise<string> => {
-      let entry: string | null = null
+    // Start resolve process and cache the *promise* immediately (avoids race conditions)
+    const resolver = (async (): Promise<string | null> => {
+      const isHoisted = await this.isHoisted.value
+      const searchRoot = isHoisted ? this.rootDir : base
+
+      // Handle file:// or file: style dependencies
+      if (virtualPath?.startsWith("file:")) {
+        const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
+        const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", filePath))
+        return resolved
+      }
+
+      const wonkySearchMethodDueToScopedPackageExports = async (pkg: string): Promise<string> => {
+        let entry: string | null = null
+        try {
+          entry = require.resolve(pkg, { paths: [base, this.rootDir] })
+        } catch (err: any) {
+          const paths = require.resolve.paths(pkg) ?? []
+          for (const p of paths) {
+            const potentialPackage = path.join(p, pkg)
+            if (await exists(potentialPackage)) {
+              return potentialPackage
+            }
+          }
+          throw err
+        }
+
+        // Walk upward from resolved file to find the package root
+        let dir = path.dirname(entry)
+        while (dir !== path.dirname(dir)) {
+          if (await exists(path.join(dir, "package.json"))) {
+            return dir
+          }
+          dir = path.dirname(dir)
+        }
+
+        throw new Error(`Could not find package.json for ${pkg}`)
+      }
 
       try {
-        // Try resolving the entry point (most packages define one)
-        entry = require.resolve(pkg, { paths: [base, this.rootDir] })
+        const entry = await wonkySearchMethodDueToScopedPackageExports(pkg)
+        return entry
       } catch (err: any) {
-        // If package has no main export (e.g. "." export), fall back to path resolution
-        const paths = require.resolve.paths(pkg) ?? []
-        for (const p of paths) {
-          const potentialPackage = path.join(p, pkg)
-          if (await exists(potentialPackage)) {
-            return potentialPackage
-          }
+        log.debug({ message: err.message, pkg, base, searchRoot }, "failed to resolve module path's package.json, falling back to manual node_modules path construction")
+      }
+
+      // Manual fallback search
+      const searchPaths = [path.join(this.rootDir, "node_modules", pkg), path.join(base, "node_modules", pkg), searchRoot].filter(it => it !== this.rootDir && it.endsWith(pkg))
+
+      for (const dir of searchPaths) {
+        if (await exists(dir)) {
+           return dir
         }
-
-        // Re-throw if we couldn’t even find node_modules
-        throw err
       }
 
-      // Walk upward from resolved file to find the package root
-      let dir = path.dirname(entry)
-      while (dir !== path.dirname(dir)) {
-        if (await exists(path.join(dir, "package.json"))) {
-          return dir
-        }
-        dir = path.dirname(dir)
+      if (!isOptionalDependency) {
+        log.error({ pkg, base }, "failed to resolve module path's package.json, even after falling back to manual node_modules path construction")
+      } else {
+        log.debug({ pkg, searchRoot }, "cannot access optionalDependency module path, skipping since it may not be installed")
       }
 
-      throw new Error(`Could not find package.json for ${pkg}`)
+      return null // <— important: don't throw yet, memoize null
+    })()
+
+    this.memoResolvedModules.set(cacheKey, resolver)
+
+    const result = await resolver
+    if (result) {
+      return result
     }
 
-    try {
-      const entry = await wonkySearchMethodDueToScopedPackageExports(pkg)
-      return entry
-    } catch (err: any) {
-      log.debug({ message: err.message, pkg, base, searchRoot }, "failed to resolve module path's package.json, falling back to manual node_modules path construction")
-      // continue to fallback below
-    }
-    const searchPaths = [path.join(this.rootDir, "node_modules", pkg), path.join(base, "node_modules", pkg), searchRoot].filter(it => it !== this.rootDir && it.includes(pkg))
-    // validate path exists or throw early (we'd rather exit early than have dependencies silently not-found)
-    for (const dir of searchPaths) {
-      if (await exists(dir)) {
-        return dir
-      }
-    }
-    if (!isOptionalDependency) {
-      log.error({ pkg, base }, "failed to resolve module path's package.json, even after falling back to manual node_modules path construction")
-    } else {
-      log.debug({ pkg, searchRoot }, "cannot access optionalDependency module path, skipping since it may not be installed")
-    }
+    // // optional dependencies can fail silently
+    // if (isOptionalDependency) {
+    //   throw new Error(`Module not found: ${pkg}`)
+    // }
+
     throw new Error(`Module not found: ${pkg}`)
   }
 
@@ -190,9 +218,9 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     return { name, version }
   }
 
-  private getTreeFromWorkspaces(tree: ProdDepType): ProdDepType {
+  protected async getTreeFromWorkspaces(tree: ProdDepType): Promise<ProdDepType> {
     if (tree.workspaces && tree.dependencies) {
-      const packageJson: Dependency<string, string> = require(path.join(this.rootDir, "package.json"))
+      const packageJson: Dependency<string, string> = await fs.readJson(path.join(this.rootDir, "package.json"))
       const dependencyName = packageJson.name
       for (const [key, value] of Object.entries(tree.dependencies)) {
         if (key === dependencyName) {

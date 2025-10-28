@@ -10,27 +10,39 @@ exports[`conflict versions 2`] = `
 {
   "files": {
     "index.html": {
-      "offset": "4581",
+      "offset": "4731",
       "size": 841,
     },
     "index.js": {
-      "offset": "5422",
+      "offset": "5572",
       "size": 2501,
     },
     "node_modules": {
       "files": {
-        "ms": {
+        "foo": {
           "files": {
             "index.js": {
               "offset": "0",
+              "size": 23,
+            },
+            "package.json": {
+              "offset": "23",
+              "size": 127,
+            },
+          },
+        },
+        "ms": {
+          "files": {
+            "index.js": {
+              "offset": "150",
               "size": 3034,
             },
             "license.md": {
-              "offset": "3034",
+              "offset": "3184",
               "size": 1077,
             },
             "package.json": {
-              "offset": "4111",
+              "offset": "4261",
               "size": 470,
             },
           },
@@ -38,7 +50,7 @@ exports[`conflict versions 2`] = `
       },
     },
     "package.json": {
-      "offset": "7923",
+      "offset": "8073",
       "size": 301,
     },
   },
@@ -18938,11 +18950,11 @@ exports[`pnpm max stack 2`] = `
 {
   "files": {
     "index.html": {
-      "offset": "3734396",
+      "offset": "3734937",
       "size": 378,
     },
     "index.js": {
-      "offset": "3734774",
+      "offset": "3735315",
       "size": 619,
     },
     "node_modules": {
@@ -31735,71 +31747,71 @@ exports[`pnpm max stack 2`] = `
             },
             "SECURITY.md": {
               "offset": "3441480",
-              "size": 157,
+              "size": 357,
             },
             "async.js": {
-              "offset": "3441637",
+              "offset": "3441837",
               "size": 56,
             },
             "bin": {
               "files": {
                 "resolve": {
                   "executable": true,
-                  "offset": "3441693",
+                  "offset": "3441893",
                   "size": 1535,
                 },
               },
             },
             "index.js": {
-              "offset": "3443228",
+              "offset": "3443428",
               "size": 174,
             },
             "lib": {
               "files": {
                 "async.js": {
-                  "offset": "3443402",
-                  "size": 11391,
+                  "offset": "3443602",
+                  "size": 11517,
                 },
                 "caller.js": {
-                  "offset": "3454793",
+                  "offset": "3455119",
                   "size": 354,
                 },
                 "core.js": {
-                  "offset": "3455147",
+                  "offset": "3455473",
                   "size": 309,
                 },
                 "core.json": {
-                  "offset": "3455456",
-                  "size": 5931,
+                  "offset": "3455782",
+                  "size": 5953,
                 },
                 "homedir.js": {
-                  "offset": "3461387",
+                  "offset": "3461735",
                   "size": 805,
                 },
                 "is-core.js": {
-                  "offset": "3462192",
+                  "offset": "3462540",
                   "size": 116,
                 },
                 "node-modules-paths.js": {
-                  "offset": "3462308",
-                  "size": 1294,
+                  "offset": "3462656",
+                  "size": 1365,
                 },
                 "normalize-options.js": {
-                  "offset": "3463602",
+                  "offset": "3464021",
                   "size": 348,
                 },
                 "sync.js": {
-                  "offset": "3463950",
-                  "size": 7025,
+                  "offset": "3464369",
+                  "size": 7147,
                 },
               },
             },
             "package.json": {
-              "offset": "3470975",
+              "offset": "3471516",
               "size": 1318,
             },
             "sync.js": {
-              "offset": "3472293",
+              "offset": "3472834",
               "size": 55,
             },
           },
@@ -31807,23 +31819,23 @@ exports[`pnpm max stack 2`] = `
         "safe-array-concat": {
           "files": {
             ".nycrc": {
-              "offset": "3472348",
+              "offset": "3472889",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3472564",
+              "offset": "3473105",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3473635",
+              "offset": "3474176",
               "size": 1877,
             },
             "package.json": {
-              "offset": "3475512",
+              "offset": "3476053",
               "size": 1712,
             },
             "tsconfig.json": {
-              "offset": "3477224",
+              "offset": "3477765",
               "size": 125,
             },
           },
@@ -31831,23 +31843,23 @@ exports[`pnpm max stack 2`] = `
         "safe-push-apply": {
           "files": {
             ".nycrc": {
-              "offset": "3477349",
+              "offset": "3477890",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3477565",
+              "offset": "3478106",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3478636",
+              "offset": "3479177",
               "size": 386,
             },
             "package.json": {
-              "offset": "3479022",
+              "offset": "3479563",
               "size": 1453,
             },
             "tsconfig.json": {
-              "offset": "3480475",
+              "offset": "3481016",
               "size": 125,
             },
           },
@@ -31855,23 +31867,23 @@ exports[`pnpm max stack 2`] = `
         "safe-regex-test": {
           "files": {
             ".nycrc": {
-              "offset": "3480600",
+              "offset": "3481141",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3480816",
+              "offset": "3481357",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3481887",
+              "offset": "3482428",
               "size": 405,
             },
             "package.json": {
-              "offset": "3482292",
+              "offset": "3482833",
               "size": 1582,
             },
             "tsconfig.json": {
-              "offset": "3483874",
+              "offset": "3484415",
               "size": 118,
             },
           },
@@ -31879,28 +31891,28 @@ exports[`pnpm max stack 2`] = `
         "semver": {
           "files": {
             "LICENSE": {
-              "offset": "3483992",
+              "offset": "3484533",
               "size": 765,
             },
             "bin": {
               "files": {
                 "semver": {
                   "executable": true,
-                  "offset": "3484757",
+                  "offset": "3485298",
                   "size": 4418,
                 },
               },
             },
             "package.json": {
-              "offset": "3489175",
+              "offset": "3489716",
               "size": 667,
             },
             "range.bnf": {
-              "offset": "3489842",
+              "offset": "3490383",
               "size": 619,
             },
             "semver.js": {
-              "offset": "3490461",
+              "offset": "3491002",
               "size": 40812,
             },
           },
@@ -31908,27 +31920,27 @@ exports[`pnpm max stack 2`] = `
         "set-function-length": {
           "files": {
             ".nycrc": {
-              "offset": "3531273",
+              "offset": "3531814",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3531489",
+              "offset": "3532030",
               "size": 1083,
             },
             "env.js": {
-              "offset": "3532572",
+              "offset": "3533113",
               "size": 867,
             },
             "index.js": {
-              "offset": "3533439",
+              "offset": "3533980",
               "size": 1273,
             },
             "package.json": {
-              "offset": "3534712",
+              "offset": "3535253",
               "size": 1953,
             },
             "tsconfig.json": {
-              "offset": "3536665",
+              "offset": "3537206",
               "size": 116,
             },
           },
@@ -31936,19 +31948,19 @@ exports[`pnpm max stack 2`] = `
         "set-function-name": {
           "files": {
             "LICENSE": {
-              "offset": "3536781",
+              "offset": "3537322",
               "size": 1083,
             },
             "index.js": {
-              "offset": "3537864",
+              "offset": "3538405",
               "size": 744,
             },
             "package.json": {
-              "offset": "3538608",
+              "offset": "3539149",
               "size": 2128,
             },
             "tsconfig.json": {
-              "offset": "3540736",
+              "offset": "3541277",
               "size": 4887,
             },
           },
@@ -31956,31 +31968,31 @@ exports[`pnpm max stack 2`] = `
         "set-proto": {
           "files": {
             ".nycrc": {
-              "offset": "3545623",
+              "offset": "3546164",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "3545762",
+              "offset": "3546303",
               "size": 1071,
             },
             "Object.setPrototypeOf.js": {
-              "offset": "3546833",
+              "offset": "3547374",
               "size": 156,
             },
             "Reflect.setPrototypeOf.js": {
-              "offset": "3546989",
+              "offset": "3547530",
               "size": 150,
             },
             "index.js": {
-              "offset": "3547139",
+              "offset": "3547680",
               "size": 733,
             },
             "package.json": {
-              "offset": "3547872",
+              "offset": "3548413",
               "size": 1452,
             },
             "tsconfig.json": {
-              "offset": "3549324",
+              "offset": "3549865",
               "size": 118,
             },
           },
@@ -31988,15 +32000,15 @@ exports[`pnpm max stack 2`] = `
         "shebang-command": {
           "files": {
             "index.js": {
-              "offset": "3549442",
+              "offset": "3549983",
               "size": 346,
             },
             "license": {
-              "offset": "3549788",
+              "offset": "3550329",
               "size": 1125,
             },
             "package.json": {
-              "offset": "3550913",
+              "offset": "3551454",
               "size": 477,
             },
           },
@@ -32004,15 +32016,15 @@ exports[`pnpm max stack 2`] = `
         "shebang-regex": {
           "files": {
             "index.js": {
-              "offset": "3551390",
+              "offset": "3551931",
               "size": 40,
             },
             "license": {
-              "offset": "3551430",
+              "offset": "3551971",
               "size": 1119,
             },
             "package.json": {
-              "offset": "3552549",
+              "offset": "3553090",
               "size": 419,
             },
           },
@@ -32020,36 +32032,36 @@ exports[`pnpm max stack 2`] = `
         "shell-quote": {
           "files": {
             ".nycrc": {
-              "offset": "3552968",
+              "offset": "3553509",
               "size": 229,
             },
             "LICENSE": {
-              "offset": "3553197",
+              "offset": "3553738",
               "size": 1109,
             },
             "index.js": {
-              "offset": "3554306",
+              "offset": "3554847",
               "size": 87,
             },
             "package.json": {
-              "offset": "3554393",
+              "offset": "3554934",
               "size": 1194,
             },
             "parse.js": {
-              "offset": "3555587",
+              "offset": "3556128",
               "size": 5188,
             },
             "print.py": {
               "executable": true,
-              "offset": "3560775",
+              "offset": "3561316",
               "size": 53,
             },
             "quote.js": {
-              "offset": "3560828",
+              "offset": "3561369",
               "size": 497,
             },
             "security.md": {
-              "offset": "3561325",
+              "offset": "3561866",
               "size": 295,
             },
           },
@@ -32057,27 +32069,27 @@ exports[`pnpm max stack 2`] = `
         "side-channel": {
           "files": {
             ".editorconfig": {
-              "offset": "3561620",
+              "offset": "3562161",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3561765",
+              "offset": "3562306",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3561981",
+              "offset": "3562522",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3563052",
+              "offset": "3563593",
               "size": 1189,
             },
             "package.json": {
-              "offset": "3564241",
+              "offset": "3564782",
               "size": 1564,
             },
             "tsconfig.json": {
-              "offset": "3565805",
+              "offset": "3566346",
               "size": 116,
             },
           },
@@ -32085,27 +32097,27 @@ exports[`pnpm max stack 2`] = `
         "side-channel-list": {
           "files": {
             ".editorconfig": {
-              "offset": "3565921",
+              "offset": "3566462",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3566066",
+              "offset": "3566607",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3566282",
+              "offset": "3566823",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3567353",
+              "offset": "3567894",
               "size": 3391,
             },
             "package.json": {
-              "offset": "3570744",
+              "offset": "3571285",
               "size": 1490,
             },
             "tsconfig.json": {
-              "offset": "3572234",
+              "offset": "3572775",
               "size": 116,
             },
           },
@@ -32113,27 +32125,27 @@ exports[`pnpm max stack 2`] = `
         "side-channel-map": {
           "files": {
             ".editorconfig": {
-              "offset": "3572350",
+              "offset": "3572891",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3572495",
+              "offset": "3573036",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3572711",
+              "offset": "3573252",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3573782",
+              "offset": "3574323",
               "size": 1981,
             },
             "package.json": {
-              "offset": "3575763",
+              "offset": "3576304",
               "size": 1576,
             },
             "tsconfig.json": {
-              "offset": "3577339",
+              "offset": "3577880",
               "size": 116,
             },
           },
@@ -32141,27 +32153,27 @@ exports[`pnpm max stack 2`] = `
         "side-channel-weakmap": {
           "files": {
             ".editorconfig": {
-              "offset": "3577455",
+              "offset": "3577996",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3577600",
+              "offset": "3578141",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3577816",
+              "offset": "3578357",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3578887",
+              "offset": "3579428",
               "size": 2708,
             },
             "package.json": {
-              "offset": "3581595",
+              "offset": "3582136",
               "size": 1646,
             },
             "tsconfig.json": {
-              "offset": "3583241",
+              "offset": "3583782",
               "size": 116,
             },
           },
@@ -32169,15 +32181,15 @@ exports[`pnpm max stack 2`] = `
         "spdx-correct": {
           "files": {
             "LICENSE": {
-              "offset": "3583357",
+              "offset": "3583898",
               "size": 11358,
             },
             "index.js": {
-              "offset": "3594715",
+              "offset": "3595256",
               "size": 10753,
             },
             "package.json": {
-              "offset": "3605468",
+              "offset": "3606009",
               "size": 483,
             },
           },
@@ -32185,15 +32197,15 @@ exports[`pnpm max stack 2`] = `
         "spdx-exceptions": {
           "files": {
             "deprecated.json": {
-              "offset": "3605951",
+              "offset": "3606492",
               "size": 31,
             },
             "index.json": {
-              "offset": "3605982",
+              "offset": "3606523",
               "size": 1731,
             },
             "package.json": {
-              "offset": "3607713",
+              "offset": "3608254",
               "size": 285,
             },
           },
@@ -32201,27 +32213,27 @@ exports[`pnpm max stack 2`] = `
         "spdx-expression-parse": {
           "files": {
             "AUTHORS": {
-              "offset": "3607998",
+              "offset": "3608539",
               "size": 203,
             },
             "LICENSE": {
-              "offset": "3608201",
+              "offset": "3608742",
               "size": 1111,
             },
             "index.js": {
-              "offset": "3609312",
+              "offset": "3609853",
               "size": 143,
             },
             "package.json": {
-              "offset": "3609455",
+              "offset": "3609996",
               "size": 554,
             },
             "parse.js": {
-              "offset": "3610009",
+              "offset": "3610550",
               "size": 2901,
             },
             "scan.js": {
-              "offset": "3612910",
+              "offset": "3613451",
               "size": 2754,
             },
           },
@@ -32229,15 +32241,15 @@ exports[`pnpm max stack 2`] = `
         "spdx-license-ids": {
           "files": {
             "deprecated.json": {
-              "offset": "3615664",
+              "offset": "3616205",
               "size": 512,
             },
             "index.json": {
-              "offset": "3616176",
+              "offset": "3616717",
               "size": 10754,
             },
             "package.json": {
-              "offset": "3626930",
+              "offset": "3627471",
               "size": 301,
             },
           },
@@ -32245,23 +32257,23 @@ exports[`pnpm max stack 2`] = `
         "stop-iteration-iterator": {
           "files": {
             ".nycrc": {
-              "offset": "3627231",
+              "offset": "3627772",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3627447",
+              "offset": "3627988",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3628518",
+              "offset": "3629059",
               "size": 1308,
             },
             "package.json": {
-              "offset": "3629826",
+              "offset": "3630367",
               "size": 1415,
             },
             "tsconfig.json": {
-              "offset": "3631241",
+              "offset": "3631782",
               "size": 67,
             },
           },
@@ -32269,39 +32281,39 @@ exports[`pnpm max stack 2`] = `
         "string.prototype.padend": {
           "files": {
             ".editorconfig": {
-              "offset": "3631308",
+              "offset": "3631849",
               "size": 286,
             },
             ".nycrc": {
-              "offset": "3631594",
+              "offset": "3632135",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "3631733",
+              "offset": "3632274",
               "size": 1084,
             },
             "auto.js": {
-              "offset": "3632817",
+              "offset": "3633358",
               "size": 36,
             },
             "implementation.js": {
-              "offset": "3632853",
+              "offset": "3633394",
               "size": 1109,
             },
             "index.js": {
-              "offset": "3633962",
+              "offset": "3634503",
               "size": 659,
             },
             "package.json": {
-              "offset": "3634621",
+              "offset": "3635162",
               "size": 1694,
             },
             "polyfill.js": {
-              "offset": "3636315",
+              "offset": "3636856",
               "size": 209,
             },
             "shim.js": {
-              "offset": "3636524",
+              "offset": "3637065",
               "size": 334,
             },
           },
@@ -32309,39 +32321,39 @@ exports[`pnpm max stack 2`] = `
         "string.prototype.trim": {
           "files": {
             ".editorconfig": {
-              "offset": "3636858",
+              "offset": "3637399",
               "size": 286,
             },
             ".nycrc": {
-              "offset": "3637144",
+              "offset": "3637685",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "3637283",
+              "offset": "3637824",
               "size": 1081,
             },
             "auto.js": {
-              "offset": "3638364",
+              "offset": "3638905",
               "size": 36,
             },
             "implementation.js": {
-              "offset": "3638400",
+              "offset": "3638941",
               "size": 1173,
             },
             "index.js": {
-              "offset": "3639573",
+              "offset": "3640114",
               "size": 572,
             },
             "package.json": {
-              "offset": "3640145",
+              "offset": "3640686",
               "size": 1863,
             },
             "polyfill.js": {
-              "offset": "3642008",
+              "offset": "3642549",
               "size": 547,
             },
             "shim.js": {
-              "offset": "3642555",
+              "offset": "3643096",
               "size": 494,
             },
           },
@@ -32349,39 +32361,39 @@ exports[`pnpm max stack 2`] = `
         "string.prototype.trimend": {
           "files": {
             ".editorconfig": {
-              "offset": "3643049",
+              "offset": "3643590",
               "size": 286,
             },
             ".nycrc": {
-              "offset": "3643335",
+              "offset": "3643876",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "3643474",
+              "offset": "3644015",
               "size": 1073,
             },
             "auto.js": {
-              "offset": "3644547",
+              "offset": "3645088",
               "size": 36,
             },
             "implementation.js": {
-              "offset": "3644583",
+              "offset": "3645124",
               "size": 635,
             },
             "index.js": {
-              "offset": "3645218",
+              "offset": "3645759",
               "size": 572,
             },
             "package.json": {
-              "offset": "3645790",
+              "offset": "3646331",
               "size": 1247,
             },
             "polyfill.js": {
-              "offset": "3647037",
+              "offset": "3647578",
               "size": 458,
             },
             "shim.js": {
-              "offset": "3647495",
+              "offset": "3648036",
               "size": 329,
             },
           },
@@ -32389,39 +32401,39 @@ exports[`pnpm max stack 2`] = `
         "string.prototype.trimstart": {
           "files": {
             ".editorconfig": {
-              "offset": "3647824",
+              "offset": "3648365",
               "size": 286,
             },
             ".nycrc": {
-              "offset": "3648110",
+              "offset": "3648651",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "3648249",
+              "offset": "3648790",
               "size": 1073,
             },
             "auto.js": {
-              "offset": "3649322",
+              "offset": "3649863",
               "size": 36,
             },
             "implementation.js": {
-              "offset": "3649358",
+              "offset": "3649899",
               "size": 650,
             },
             "index.js": {
-              "offset": "3650008",
+              "offset": "3650549",
               "size": 572,
             },
             "package.json": {
-              "offset": "3650580",
+              "offset": "3651121",
               "size": 1219,
             },
             "polyfill.js": {
-              "offset": "3651799",
+              "offset": "3652340",
               "size": 463,
             },
             "shim.js": {
-              "offset": "3652262",
+              "offset": "3652803",
               "size": 337,
             },
           },
@@ -32429,15 +32441,15 @@ exports[`pnpm max stack 2`] = `
         "strip-bom": {
           "files": {
             "index.js": {
-              "offset": "3652599",
+              "offset": "3653140",
               "size": 317,
             },
             "license": {
-              "offset": "3652916",
+              "offset": "3653457",
               "size": 1119,
             },
             "package.json": {
-              "offset": "3654035",
+              "offset": "3654576",
               "size": 423,
             },
           },
@@ -32445,19 +32457,19 @@ exports[`pnpm max stack 2`] = `
         "supports-color": {
           "files": {
             "browser.js": {
-              "offset": "3654458",
+              "offset": "3654999",
               "size": 67,
             },
             "index.js": {
-              "offset": "3654525",
+              "offset": "3655066",
               "size": 2771,
             },
             "license": {
-              "offset": "3657296",
+              "offset": "3657837",
               "size": 1109,
             },
             "package.json": {
-              "offset": "3658405",
+              "offset": "3658946",
               "size": 556,
             },
           },
@@ -32465,23 +32477,23 @@ exports[`pnpm max stack 2`] = `
         "supports-preserve-symlinks-flag": {
           "files": {
             ".nycrc": {
-              "offset": "3658961",
+              "offset": "3659502",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "3659100",
+              "offset": "3659641",
               "size": 1067,
             },
             "browser.js": {
-              "offset": "3660167",
+              "offset": "3660708",
               "size": 38,
             },
             "index.js": {
-              "offset": "3660205",
+              "offset": "3660746",
               "size": 293,
             },
             "package.json": {
-              "offset": "3660498",
+              "offset": "3661039",
               "size": 1266,
             },
           },
@@ -32489,23 +32501,23 @@ exports[`pnpm max stack 2`] = `
         "typed-array-buffer": {
           "files": {
             ".nycrc": {
-              "offset": "3661764",
+              "offset": "3662305",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3661980",
+              "offset": "3662521",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3663051",
+              "offset": "3663592",
               "size": 591,
             },
             "package.json": {
-              "offset": "3663642",
+              "offset": "3664183",
               "size": 1593,
             },
             "tsconfig.json": {
-              "offset": "3665235",
+              "offset": "3665776",
               "size": 116,
             },
           },
@@ -32513,23 +32525,23 @@ exports[`pnpm max stack 2`] = `
         "typed-array-byte-length": {
           "files": {
             ".nycrc": {
-              "offset": "3665351",
+              "offset": "3665892",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3665567",
+              "offset": "3666108",
               "size": 1067,
             },
             "index.js": {
-              "offset": "3666634",
+              "offset": "3667175",
               "size": 2746,
             },
             "package.json": {
-              "offset": "3669380",
+              "offset": "3669921",
               "size": 2015,
             },
             "tsconfig.json": {
-              "offset": "3671395",
+              "offset": "3671936",
               "size": 116,
             },
           },
@@ -32537,23 +32549,23 @@ exports[`pnpm max stack 2`] = `
         "typed-array-byte-offset": {
           "files": {
             ".nycrc": {
-              "offset": "3671511",
+              "offset": "3672052",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3671727",
+              "offset": "3672268",
               "size": 1067,
             },
             "index.js": {
-              "offset": "3672794",
+              "offset": "3673335",
               "size": 2486,
             },
             "package.json": {
-              "offset": "3675280",
+              "offset": "3675821",
               "size": 2124,
             },
             "tsconfig.json": {
-              "offset": "3677404",
+              "offset": "3677945",
               "size": 145,
             },
           },
@@ -32561,23 +32573,23 @@ exports[`pnpm max stack 2`] = `
         "typed-array-length": {
           "files": {
             ".nycrc": {
-              "offset": "3677549",
+              "offset": "3678090",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3677765",
+              "offset": "3678306",
               "size": 1067,
             },
             "index.js": {
-              "offset": "3678832",
+              "offset": "3679373",
               "size": 2942,
             },
             "package.json": {
-              "offset": "3681774",
+              "offset": "3682315",
               "size": 2000,
             },
             "tsconfig.json": {
-              "offset": "3683774",
+              "offset": "3684315",
               "size": 145,
             },
           },
@@ -32585,27 +32597,27 @@ exports[`pnpm max stack 2`] = `
         "unbox-primitive": {
           "files": {
             ".editorconfig": {
-              "offset": "3683919",
+              "offset": "3684460",
               "size": 286,
             },
             ".nycrc": {
-              "offset": "3684205",
+              "offset": "3684746",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3684421",
+              "offset": "3684962",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3685492",
+              "offset": "3686033",
               "size": 1532,
             },
             "package.json": {
-              "offset": "3687024",
+              "offset": "3687565",
               "size": 1537,
             },
             "tsconfig.json": {
-              "offset": "3688561",
+              "offset": "3689102",
               "size": 68,
             },
           },
@@ -32613,15 +32625,15 @@ exports[`pnpm max stack 2`] = `
         "validate-npm-package-license": {
           "files": {
             "LICENSE": {
-              "offset": "3688629",
+              "offset": "3689170",
               "size": 11358,
             },
             "index.js": {
-              "offset": "3699987",
+              "offset": "3700528",
               "size": 1925,
             },
             "package.json": {
-              "offset": "3701912",
+              "offset": "3702453",
               "size": 519,
             },
           },
@@ -32629,24 +32641,24 @@ exports[`pnpm max stack 2`] = `
         "which": {
           "files": {
             "LICENSE": {
-              "offset": "3702431",
+              "offset": "3702972",
               "size": 765,
             },
             "bin": {
               "files": {
                 "which": {
                   "executable": true,
-                  "offset": "3703196",
+                  "offset": "3703737",
                   "size": 985,
                 },
               },
             },
             "package.json": {
-              "offset": "3704181",
+              "offset": "3704722",
               "size": 565,
             },
             "which.js": {
-              "offset": "3704746",
+              "offset": "3705287",
               "size": 3184,
             },
           },
@@ -32654,27 +32666,27 @@ exports[`pnpm max stack 2`] = `
         "which-boxed-primitive": {
           "files": {
             ".editorconfig": {
-              "offset": "3707930",
+              "offset": "3708471",
               "size": 286,
             },
             ".nycrc": {
-              "offset": "3708216",
+              "offset": "3708757",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3708432",
+              "offset": "3708973",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3709503",
+              "offset": "3710044",
               "size": 718,
             },
             "package.json": {
-              "offset": "3710221",
+              "offset": "3710762",
               "size": 1535,
             },
             "tsconfig.json": {
-              "offset": "3711756",
+              "offset": "3712297",
               "size": 114,
             },
           },
@@ -32682,23 +32694,23 @@ exports[`pnpm max stack 2`] = `
         "which-builtin-type": {
           "files": {
             ".nycrc": {
-              "offset": "3711870",
+              "offset": "3712411",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "3712009",
+              "offset": "3712550",
               "size": 1073,
             },
             "index.js": {
-              "offset": "3713082",
+              "offset": "3713623",
               "size": 3952,
             },
             "package.json": {
-              "offset": "3717034",
+              "offset": "3717575",
               "size": 2562,
             },
             "tsconfig.json": {
-              "offset": "3719596",
+              "offset": "3720137",
               "size": 123,
             },
           },
@@ -32706,23 +32718,23 @@ exports[`pnpm max stack 2`] = `
         "which-collection": {
           "files": {
             ".nycrc": {
-              "offset": "3719719",
+              "offset": "3720260",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3719935",
+              "offset": "3720476",
               "size": 1067,
             },
             "index.js": {
-              "offset": "3721002",
+              "offset": "3721543",
               "size": 509,
             },
             "package.json": {
-              "offset": "3721511",
+              "offset": "3722052",
               "size": 1615,
             },
             "tsconfig.json": {
-              "offset": "3723126",
+              "offset": "3723667",
               "size": 3611,
             },
           },
@@ -32730,27 +32742,27 @@ exports[`pnpm max stack 2`] = `
         "which-typed-array": {
           "files": {
             ".editorconfig": {
-              "offset": "3726737",
+              "offset": "3727278",
               "size": 286,
             },
             ".nycrc": {
-              "offset": "3727023",
+              "offset": "3727564",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3727239",
+              "offset": "3727780",
               "size": 1082,
             },
             "index.js": {
-              "offset": "3728321",
+              "offset": "3728862",
               "size": 3647,
             },
             "package.json": {
-              "offset": "3731968",
+              "offset": "3732509",
               "size": 2305,
             },
             "tsconfig.json": {
-              "offset": "3734273",
+              "offset": "3734814",
               "size": 123,
             },
           },
@@ -32758,7 +32770,7 @@ exports[`pnpm max stack 2`] = `
       },
     },
     "package.json": {
-      "offset": "3735393",
+      "offset": "3735934",
       "size": 367,
     },
   },
@@ -37972,31 +37984,71 @@ exports[`yarn electron-clear-data 2`] = `
 {
   "files": {
     "index.html": {
-      "offset": "8063",
+      "offset": "26472",
       "size": 378,
     },
     "index.js": {
-      "offset": "8441",
+      "offset": "26850",
       "size": 619,
     },
     "node_modules": {
       "files": {
+        "debug": {
+          "files": {
+            "LICENSE": {
+              "offset": "0",
+              "size": 1107,
+            },
+            "Makefile": {
+              "offset": "1107",
+              "size": 1234,
+            },
+            "node.js": {
+              "offset": "2341",
+              "size": 40,
+            },
+            "package.json": {
+              "offset": "2381",
+              "size": 830,
+            },
+            "src": {
+              "files": {
+                "browser.js": {
+                  "offset": "3211",
+                  "size": 5707,
+                },
+                "debug.js": {
+                  "offset": "8918",
+                  "size": 4889,
+                },
+                "index.js": {
+                  "offset": "13807",
+                  "size": 263,
+                },
+                "node.js": {
+                  "offset": "14070",
+                  "size": 4339,
+                },
+              },
+            },
+          },
+        },
         "electron-clear-data": {
           "files": {
             "LICENSE.md": {
-              "offset": "0",
+              "offset": "18409",
               "size": 1059,
             },
             "dist": {
               "files": {
                 "main.js": {
-                  "offset": "1059",
+                  "offset": "19468",
                   "size": 1734,
                 },
               },
             },
             "package.json": {
-              "offset": "2793",
+              "offset": "21202",
               "size": 960,
             },
           },
@@ -38004,15 +38056,15 @@ exports[`yarn electron-clear-data 2`] = `
         "ms": {
           "files": {
             "index.js": {
-              "offset": "3753",
+              "offset": "22162",
               "size": 2764,
             },
             "license.md": {
-              "offset": "6517",
+              "offset": "24926",
               "size": 1077,
             },
             "package.json": {
-              "offset": "7594",
+              "offset": "26003",
               "size": 469,
             },
           },
@@ -38020,7 +38072,7 @@ exports[`yarn electron-clear-data 2`] = `
       },
     },
     "package.json": {
-      "offset": "9060",
+      "offset": "27469",
       "size": 429,
     },
   },
@@ -76464,326 +76516,6 @@ exports[`yarn several workspaces 2`] = `
             },
           },
         },
-        "test-app": {
-          "files": {
-            "dist": {
-              "files": {
-                "linux-unpacked": {
-                  "files": {
-                    "LICENSE.electron.txt": {
-                      "size": 1096,
-                      "unpacked": true,
-                    },
-                    "LICENSES.chromium.html": {
-                      "size": 6762117,
-                      "unpacked": true,
-                    },
-                    "chrome-sandbox": {
-                      "size": 54000,
-                      "unpacked": true,
-                    },
-                    "chrome_100_percent.pak": {
-                      "size": 130438,
-                      "unpacked": true,
-                    },
-                    "chrome_200_percent.pak": {
-                      "size": 181852,
-                      "unpacked": true,
-                    },
-                    "chrome_crashpad_handler": {
-                      "size": 1271152,
-                      "unpacked": true,
-                    },
-                    "electron": {
-                      "size": 166448248,
-                      "unpacked": true,
-                    },
-                    "icudtl.dat": {
-                      "size": 10541296,
-                      "unpacked": true,
-                    },
-                    "libEGL.so": {
-                      "size": 250496,
-                      "unpacked": true,
-                    },
-                    "libGLESv2.so": {
-                      "size": 6537376,
-                      "unpacked": true,
-                    },
-                    "libffmpeg.so": {
-                      "size": 2855152,
-                      "unpacked": true,
-                    },
-                    "libvk_swiftshader.so": {
-                      "size": 4497352,
-                      "unpacked": true,
-                    },
-                    "libvulkan.so.1": {
-                      "size": 6403496,
-                      "unpacked": true,
-                    },
-                    "locales": {
-                      "files": {
-                        "af.pak": {
-                          "size": 361360,
-                          "unpacked": true,
-                        },
-                        "am.pak": {
-                          "size": 582976,
-                          "unpacked": true,
-                        },
-                        "ar.pak": {
-                          "size": 638621,
-                          "unpacked": true,
-                        },
-                        "bg.pak": {
-                          "size": 666681,
-                          "unpacked": true,
-                        },
-                        "bn.pak": {
-                          "size": 858037,
-                          "unpacked": true,
-                        },
-                        "ca.pak": {
-                          "size": 408724,
-                          "unpacked": true,
-                        },
-                        "cs.pak": {
-                          "size": 418535,
-                          "unpacked": true,
-                        },
-                        "da.pak": {
-                          "size": 379135,
-                          "unpacked": true,
-                        },
-                        "de.pak": {
-                          "size": 405875,
-                          "unpacked": true,
-                        },
-                        "el.pak": {
-                          "size": 728091,
-                          "unpacked": true,
-                        },
-                        "en-GB.pak": {
-                          "size": 331104,
-                          "unpacked": true,
-                        },
-                        "en-US.pak": {
-                          "size": 333901,
-                          "unpacked": true,
-                        },
-                        "es-419.pak": {
-                          "size": 403951,
-                          "unpacked": true,
-                        },
-                        "es.pak": {
-                          "size": 403449,
-                          "unpacked": true,
-                        },
-                        "et.pak": {
-                          "size": 364351,
-                          "unpacked": true,
-                        },
-                        "fa.pak": {
-                          "size": 590425,
-                          "unpacked": true,
-                        },
-                        "fi.pak": {
-                          "size": 373251,
-                          "unpacked": true,
-                        },
-                        "fil.pak": {
-                          "size": 419012,
-                          "unpacked": true,
-                        },
-                        "fr.pak": {
-                          "size": 435718,
-                          "unpacked": true,
-                        },
-                        "gu.pak": {
-                          "size": 831842,
-                          "unpacked": true,
-                        },
-                        "he.pak": {
-                          "size": 518723,
-                          "unpacked": true,
-                        },
-                        "hi.pak": {
-                          "size": 868254,
-                          "unpacked": true,
-                        },
-                        "hr.pak": {
-                          "size": 405736,
-                          "unpacked": true,
-                        },
-                        "hu.pak": {
-                          "size": 436326,
-                          "unpacked": true,
-                        },
-                        "id.pak": {
-                          "size": 358308,
-                          "unpacked": true,
-                        },
-                        "it.pak": {
-                          "size": 396550,
-                          "unpacked": true,
-                        },
-                        "ja.pak": {
-                          "size": 482846,
-                          "unpacked": true,
-                        },
-                        "kn.pak": {
-                          "size": 959942,
-                          "unpacked": true,
-                        },
-                        "ko.pak": {
-                          "size": 406826,
-                          "unpacked": true,
-                        },
-                        "lt.pak": {
-                          "size": 438701,
-                          "unpacked": true,
-                        },
-                        "lv.pak": {
-                          "size": 436398,
-                          "unpacked": true,
-                        },
-                        "ml.pak": {
-                          "size": 997439,
-                          "unpacked": true,
-                        },
-                        "mr.pak": {
-                          "size": 815839,
-                          "unpacked": true,
-                        },
-                        "ms.pak": {
-                          "size": 373185,
-                          "unpacked": true,
-                        },
-                        "nb.pak": {
-                          "size": 366543,
-                          "unpacked": true,
-                        },
-                        "nl.pak": {
-                          "size": 378830,
-                          "unpacked": true,
-                        },
-                        "pl.pak": {
-                          "size": 421058,
-                          "unpacked": true,
-                        },
-                        "pt-BR.pak": {
-                          "size": 398282,
-                          "unpacked": true,
-                        },
-                        "pt-PT.pak": {
-                          "size": 399365,
-                          "unpacked": true,
-                        },
-                        "ro.pak": {
-                          "size": 411798,
-                          "unpacked": true,
-                        },
-                        "ru.pak": {
-                          "size": 672301,
-                          "unpacked": true,
-                        },
-                        "sk.pak": {
-                          "size": 425041,
-                          "unpacked": true,
-                        },
-                        "sl.pak": {
-                          "size": 410279,
-                          "unpacked": true,
-                        },
-                        "sr.pak": {
-                          "size": 630111,
-                          "unpacked": true,
-                        },
-                        "sv.pak": {
-                          "size": 369571,
-                          "unpacked": true,
-                        },
-                        "sw.pak": {
-                          "size": 387150,
-                          "unpacked": true,
-                        },
-                        "ta.pak": {
-                          "size": 985086,
-                          "unpacked": true,
-                        },
-                        "te.pak": {
-                          "size": 915052,
-                          "unpacked": true,
-                        },
-                        "th.pak": {
-                          "size": 770152,
-                          "unpacked": true,
-                        },
-                        "tr.pak": {
-                          "size": 393860,
-                          "unpacked": true,
-                        },
-                        "uk.pak": {
-                          "size": 672366,
-                          "unpacked": true,
-                        },
-                        "ur.pak": {
-                          "size": 584666,
-                          "unpacked": true,
-                        },
-                        "vi.pak": {
-                          "size": 465003,
-                          "unpacked": true,
-                        },
-                        "zh-CN.pak": {
-                          "size": 339920,
-                          "unpacked": true,
-                        },
-                        "zh-TW.pak": {
-                          "size": 337257,
-                          "unpacked": true,
-                        },
-                      },
-                      "unpacked": true,
-                    },
-                    "resources.pak": {
-                      "size": 5458761,
-                      "unpacked": true,
-                    },
-                    "snapshot_blob.bin": {
-                      "size": 162352,
-                      "unpacked": true,
-                    },
-                    "v8_context_snapshot.bin": {
-                      "size": 476792,
-                      "unpacked": true,
-                    },
-                    "vk_swiftshader_icd.json": {
-                      "size": 107,
-                      "unpacked": true,
-                    },
-                  },
-                  "unpacked": true,
-                },
-              },
-              "unpacked": true,
-            },
-            "index.html": {
-              "size": 841,
-              "unpacked": true,
-            },
-            "index.js": {
-              "size": 2501,
-              "unpacked": true,
-            },
-            "package.json": {
-              "size": 326,
-              "unpacked": true,
-            },
-          },
-          "unpacked": true,
-        },
       },
     },
     "package.json": {
@@ -76905,326 +76637,6 @@ exports[`yarn several workspaces and asarUnpack 2`] = `
             },
             "package.json": {
               "size": 469,
-              "unpacked": true,
-            },
-          },
-          "unpacked": true,
-        },
-        "test-app": {
-          "files": {
-            "dist": {
-              "files": {
-                "linux-unpacked": {
-                  "files": {
-                    "LICENSE.electron.txt": {
-                      "size": 1096,
-                      "unpacked": true,
-                    },
-                    "LICENSES.chromium.html": {
-                      "size": 6762117,
-                      "unpacked": true,
-                    },
-                    "chrome-sandbox": {
-                      "size": 54000,
-                      "unpacked": true,
-                    },
-                    "chrome_100_percent.pak": {
-                      "size": 130438,
-                      "unpacked": true,
-                    },
-                    "chrome_200_percent.pak": {
-                      "size": 181852,
-                      "unpacked": true,
-                    },
-                    "chrome_crashpad_handler": {
-                      "size": 1271152,
-                      "unpacked": true,
-                    },
-                    "electron": {
-                      "size": 166448248,
-                      "unpacked": true,
-                    },
-                    "icudtl.dat": {
-                      "size": 10541296,
-                      "unpacked": true,
-                    },
-                    "libEGL.so": {
-                      "size": 250496,
-                      "unpacked": true,
-                    },
-                    "libGLESv2.so": {
-                      "size": 6537376,
-                      "unpacked": true,
-                    },
-                    "libffmpeg.so": {
-                      "size": 2855152,
-                      "unpacked": true,
-                    },
-                    "libvk_swiftshader.so": {
-                      "size": 4497352,
-                      "unpacked": true,
-                    },
-                    "libvulkan.so.1": {
-                      "size": 6403496,
-                      "unpacked": true,
-                    },
-                    "locales": {
-                      "files": {
-                        "af.pak": {
-                          "size": 361360,
-                          "unpacked": true,
-                        },
-                        "am.pak": {
-                          "size": 582976,
-                          "unpacked": true,
-                        },
-                        "ar.pak": {
-                          "size": 638621,
-                          "unpacked": true,
-                        },
-                        "bg.pak": {
-                          "size": 666681,
-                          "unpacked": true,
-                        },
-                        "bn.pak": {
-                          "size": 858037,
-                          "unpacked": true,
-                        },
-                        "ca.pak": {
-                          "size": 408724,
-                          "unpacked": true,
-                        },
-                        "cs.pak": {
-                          "size": 418535,
-                          "unpacked": true,
-                        },
-                        "da.pak": {
-                          "size": 379135,
-                          "unpacked": true,
-                        },
-                        "de.pak": {
-                          "size": 405875,
-                          "unpacked": true,
-                        },
-                        "el.pak": {
-                          "size": 728091,
-                          "unpacked": true,
-                        },
-                        "en-GB.pak": {
-                          "size": 331104,
-                          "unpacked": true,
-                        },
-                        "en-US.pak": {
-                          "size": 333901,
-                          "unpacked": true,
-                        },
-                        "es-419.pak": {
-                          "size": 403951,
-                          "unpacked": true,
-                        },
-                        "es.pak": {
-                          "size": 403449,
-                          "unpacked": true,
-                        },
-                        "et.pak": {
-                          "size": 364351,
-                          "unpacked": true,
-                        },
-                        "fa.pak": {
-                          "size": 590425,
-                          "unpacked": true,
-                        },
-                        "fi.pak": {
-                          "size": 373251,
-                          "unpacked": true,
-                        },
-                        "fil.pak": {
-                          "size": 419012,
-                          "unpacked": true,
-                        },
-                        "fr.pak": {
-                          "size": 435718,
-                          "unpacked": true,
-                        },
-                        "gu.pak": {
-                          "size": 831842,
-                          "unpacked": true,
-                        },
-                        "he.pak": {
-                          "size": 518723,
-                          "unpacked": true,
-                        },
-                        "hi.pak": {
-                          "size": 868254,
-                          "unpacked": true,
-                        },
-                        "hr.pak": {
-                          "size": 405736,
-                          "unpacked": true,
-                        },
-                        "hu.pak": {
-                          "size": 436326,
-                          "unpacked": true,
-                        },
-                        "id.pak": {
-                          "size": 358308,
-                          "unpacked": true,
-                        },
-                        "it.pak": {
-                          "size": 396550,
-                          "unpacked": true,
-                        },
-                        "ja.pak": {
-                          "size": 482846,
-                          "unpacked": true,
-                        },
-                        "kn.pak": {
-                          "size": 959942,
-                          "unpacked": true,
-                        },
-                        "ko.pak": {
-                          "size": 406826,
-                          "unpacked": true,
-                        },
-                        "lt.pak": {
-                          "size": 438701,
-                          "unpacked": true,
-                        },
-                        "lv.pak": {
-                          "size": 436398,
-                          "unpacked": true,
-                        },
-                        "ml.pak": {
-                          "size": 997439,
-                          "unpacked": true,
-                        },
-                        "mr.pak": {
-                          "size": 815839,
-                          "unpacked": true,
-                        },
-                        "ms.pak": {
-                          "size": 373185,
-                          "unpacked": true,
-                        },
-                        "nb.pak": {
-                          "size": 366543,
-                          "unpacked": true,
-                        },
-                        "nl.pak": {
-                          "size": 378830,
-                          "unpacked": true,
-                        },
-                        "pl.pak": {
-                          "size": 421058,
-                          "unpacked": true,
-                        },
-                        "pt-BR.pak": {
-                          "size": 398282,
-                          "unpacked": true,
-                        },
-                        "pt-PT.pak": {
-                          "size": 399365,
-                          "unpacked": true,
-                        },
-                        "ro.pak": {
-                          "size": 411798,
-                          "unpacked": true,
-                        },
-                        "ru.pak": {
-                          "size": 672301,
-                          "unpacked": true,
-                        },
-                        "sk.pak": {
-                          "size": 425041,
-                          "unpacked": true,
-                        },
-                        "sl.pak": {
-                          "size": 410279,
-                          "unpacked": true,
-                        },
-                        "sr.pak": {
-                          "size": 630111,
-                          "unpacked": true,
-                        },
-                        "sv.pak": {
-                          "size": 369571,
-                          "unpacked": true,
-                        },
-                        "sw.pak": {
-                          "size": 387150,
-                          "unpacked": true,
-                        },
-                        "ta.pak": {
-                          "size": 985086,
-                          "unpacked": true,
-                        },
-                        "te.pak": {
-                          "size": 915052,
-                          "unpacked": true,
-                        },
-                        "th.pak": {
-                          "size": 770152,
-                          "unpacked": true,
-                        },
-                        "tr.pak": {
-                          "size": 393860,
-                          "unpacked": true,
-                        },
-                        "uk.pak": {
-                          "size": 672366,
-                          "unpacked": true,
-                        },
-                        "ur.pak": {
-                          "size": 584666,
-                          "unpacked": true,
-                        },
-                        "vi.pak": {
-                          "size": 465003,
-                          "unpacked": true,
-                        },
-                        "zh-CN.pak": {
-                          "size": 339920,
-                          "unpacked": true,
-                        },
-                        "zh-TW.pak": {
-                          "size": 337257,
-                          "unpacked": true,
-                        },
-                      },
-                      "unpacked": true,
-                    },
-                    "resources.pak": {
-                      "size": 5458761,
-                      "unpacked": true,
-                    },
-                    "snapshot_blob.bin": {
-                      "size": 162352,
-                      "unpacked": true,
-                    },
-                    "v8_context_snapshot.bin": {
-                      "size": 476792,
-                      "unpacked": true,
-                    },
-                    "vk_swiftshader_icd.json": {
-                      "size": 107,
-                      "unpacked": true,
-                    },
-                  },
-                  "unpacked": true,
-                },
-              },
-              "unpacked": true,
-            },
-            "index.html": {
-              "size": 841,
-              "unpacked": true,
-            },
-            "index.js": {
-              "size": 2501,
-              "unpacked": true,
-            },
-            "package.json": {
-              "size": 326,
               "unpacked": true,
             },
           },
@@ -87898,326 +87310,6 @@ exports[`yarn workspace 2`] = `
             },
           },
         },
-        "test-app": {
-          "files": {
-            "dist": {
-              "files": {
-                "linux-unpacked": {
-                  "files": {
-                    "LICENSE.electron.txt": {
-                      "size": 1096,
-                      "unpacked": true,
-                    },
-                    "LICENSES.chromium.html": {
-                      "size": 6762117,
-                      "unpacked": true,
-                    },
-                    "chrome-sandbox": {
-                      "size": 54000,
-                      "unpacked": true,
-                    },
-                    "chrome_100_percent.pak": {
-                      "size": 130438,
-                      "unpacked": true,
-                    },
-                    "chrome_200_percent.pak": {
-                      "size": 181852,
-                      "unpacked": true,
-                    },
-                    "chrome_crashpad_handler": {
-                      "size": 1271152,
-                      "unpacked": true,
-                    },
-                    "electron": {
-                      "size": 166448248,
-                      "unpacked": true,
-                    },
-                    "icudtl.dat": {
-                      "size": 10541296,
-                      "unpacked": true,
-                    },
-                    "libEGL.so": {
-                      "size": 250496,
-                      "unpacked": true,
-                    },
-                    "libGLESv2.so": {
-                      "size": 6537376,
-                      "unpacked": true,
-                    },
-                    "libffmpeg.so": {
-                      "size": 2855152,
-                      "unpacked": true,
-                    },
-                    "libvk_swiftshader.so": {
-                      "size": 4497352,
-                      "unpacked": true,
-                    },
-                    "libvulkan.so.1": {
-                      "size": 6403496,
-                      "unpacked": true,
-                    },
-                    "locales": {
-                      "files": {
-                        "af.pak": {
-                          "size": 361360,
-                          "unpacked": true,
-                        },
-                        "am.pak": {
-                          "size": 582976,
-                          "unpacked": true,
-                        },
-                        "ar.pak": {
-                          "size": 638621,
-                          "unpacked": true,
-                        },
-                        "bg.pak": {
-                          "size": 666681,
-                          "unpacked": true,
-                        },
-                        "bn.pak": {
-                          "size": 858037,
-                          "unpacked": true,
-                        },
-                        "ca.pak": {
-                          "size": 408724,
-                          "unpacked": true,
-                        },
-                        "cs.pak": {
-                          "size": 418535,
-                          "unpacked": true,
-                        },
-                        "da.pak": {
-                          "size": 379135,
-                          "unpacked": true,
-                        },
-                        "de.pak": {
-                          "size": 405875,
-                          "unpacked": true,
-                        },
-                        "el.pak": {
-                          "size": 728091,
-                          "unpacked": true,
-                        },
-                        "en-GB.pak": {
-                          "size": 331104,
-                          "unpacked": true,
-                        },
-                        "en-US.pak": {
-                          "size": 333901,
-                          "unpacked": true,
-                        },
-                        "es-419.pak": {
-                          "size": 403951,
-                          "unpacked": true,
-                        },
-                        "es.pak": {
-                          "size": 403449,
-                          "unpacked": true,
-                        },
-                        "et.pak": {
-                          "size": 364351,
-                          "unpacked": true,
-                        },
-                        "fa.pak": {
-                          "size": 590425,
-                          "unpacked": true,
-                        },
-                        "fi.pak": {
-                          "size": 373251,
-                          "unpacked": true,
-                        },
-                        "fil.pak": {
-                          "size": 419012,
-                          "unpacked": true,
-                        },
-                        "fr.pak": {
-                          "size": 435718,
-                          "unpacked": true,
-                        },
-                        "gu.pak": {
-                          "size": 831842,
-                          "unpacked": true,
-                        },
-                        "he.pak": {
-                          "size": 518723,
-                          "unpacked": true,
-                        },
-                        "hi.pak": {
-                          "size": 868254,
-                          "unpacked": true,
-                        },
-                        "hr.pak": {
-                          "size": 405736,
-                          "unpacked": true,
-                        },
-                        "hu.pak": {
-                          "size": 436326,
-                          "unpacked": true,
-                        },
-                        "id.pak": {
-                          "size": 358308,
-                          "unpacked": true,
-                        },
-                        "it.pak": {
-                          "size": 396550,
-                          "unpacked": true,
-                        },
-                        "ja.pak": {
-                          "size": 482846,
-                          "unpacked": true,
-                        },
-                        "kn.pak": {
-                          "size": 959942,
-                          "unpacked": true,
-                        },
-                        "ko.pak": {
-                          "size": 406826,
-                          "unpacked": true,
-                        },
-                        "lt.pak": {
-                          "size": 438701,
-                          "unpacked": true,
-                        },
-                        "lv.pak": {
-                          "size": 436398,
-                          "unpacked": true,
-                        },
-                        "ml.pak": {
-                          "size": 997439,
-                          "unpacked": true,
-                        },
-                        "mr.pak": {
-                          "size": 815839,
-                          "unpacked": true,
-                        },
-                        "ms.pak": {
-                          "size": 373185,
-                          "unpacked": true,
-                        },
-                        "nb.pak": {
-                          "size": 366543,
-                          "unpacked": true,
-                        },
-                        "nl.pak": {
-                          "size": 378830,
-                          "unpacked": true,
-                        },
-                        "pl.pak": {
-                          "size": 421058,
-                          "unpacked": true,
-                        },
-                        "pt-BR.pak": {
-                          "size": 398282,
-                          "unpacked": true,
-                        },
-                        "pt-PT.pak": {
-                          "size": 399365,
-                          "unpacked": true,
-                        },
-                        "ro.pak": {
-                          "size": 411798,
-                          "unpacked": true,
-                        },
-                        "ru.pak": {
-                          "size": 672301,
-                          "unpacked": true,
-                        },
-                        "sk.pak": {
-                          "size": 425041,
-                          "unpacked": true,
-                        },
-                        "sl.pak": {
-                          "size": 410279,
-                          "unpacked": true,
-                        },
-                        "sr.pak": {
-                          "size": 630111,
-                          "unpacked": true,
-                        },
-                        "sv.pak": {
-                          "size": 369571,
-                          "unpacked": true,
-                        },
-                        "sw.pak": {
-                          "size": 387150,
-                          "unpacked": true,
-                        },
-                        "ta.pak": {
-                          "size": 985086,
-                          "unpacked": true,
-                        },
-                        "te.pak": {
-                          "size": 915052,
-                          "unpacked": true,
-                        },
-                        "th.pak": {
-                          "size": 770152,
-                          "unpacked": true,
-                        },
-                        "tr.pak": {
-                          "size": 393860,
-                          "unpacked": true,
-                        },
-                        "uk.pak": {
-                          "size": 672366,
-                          "unpacked": true,
-                        },
-                        "ur.pak": {
-                          "size": 584666,
-                          "unpacked": true,
-                        },
-                        "vi.pak": {
-                          "size": 465003,
-                          "unpacked": true,
-                        },
-                        "zh-CN.pak": {
-                          "size": 339920,
-                          "unpacked": true,
-                        },
-                        "zh-TW.pak": {
-                          "size": 337257,
-                          "unpacked": true,
-                        },
-                      },
-                      "unpacked": true,
-                    },
-                    "resources.pak": {
-                      "size": 5458761,
-                      "unpacked": true,
-                    },
-                    "snapshot_blob.bin": {
-                      "size": 162352,
-                      "unpacked": true,
-                    },
-                    "v8_context_snapshot.bin": {
-                      "size": 476792,
-                      "unpacked": true,
-                    },
-                    "vk_swiftshader_icd.json": {
-                      "size": 107,
-                      "unpacked": true,
-                    },
-                  },
-                  "unpacked": true,
-                },
-              },
-              "unpacked": true,
-            },
-            "index.html": {
-              "size": 841,
-              "unpacked": true,
-            },
-            "index.js": {
-              "size": 2501,
-              "unpacked": true,
-            },
-            "package.json": {
-              "size": 320,
-              "unpacked": true,
-            },
-          },
-          "unpacked": true,
-        },
       },
     },
     "package.json": {
@@ -88247,334 +87339,6 @@ exports[`yarn workspace for scope name 2`] = `
     },
     "node_modules": {
       "files": {
-        "@scope": {
-          "files": {
-            "xxx-app": {
-              "files": {
-                ".yarnrc.yml": {
-                  "size": 24,
-                  "unpacked": true,
-                },
-                "dist": {
-                  "files": {
-                    "linux-unpacked": {
-                      "files": {
-                        "LICENSE.electron.txt": {
-                          "size": 1096,
-                          "unpacked": true,
-                        },
-                        "LICENSES.chromium.html": {
-                          "size": 6762117,
-                          "unpacked": true,
-                        },
-                        "chrome-sandbox": {
-                          "size": 54000,
-                          "unpacked": true,
-                        },
-                        "chrome_100_percent.pak": {
-                          "size": 130438,
-                          "unpacked": true,
-                        },
-                        "chrome_200_percent.pak": {
-                          "size": 181852,
-                          "unpacked": true,
-                        },
-                        "chrome_crashpad_handler": {
-                          "size": 1271152,
-                          "unpacked": true,
-                        },
-                        "electron": {
-                          "size": 166448248,
-                          "unpacked": true,
-                        },
-                        "icudtl.dat": {
-                          "size": 10541296,
-                          "unpacked": true,
-                        },
-                        "libEGL.so": {
-                          "size": 250496,
-                          "unpacked": true,
-                        },
-                        "libGLESv2.so": {
-                          "size": 6537376,
-                          "unpacked": true,
-                        },
-                        "libffmpeg.so": {
-                          "size": 2855152,
-                          "unpacked": true,
-                        },
-                        "libvk_swiftshader.so": {
-                          "size": 4497352,
-                          "unpacked": true,
-                        },
-                        "libvulkan.so.1": {
-                          "size": 6403496,
-                          "unpacked": true,
-                        },
-                        "locales": {
-                          "files": {
-                            "af.pak": {
-                              "size": 361360,
-                              "unpacked": true,
-                            },
-                            "am.pak": {
-                              "size": 582976,
-                              "unpacked": true,
-                            },
-                            "ar.pak": {
-                              "size": 638621,
-                              "unpacked": true,
-                            },
-                            "bg.pak": {
-                              "size": 666681,
-                              "unpacked": true,
-                            },
-                            "bn.pak": {
-                              "size": 858037,
-                              "unpacked": true,
-                            },
-                            "ca.pak": {
-                              "size": 408724,
-                              "unpacked": true,
-                            },
-                            "cs.pak": {
-                              "size": 418535,
-                              "unpacked": true,
-                            },
-                            "da.pak": {
-                              "size": 379135,
-                              "unpacked": true,
-                            },
-                            "de.pak": {
-                              "size": 405875,
-                              "unpacked": true,
-                            },
-                            "el.pak": {
-                              "size": 728091,
-                              "unpacked": true,
-                            },
-                            "en-GB.pak": {
-                              "size": 331104,
-                              "unpacked": true,
-                            },
-                            "en-US.pak": {
-                              "size": 333901,
-                              "unpacked": true,
-                            },
-                            "es-419.pak": {
-                              "size": 403951,
-                              "unpacked": true,
-                            },
-                            "es.pak": {
-                              "size": 403449,
-                              "unpacked": true,
-                            },
-                            "et.pak": {
-                              "size": 364351,
-                              "unpacked": true,
-                            },
-                            "fa.pak": {
-                              "size": 590425,
-                              "unpacked": true,
-                            },
-                            "fi.pak": {
-                              "size": 373251,
-                              "unpacked": true,
-                            },
-                            "fil.pak": {
-                              "size": 419012,
-                              "unpacked": true,
-                            },
-                            "fr.pak": {
-                              "size": 435718,
-                              "unpacked": true,
-                            },
-                            "gu.pak": {
-                              "size": 831842,
-                              "unpacked": true,
-                            },
-                            "he.pak": {
-                              "size": 518723,
-                              "unpacked": true,
-                            },
-                            "hi.pak": {
-                              "size": 868254,
-                              "unpacked": true,
-                            },
-                            "hr.pak": {
-                              "size": 405736,
-                              "unpacked": true,
-                            },
-                            "hu.pak": {
-                              "size": 436326,
-                              "unpacked": true,
-                            },
-                            "id.pak": {
-                              "size": 358308,
-                              "unpacked": true,
-                            },
-                            "it.pak": {
-                              "size": 396550,
-                              "unpacked": true,
-                            },
-                            "ja.pak": {
-                              "size": 482846,
-                              "unpacked": true,
-                            },
-                            "kn.pak": {
-                              "size": 959942,
-                              "unpacked": true,
-                            },
-                            "ko.pak": {
-                              "size": 406826,
-                              "unpacked": true,
-                            },
-                            "lt.pak": {
-                              "size": 438701,
-                              "unpacked": true,
-                            },
-                            "lv.pak": {
-                              "size": 436398,
-                              "unpacked": true,
-                            },
-                            "ml.pak": {
-                              "size": 997439,
-                              "unpacked": true,
-                            },
-                            "mr.pak": {
-                              "size": 815839,
-                              "unpacked": true,
-                            },
-                            "ms.pak": {
-                              "size": 373185,
-                              "unpacked": true,
-                            },
-                            "nb.pak": {
-                              "size": 366543,
-                              "unpacked": true,
-                            },
-                            "nl.pak": {
-                              "size": 378830,
-                              "unpacked": true,
-                            },
-                            "pl.pak": {
-                              "size": 421058,
-                              "unpacked": true,
-                            },
-                            "pt-BR.pak": {
-                              "size": 398282,
-                              "unpacked": true,
-                            },
-                            "pt-PT.pak": {
-                              "size": 399365,
-                              "unpacked": true,
-                            },
-                            "ro.pak": {
-                              "size": 411798,
-                              "unpacked": true,
-                            },
-                            "ru.pak": {
-                              "size": 672301,
-                              "unpacked": true,
-                            },
-                            "sk.pak": {
-                              "size": 425041,
-                              "unpacked": true,
-                            },
-                            "sl.pak": {
-                              "size": 410279,
-                              "unpacked": true,
-                            },
-                            "sr.pak": {
-                              "size": 630111,
-                              "unpacked": true,
-                            },
-                            "sv.pak": {
-                              "size": 369571,
-                              "unpacked": true,
-                            },
-                            "sw.pak": {
-                              "size": 387150,
-                              "unpacked": true,
-                            },
-                            "ta.pak": {
-                              "size": 985086,
-                              "unpacked": true,
-                            },
-                            "te.pak": {
-                              "size": 915052,
-                              "unpacked": true,
-                            },
-                            "th.pak": {
-                              "size": 770152,
-                              "unpacked": true,
-                            },
-                            "tr.pak": {
-                              "size": 393860,
-                              "unpacked": true,
-                            },
-                            "uk.pak": {
-                              "size": 672366,
-                              "unpacked": true,
-                            },
-                            "ur.pak": {
-                              "size": 584666,
-                              "unpacked": true,
-                            },
-                            "vi.pak": {
-                              "size": 465003,
-                              "unpacked": true,
-                            },
-                            "zh-CN.pak": {
-                              "size": 339920,
-                              "unpacked": true,
-                            },
-                            "zh-TW.pak": {
-                              "size": 337257,
-                              "unpacked": true,
-                            },
-                          },
-                          "unpacked": true,
-                        },
-                        "resources.pak": {
-                          "size": 5458761,
-                          "unpacked": true,
-                        },
-                        "snapshot_blob.bin": {
-                          "size": 162352,
-                          "unpacked": true,
-                        },
-                        "v8_context_snapshot.bin": {
-                          "size": 476792,
-                          "unpacked": true,
-                        },
-                        "vk_swiftshader_icd.json": {
-                          "size": 107,
-                          "unpacked": true,
-                        },
-                      },
-                      "unpacked": true,
-                    },
-                  },
-                  "unpacked": true,
-                },
-                "index.html": {
-                  "size": 841,
-                  "unpacked": true,
-                },
-                "index.js": {
-                  "size": 2501,
-                  "unpacked": true,
-                },
-                "package.json": {
-                  "size": 291,
-                  "unpacked": true,
-                },
-              },
-              "unpacked": true,
-            },
-          },
-        },
         "foo": {
           "files": {
             "index.js": {

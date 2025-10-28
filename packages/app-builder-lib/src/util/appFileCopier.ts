@@ -188,7 +188,7 @@ export async function computeNodeModuleFileSets(platformPackager: PlatformPackag
       throw new Error("user cancelled")
     }
 
-    const dirDeps = await getNodeModules(await packager.getPackageManager(), dir, tempDirManager)
+    const dirDeps = await getNodeModules(await packager.getPackageManager(), { rootDir: dir, tempDirManager, cancellationToken, packageName: packager.metadata.name! })
     if (dirDeps.length > 0) {
       log.debug({ dir, nodeModules: dirDeps.map(it => ({ ...it, dir: log.filePath(it.dir) })) }, "collected node modules")
       deps = dirDeps

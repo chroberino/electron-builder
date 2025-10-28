@@ -8,6 +8,7 @@ import * as path from "path"
 import * as fs from "fs-extra"
 import { log, spawn } from "builder-util"
 import { YarnBerryNodeModulesCollector } from "./yarnBerryNodeModulesCollector"
+import { CancellationToken } from "builder-util-runtime"
 
 export { PM, getPackageManagerCommand }
 
@@ -26,9 +27,14 @@ export function getCollectorByPackageManager(pm: PM, rootDir: string, tempDirMan
   }
 }
 
-export function getNodeModules(pm: PM, rootDir: string, tempDirManager: TmpDir): Promise<NodeModuleInfo[]> {
+export function getNodeModules(pm: PM, { rootDir, tempDirManager, cancellationToken, packageName }: {
+  rootDir: string
+  tempDirManager: TmpDir
+  cancellationToken: CancellationToken
+  packageName: string
+}): Promise<NodeModuleInfo[]> {
   const collector = getCollectorByPackageManager(pm, rootDir, tempDirManager)
-  return collector.getNodeModules()
+  return collector.getNodeModules({ cancellationToken, packageName })
 }
 
 export async function detectPackageManager(searchPaths: string[]): Promise<{ pm: PM; corepackConfig: string | undefined; resolvedDirectory: string | undefined }> {
