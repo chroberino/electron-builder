@@ -24,7 +24,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
     try {
       // use .from instead of .name for pnpm
       const dependencyPath = await this.resolveModuleDir({ pkg: tree.from, base: tree.path, virtualPath: tree.resolved })
-      const packageJsonPath = path.join(dependencyPath, "package.json")
+      const packageJsonPath = path.join(dependencyPath!, "package.json")
       // Attempt to extract the production dependency graph
       if (!(await fs.pathExists(packageJsonPath))) {
         log.warn({ packageJsonPath }, "package.json not found for module, skipping production dependency extraction")
@@ -75,7 +75,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
       for (const [, value] of Object.entries(deps)) {
         let p: string
         try {
-          p = await this.resolveModuleDir({ pkg: value.from, base: value.path, virtualPath: value.resolved })
+          p = (await this.resolveModuleDir({ pkg: value.from, base: value.path, virtualPath: value.resolved }))!
         } catch {
           // ignore. optional dependency may not be installed (we throw in resolveModuleDir in this case)
           continue
@@ -100,7 +100,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
     await collect(tree.optionalDependencies)
   }
 
-  protected async resolveModuleDir(options: { pkg: string; base: string; virtualPath: string | undefined }): Promise<string> {
+  protected async resolveModuleDir(options: { pkg: string; base: string; virtualPath: string | undefined }): Promise<string | null> {
     if (options.base === this.rootDir) {
       return options.base
     }

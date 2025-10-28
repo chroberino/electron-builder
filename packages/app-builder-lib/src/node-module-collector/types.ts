@@ -1,3 +1,14 @@
+
+export type YarnListJsonLine =
+  | { type: "tree"; data: { type: "list"; trees: YarnListTree[] } }
+  | { type: "info" | "warning" | "error"; data: string }
+
+export interface YarnListTree {
+  name: string // "pkg@1.2.3"
+  children: YarnListTree[]
+  shadow?: boolean
+}
+
 export type ResolveModuleOptions = {
   pkg: string
   base: string

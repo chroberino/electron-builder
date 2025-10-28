@@ -52,7 +52,7 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
       const dep = {
         ...dependency,
         name: dependency.name,
-        path: await this.resolveModuleDir({ pkg: dependency.name, base: dependency.path, virtualPath: undefined }),
+        path: (await this.resolveModuleDir({ pkg: dependency.name, base: dependency.path, virtualPath: undefined }))!,
       }
       await this.extractProductionDependencyGraph(dep, childDependencyId)
       return childDependencyId
@@ -60,7 +60,7 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
     this.productionGraph[dependencyId] = { dependencies: await Promise.all(productionDeps) }
   }
 
-  protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string> {
+  protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string | null> {
     const { pkg, base, isOptionalDependency = false } = options
     try {
       return await super.resolveModuleDir(options)

@@ -43,7 +43,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
       }
       const m = {
         ...value,
-        path: await this.resolveModuleDir({ pkg: value.name, base: tree.path, virtualPath: value.resolved }),
+        path: (await this.resolveModuleDir({ pkg: value.name, base: tree.path, virtualPath: value.resolved }))!,
       }
       this.allDependencies.set(this.moduleKeyGenerator(m), m)
       await this.collectAllDependencies(m)
@@ -53,7 +53,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
     for (const [key, value] of Object.entries(tree.optionalDependencies || {})) {
       let p: string
       try {
-        p = await this.resolveModuleDir({ pkg: key, base: tree.path, virtualPath: value, isOptionalDependency: true })
+        p = (await this.resolveModuleDir({ pkg: key, base: tree.path, virtualPath: value, isOptionalDependency: true }))!
       } catch {
         // ignore. optional dependency may not be installed (we throw in resolveModuleDir in this case)
         continue
@@ -90,7 +90,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
         const childDependencyId = this.moduleKeyGenerator(dependency)
         const dep = {
           ...dependency,
-          path: await this.resolveModuleDir({ pkg: dependency.name, base: dependency.path, virtualPath: dependency.resolved }),
+          path: (await this.resolveModuleDir({ pkg: dependency.name, base: dependency.path, virtualPath: dependency.resolved }))!,
         }
         await this.extractProductionDependencyGraph(dep, childDependencyId)
         return childDependencyId
@@ -126,7 +126,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
 
       for (const [name] of Object.entries(pkg.dependencies || {})) {
         const p = await this.resolveModuleDir({ pkg: name, base: pkgDir })
-        prodDeps[name] = await buildFromPackage(p)
+        prodDeps[name] = await buildFromPackage(p!)
       }
 
       return {

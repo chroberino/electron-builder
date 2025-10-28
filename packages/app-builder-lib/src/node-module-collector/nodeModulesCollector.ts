@@ -16,7 +16,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
   protected allDependencies: Map<string, ProdDepType> = new Map()
   protected productionGraph: DependencyGraph = {}
   protected pkgJsonCache: Map<string, string> = new Map()
-  private memoResolvedModules = new Map<string, Promise<string | null>>()
+  protected memoResolvedModules = new Map<string, Promise<string | null>>()
 
   protected isHoisted = new Lazy<boolean>(async () => {
     const command = getPackageManagerCommand(this.installOptions.manager)
@@ -109,94 +109,101 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     )
   }
 
-  protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string> {
+  protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string | null> {
     const { pkg, base, virtualPath, isOptionalDependency = false } = options
-
     const cacheKey = `${pkg}::${base}::${virtualPath ?? ""}`
+
     const cached = this.memoResolvedModules.get(cacheKey)
     if (cached) {
       const result = await cached
       if (result) return result
-      // If result was null (failed optional dep), continue to re-evaluate only if non-optional
       if (!isOptionalDependency) throw new Error(`Module not found: ${pkg}`)
     }
 
-    // Start resolve process and cache the *promise* immediately (avoids race conditions)
     const resolver = (async (): Promise<string | null> => {
-      const isHoisted = await this.isHoisted.value
-      const searchRoot = isHoisted ? this.rootDir : base
+      try {
+        //
+        // 1️⃣ Try regular Node resolution first — this already respects Yarn PnP + hoisting
+        //
+        const resolvedEntry = require.resolve(pkg, { paths: [base, this.rootDir] })
 
-      // Handle file:// or file: style dependencies
-      if (virtualPath?.startsWith("file:")) {
-        const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
-        const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", filePath))
-        return resolved
-      }
-
-      const wonkySearchMethodDueToScopedPackageExports = async (pkg: string): Promise<string> => {
-        let entry: string | null = null
-        try {
-          entry = require.resolve(pkg, { paths: [base, this.rootDir] })
-        } catch (err: any) {
-          const paths = require.resolve.paths(pkg) ?? []
-          for (const p of paths) {
-            const potentialPackage = path.join(p, pkg)
-            if (await exists(potentialPackage)) {
-              return potentialPackage
-            }
-          }
-          throw err
-        }
-
-        // Walk upward from resolved file to find the package root
-        let dir = path.dirname(entry)
+        // Walk up to find the nearest package.json
+        let dir = path.dirname(resolvedEntry)
         while (dir !== path.dirname(dir)) {
           if (await exists(path.join(dir, "package.json"))) {
             return dir
           }
           dir = path.dirname(dir)
         }
-
-        throw new Error(`Could not find package.json for ${pkg}`)
-      }
-
-      try {
-        const entry = await wonkySearchMethodDueToScopedPackageExports(pkg)
-        return entry
       } catch (err: any) {
-        log.debug({ message: err.message, pkg, base, searchRoot }, "failed to resolve module path's package.json, falling back to manual node_modules path construction")
+        log.debug({ pkg, base, err: err.message }, "standard require.resolve failed, trying layered fallbacks")
       }
 
-      // Manual fallback search
-      const searchPaths = [path.join(this.rootDir, "node_modules", pkg), path.join(base, "node_modules", pkg), searchRoot].filter(it => it !== this.rootDir && it.endsWith(pkg))
-
-      for (const dir of searchPaths) {
-        if (await exists(dir)) {
-           return dir
+      //
+      // 2️⃣ Handle virtual paths like "file:" or Yarn’s virtual store folders
+      //
+      if (virtualPath?.startsWith("file:")) {
+        const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
+        try {
+          const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", filePath))
+          return resolved
+        } catch {
+          if (!isOptionalDependency) throw new Error(`Cannot resolve file dependency ${virtualPath}`)
+          return null
         }
       }
 
-      if (!isOptionalDependency) {
-        log.error({ pkg, base }, "failed to resolve module path's package.json, even after falling back to manual node_modules path construction")
-      } else {
-        log.debug({ pkg, searchRoot }, "cannot access optionalDependency module path, skipping since it may not be installed")
+      //
+      // 3️⃣ Walk upward from base to root, checking node_modules layers
+      //
+      const candidateDirs: string[] = []
+      let current = base
+      const visited = new Set<string>()
+
+      while (current && !visited.has(current)) {
+        visited.add(current)
+        candidateDirs.push(path.join(current, "node_modules", pkg))
+        const next = path.dirname(current)
+        if (next === current) break
+        current = next
       }
 
-      return null // <— important: don't throw yet, memoize null
+      // Include rootDir and its node_modules last
+      candidateDirs.push(path.join(this.rootDir, "node_modules", pkg))
+
+      for (const dir of candidateDirs) {
+        if (await exists(path.join(dir, "package.json"))) {
+          return dir
+        }
+      }
+
+      //
+      // 4️⃣ Yarn Plug'n'Play or monorepo workspaces may store packages in .yarn/cache/
+      //
+      const yarnCache = path.join(this.rootDir, ".yarn", "cache")
+      if (await exists(yarnCache)) {
+        const entries = await fs.readdir(yarnCache)
+        const match = entries.find(e => e.startsWith(`${pkg}-`))
+        if (match) {
+          const entry = path.join(yarnCache, match)
+          return entry
+        }
+      }
+
+      //
+      // 5️⃣ If we reached here, dependency truly missing
+      //
+      if (isOptionalDependency) {
+        log.debug({ pkg, base }, "optional dependency not found, skipping")
+        return null
+      }
+
+      throw new Error(`Module not found: ${pkg}`)
     })()
 
     this.memoResolvedModules.set(cacheKey, resolver)
-
     const result = await resolver
-    if (result) {
-      return result
-    }
-
-    // // optional dependencies can fail silently
-    // if (isOptionalDependency) {
-    //   throw new Error(`Module not found: ${pkg}`)
-    // }
-
+    if (result) return result
     throw new Error(`Module not found: ${pkg}`)
   }
 

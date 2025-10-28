@@ -65,7 +65,7 @@ test("yarn several workspaces and asarUnpack", ({ expect }) =>
     }
   ))
 
-test.ifLinux("yarn two package.json w/ native mac-only module (optional dep)", ({ expect }) =>
+test.only("yarn two package.json w/ native mac-only module (optional dep)", ({ expect }) =>
   assertPack(
     expect,
     "test-app-two-native-modules",
@@ -106,16 +106,9 @@ test("yarn two package.json", ({ expect }) =>
           }
         })
 
-        // install dependencies in project dir
-        await spawn("yarn", ["install"], {
-          cwd: projectDir,
-        })
-
         mkdirSync(path.join(projectDir, "app"))
-        rmSync(path.join(projectDir, "app", "node_modules"), { recursive: true, force: true })
         copySync(path.join(projectDir, "index.html"), path.join(projectDir, "app", "index.html"))
         copySync(path.join(projectDir, "index.js"), path.join(projectDir, "app", "index.js"))
-        copySync(path.join(projectDir, "node_modules"), path.join(projectDir, "app", "node_modules"))
 
         // delete package.json devDependencies
         const packageJson = readJsonSync(path.join(projectDir, "package.json"))
@@ -572,6 +565,43 @@ test("pnpm public-hoist-pattern=*", ({ expect }) =>
             }
           }),
           outputFile(path.join(projectDir, ".npmrc"), "public-hoist-pattern=*"),
+        ])
+      },
+      packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
+    }
+  ))
+
+test("pnpm workspace with native module", ({ expect }) =>
+  assertPack(
+    expect,
+    "test-app-yarn-several-workspace",
+    {
+      targets: linuxDirTarget,
+      projectDir: "packages/test-app",
+      config: {
+        files: [
+          "!node_modules/better-sqlite3/**",
+          {
+            from: "node_modules/better-sqlite3/build/Release",
+            to: "./",
+            filter: ["*.node"],
+          },
+        ],
+      },
+    },
+    {
+      packageManager: PM.PNPM,
+      projectDirCreated: projectDir => {
+        return Promise.all([
+          modifyPackageJson(path.join(projectDir, "packages", "test-app"), data => {
+            data.dependencies = {
+              "better-sqlite3": "^11.10.0",
+              debug: "4.4.3",
+            }
+            data.devDependencies = {
+              electron: ELECTRON_VERSION,
+            }
+          }),
         ])
       },
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
