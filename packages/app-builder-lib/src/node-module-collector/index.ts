@@ -27,12 +27,20 @@ export function getCollectorByPackageManager(pm: PM, rootDir: string, tempDirMan
   }
 }
 
-export function getNodeModules(pm: PM, { rootDir, tempDirManager, cancellationToken, packageName }: {
-  rootDir: string
-  tempDirManager: TmpDir
-  cancellationToken: CancellationToken
-  packageName: string
-}): Promise<NodeModuleInfo[]> {
+export function getNodeModules(
+  pm: PM,
+  {
+    rootDir,
+    tempDirManager,
+    cancellationToken,
+    packageName,
+  }: {
+    rootDir: string
+    tempDirManager: TmpDir
+    cancellationToken: CancellationToken
+    packageName: string
+  }
+): Promise<NodeModuleInfo[]> {
   const collector = getCollectorByPackageManager(pm, rootDir, tempDirManager)
   return collector.getNodeModules({ cancellationToken, packageName })
 }

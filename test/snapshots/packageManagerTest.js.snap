@@ -18,12 +18,6 @@ exports[`local file:// protocol with yarn for project outside workspace 1`] = `
 }
 `;
 
-exports[`local file:// protocol with yarn-berry for project outside workspace 1`] = `
-{
-  "linux": [],
-}
-`;
-
 exports[`npm 1`] = `
 {
   "linux": [],
@@ -111,7 +105,7 @@ exports[`npm 2`] = `
     },
     "package.json": {
       "offset": "29844",
-      "size": 378,
+      "size": 377,
     },
   },
 }
@@ -204,7 +198,7 @@ exports[`pnpm 2`] = `
     },
     "package.json": {
       "offset": "29844",
-      "size": 517,
+      "size": 516,
     },
   },
 }
@@ -281,12 +275,12 @@ exports[`yarn 2`] = `
     },
     "package.json": {
       "offset": "25706",
-      "size": 348,
+      "size": 347,
     },
     "path": {
       "files": {
         "app.asar": {
-          "offset": "26054",
+          "offset": "26053",
           "size": 714,
         },
       },
@@ -366,12 +360,12 @@ exports[`yarn berry 2`] = `
     },
     "package.json": {
       "offset": "25706",
-      "size": 316,
+      "size": 315,
     },
     "path": {
       "files": {
         "app.asar": {
-          "offset": "26022",
+          "offset": "26021",
           "size": 714,
         },
       },
@@ -451,7 +445,7 @@ exports[`yarn berry multi-package workspace 2`] = `
     },
     "package.json": {
       "offset": "28051",
-      "size": 330,
+      "size": 329,
     },
   },
 }
@@ -528,7 +522,7 @@ exports[`yarn berry workspace 2`] = `
     },
     "package.json": {
       "offset": "28051",
-      "size": 330,
+      "size": 329,
     },
   },
 }
@@ -637,7 +631,7 @@ exports[`yarn multi-package workspace 2`] = `
     },
     "package.json": {
       "offset": "32523",
-      "size": 362,
+      "size": 361,
     },
   },
 }
@@ -714,7 +708,7 @@ exports[`yarn workspace 2`] = `
     },
     "package.json": {
       "offset": "28051",
-      "size": 362,
+      "size": 361,
     },
   },
 }

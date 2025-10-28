@@ -16,7 +16,7 @@ const packageConfig = (data: any, version: string) => {
   data.version = "1.0.0"
   data.dependencies = {
     ...data.debpendencies,
-    debug: "^4.3.4",
+    debug: "4.4.3",
   }
   data.devDependencies = {
     electron: ELECTRON_VERSION,
@@ -33,8 +33,8 @@ test("yarn", ({ expect }) =>
       targets: linuxDirTarget,
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-
       projectDirCreated: async projectDir => {
         await modifyPackageJson(
           projectDir,
@@ -62,6 +62,7 @@ test("yarn berry", ({ expect }) =>
       targets: linuxDirTarget,
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
       projectDirCreated: async projectDir => {
         await modifyPackageJson(
@@ -90,6 +91,7 @@ test("yarn workspace", ({ expect }) =>
       projectDir: "packages/test-app",
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
       projectDirCreated: async projectDir => {
         await modifyPackageJson(projectDir, data => {
@@ -109,6 +111,7 @@ test("yarn berry workspace", ({ expect }) =>
       projectDir: "packages/test-app",
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
       projectDirCreated: async projectDir => {
         await modifyPackageJson(projectDir, data => {
@@ -128,6 +131,7 @@ test("yarn multi-package workspace", ({ expect }) =>
       projectDir: "packages/test-app",
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
       projectDirCreated: async projectDir => {
         await modifyPackageJson(projectDir, data => {
@@ -147,6 +151,7 @@ test("yarn berry multi-package workspace", ({ expect }) =>
       projectDir: "packages/test-app",
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
       projectDirCreated: async projectDir => {
         await modifyPackageJson(projectDir, data => {
@@ -165,6 +170,7 @@ test("pnpm", ({ expect }) =>
       targets: linuxDirTarget,
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
       projectDirCreated: projectDir =>
         modifyPackageJson(
@@ -187,8 +193,8 @@ test("npm", ({ expect }) =>
       targets: linuxDirTarget,
     },
     {
+      storeDepsLockfileSnapshot: true,
       packed: context => verifyAsarFileTree(expect, context.getResources(Platform.LINUX)),
-
       projectDirCreated: projectDir => modifyPackageJson(projectDir, data => packageConfig(data, "npm@9.8.1"), false),
     }
   ))
