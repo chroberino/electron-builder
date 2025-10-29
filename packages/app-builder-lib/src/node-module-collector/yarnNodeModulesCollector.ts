@@ -45,7 +45,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     if (tree.dependencies && appName) {
       for (const [key, dep] of Object.entries(tree.dependencies)) {
         if (dep.name === appName) {
-          log.debug({ name: dep.name, path: dep.path }, "Skipping root app package from dependency tree")
+          log.debug({ name: dep.name, path: dep.path }, "skipping root app package from dependency tree")
           delete tree.dependencies[key]
         }
       }
@@ -65,21 +65,20 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
           }))!
         } catch (e) {
           if (isOptionalDependency) {
-            log.debug({ pkg: this.cacheKey(value) }, "Failed to resolve optional dependency, skipping")
+            log.debug({ pkg: this.cacheKey(value) }, "failed to resolve optional dependency, skipping")
             continue
           }
-          log.error({ pkg: this.cacheKey(value) }, "Failed to resolve module directory")
+          log.error({ pkg: this.cacheKey(value) }, "failed to resolve module directory")
           throw e
         }
 
         // 🧩 Try to extract the *actual resolved version* from the pnpm or yarn path.
         let resolvedVersion = value.version
-        const versionMatch =
-          p.match(/[/\\]node_modules[/\\][^@]+@([^/\\]+)[/\\]/) // fallback for yarn classic
+        const versionMatch = p.match(/[/\\]node_modules[/\\][^@]+@([^/\\]+)[/\\]/) // fallback for yarn classic
         if (versionMatch) {
           resolvedVersion = versionMatch[1]
           if (resolvedVersion !== value.version) {
-            log.debug({ name: value.name, declared: value.version, resolved: resolvedVersion }, "Resolved actual version from path")
+            log.debug({ name: value.name, declared: value.version, resolved: resolvedVersion }, "resolved actual version from path")
           }
         }
 
