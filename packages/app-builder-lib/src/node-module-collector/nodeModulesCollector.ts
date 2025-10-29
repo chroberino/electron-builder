@@ -20,13 +20,19 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
   protected isHoisted = new Lazy<boolean>(async () => {
     const command = getPackageManagerCommand(this.installOptions.manager)
+
     try {
       const config = await this.asyncExec(command, ["config", "list"])
       const lines = Object.fromEntries(config.split("\n").map(line => line.split("=").map(s => s.trim())))
-      return lines["node-linker"] === "hoisted"
+
+      if (lines["node-linker"] === "hoisted") {
+        log.debug({ manager: this.installOptions.manager }, "node_modules are hoisted")
+        return true
+      }
     } catch (error: any) {
       log.debug({ error: error.message }, "error checking if node modules are hoisted, falling back to non-hoisted")
     }
+
     return false
   })
 
@@ -37,19 +43,26 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
   public async getNodeModules({ cancellationToken, packageName }: { cancellationToken: CancellationToken; packageName: string }): Promise<NodeModuleInfo[]> {
     const tree: ProdDepType = await this.getDependenciesTree(this.installOptions.manager)
+
     if (cancellationToken.cancelled) {
+      log.debug({ packageName }, "getNodeModules cancelled after fetching dependency tree")
       return []
     }
-    await this.collectAllDependencies(tree) // Parse from the root, as npm list can host and deduplicate across projects in the workspace
+
+    await this.collectAllDependencies(tree)
+
     const realTree: ProdDepType = await this.getTreeFromWorkspaces(tree)
     await this.extractProductionDependencyGraph(realTree, packageName)
 
     if (cancellationToken.cancelled) {
+      log.debug({ packageName }, "getNodeModules cancelled after building production graph")
       return []
     }
 
     const hoisterResult: HoisterResult = hoist(this.transformToHoisterTree(this.productionGraph, packageName), { check: true })
+
     const nodeModules: NodeModuleInfo[] = await this._getNodeModules(hoisterResult.dependencies)
+    log.debug({ packageName, count: nodeModules.length }, "node modules collection complete")
 
     return nodeModules
   }
@@ -76,6 +89,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     return retry(
       async () => {
         await this.streamCollectorCommandToJsonFile(command, args, this.rootDir, tempOutputFile)
+
         const shellOutput = await fs.readFile(tempOutputFile, { encoding: "utf8" })
         return await this.parseDependenciesTree(shellOutput)
       },
@@ -85,23 +99,23 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         backoff: 2000,
         shouldRetry: async (error: any) => {
           const logFields = { error: error.message, tempOutputFile, cwd: this.rootDir }
+
           if (!(await exists(tempOutputFile))) {
-            log.debug(logFields, "error getting dependencies tree, unable to find output; retrying")
+            log.debug(logFields, "dependency tree output file missing, retrying")
             return true
           }
+
           const fileContent = await fs.readFile(tempOutputFile, { encoding: "utf8" })
           if (fileContent.trim().length === 0) {
-            // If the output file is empty or contains invalid JSON, we retry
-            // This can happen if the command fails or if the output is not as expected
-            log.debug(logFields, "dependency tree output file is empty, retrying")
+            log.debug(logFields, "dependency tree output file empty, retrying")
             return true
           }
+
           if (error.message?.includes("Unexpected end of JSON input")) {
-            // If the output file is empty or contains invalid JSON, we retry
-            // This can happen if the command fails or if the output is not as expected
-            log.debug({ ...logFields, fileContent }, "expected JSON data (check `fileContent`), retrying")
+            log.debug({ ...logFields, fileContent }, "JSON parse error in dependency tree, retrying")
             return true
           }
+
           log.error({ message: error.message, cwd: this.rootDir, fileContent }, "error parsing dependencies tree")
           return false
         },
@@ -112,53 +126,54 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
   protected async resolveModuleDir(options: ResolveModuleOptions<ProdDepType>): Promise<string | null> {
     const { dependency, virtualPath, isOptionalDependency = false } = options
     const base = dependency.path
-
     const pkg = dependency.name
     const cacheKey = `${this.cacheKey(dependency)}::${base}::${virtualPath ?? ""}`
 
     const cached = this.memoResolvedModules.get(cacheKey)
     if (cached) {
       const result = await cached
-      if (result) return result
-      if (!isOptionalDependency) throw new Error(`Module not found: ${pkg}`)
+      if (result) {
+        return result
+      }
+
+      if (!isOptionalDependency) {
+        throw new Error(`Module not found: ${pkg}`)
+      }
     }
 
     const resolver = (async (): Promise<string | null> => {
       try {
-        //
-        // 1️⃣ Try regular Node resolution first — this already respects Yarn PnP + hoisting
-        //
         const resolvedEntry = require.resolve(pkg, { paths: [base, this.rootDir] })
 
-        // Walk up to find the nearest package.json
         let dir = path.dirname(resolvedEntry)
         while (dir !== path.dirname(dir)) {
           if (await exists(path.join(dir, "package.json"))) {
+            log.debug({ pkg, dir }, "resolved module via standard Node resolution")
             return dir
           }
+
           dir = path.dirname(dir)
         }
       } catch (err: any) {
-        log.debug({ pkg, base, err: err.message }, "standard require.resolve failed, trying layered fallbacks")
+        log.debug({ pkg, base, err: err.message }, "standard require.resolve failed")
       }
 
-      //
-      // 2️⃣ Handle virtual paths like "file:" or Yarn’s virtual store folders
-      //
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         try {
           const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", filePath))
+
           return resolved
         } catch {
-          if (!isOptionalDependency) throw new Error(`Cannot resolve file dependency ${virtualPath}`)
+          if (!isOptionalDependency) {
+            throw new Error(`Cannot resolve file dependency ${virtualPath}`)
+          }
+
+          log.debug({ pkg, virtualPath }, "optional file dependency not found")
           return null
         }
       }
 
-      //
-      // 3️⃣ Walk upward from base to root, checking node_modules layers
-      //
       const candidateDirs: string[] = []
       let current = base
       const visited = new Set<string>()
@@ -167,37 +182,34 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         visited.add(current)
         candidateDirs.push(path.join(current, "node_modules", pkg))
         const next = path.dirname(current)
-        if (next === current) break
+        if (next === current) {
+          break
+        }
         current = next
       }
 
-      // Include rootDir and its node_modules last
       candidateDirs.push(path.join(this.rootDir, "node_modules", pkg))
 
       for (const dir of candidateDirs) {
         if (await exists(path.join(dir, "package.json"))) {
+          log.debug({ pkg, dir }, "resolved module in node_modules hierarchy")
           return dir
         }
       }
 
-      //
-      // 4️⃣ Yarn Plug'n'Play or monorepo workspaces may store packages in .yarn/cache/
-      //
       const yarnCache = path.join(this.rootDir, ".yarn", "cache")
       if (await exists(yarnCache)) {
         const entries = await fs.readdir(yarnCache)
         const match = entries.find(e => e.startsWith(`${pkg}-`))
         if (match) {
           const entry = path.join(yarnCache, match)
+          log.debug({ pkg, entry }, "resolved module in yarn cache")
           return entry
         }
       }
 
-      //
-      // 5️⃣ If we reached here, dependency truly missing
-      //
       if (isOptionalDependency) {
-        log.debug({ pkg, base }, "optional dependency not found, skipping")
+        log.debug({ pkg }, "optional dependency not found, returning null")
         return null
       }
 
@@ -206,12 +218,14 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
     this.memoResolvedModules.set(cacheKey, resolver)
     const result = await resolver
-    if (result) return result
+    if (result) {
+      return result
+    }
+
     throw new Error(`Module not found: ${pkg}`)
   }
 
   protected cacheKey(pkg: ProdDepType): string {
-    // Include the directory path relative to the workspace root to disambiguate nested modules
     const rel = path.relative(this.rootDir, pkg.path)
     return `${pkg.name}::${pkg.version}::${rel ?? "."}`
   }
@@ -238,12 +252,15 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     if (tree.workspaces && tree.dependencies) {
       const packageJson: Dependency<string, string> = await fs.readJson(path.join(this.rootDir, "package.json"))
       const dependencyName = packageJson.name
+
       for (const [key, value] of Object.entries(tree.dependencies)) {
         if (key === dependencyName) {
+          log.debug({ key, path: value.path }, "returning workspace tree for root dependency")
           return value
         }
       }
     }
+
     return tree
   }
 
@@ -259,6 +276,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         dependencies: new Set<HoisterTree>(),
         peerNames: new Set<string>(),
       }
+
       nodes.set(key, node)
 
       const deps = (obj[key] || {}).dependencies || []
@@ -274,16 +292,17 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
   private async _getNodeModules(dependencies: Set<HoisterResult>): Promise<NodeModuleInfo[]> {
     const result: NodeModuleInfo[] = []
 
-    if (dependencies.size === 0) return result
+    if (dependencies.size === 0) {
+      return result
+    }
 
     for (const dep of dependencies.values()) {
-      // Iterate over all versions referenced by this HoisterResult
       for (const version of dep.references) {
-        // Look up the resolved dependency in allDependencies
         const depKey = [...this.allDependencies.keys()].find(key => {
           const [nameKey, versionKey] = key.split("::")
           return nameKey === dep.name && versionKey === version
         })
+
         const resolvedDep = depKey ? this.allDependencies.get(depKey) : undefined
         const p = resolvedDep?.path
 

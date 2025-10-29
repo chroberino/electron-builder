@@ -43,9 +43,9 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
       }
       const m = {
         ...value,
-        path: tree.path
+        path: tree.path,
       }
-      m.path = (await this.resolveModuleDir({ dependency:  m, virtualPath: value.resolved }))!
+      m.path = (await this.resolveModuleDir({ dependency: m, virtualPath: value.resolved }))!
       this.allDependencies.set(this.cacheKey(m), m)
       await this.collectAllDependencies(m)
     }
