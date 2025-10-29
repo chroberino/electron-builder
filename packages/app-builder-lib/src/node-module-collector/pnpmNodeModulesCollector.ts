@@ -3,7 +3,7 @@ import * as fs from "fs-extra"
 import * as path from "path"
 import { NodeModulesCollector } from "./nodeModulesCollector"
 import { PM } from "./packageManager"
-import { Dependency, PnpmDependency } from "./types"
+import { Dependency, PnpmDependency, ResolveModuleOptions } from "./types"
 
 export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependency, PnpmDependency> {
   public readonly installOptions = {
@@ -23,7 +23,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
     let packageJson: Dependency<string, string>
     try {
       // use .from instead of .name for pnpm
-      const dependencyPath = await this.resolveModuleDir({ pkg: tree.from, base: tree.path, virtualPath: tree.resolved })
+      const dependencyPath = await this.resolveModuleDir({ dependency: { ...tree, name: tree.from }, virtualPath: tree.resolved })
       const packageJsonPath = path.join(dependencyPath!, "package.json")
       // Attempt to extract the production dependency graph
       if (!(await fs.pathExists(packageJsonPath))) {
@@ -56,7 +56,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
         return true
       })
       .map(async ([, dependency]) => {
-        const packageId = this.moduleKeyGenerator(dependency)
+        const packageId = this.packageVersionString(dependency)
         await this.extractProductionDependencyGraph(dependency, packageId)
         return packageId
       })
@@ -65,7 +65,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
     this.productionGraph[dependencyId] = { dependencies }
   }
 
-  protected moduleKeyGenerator(pkg: PnpmDependency): string {
+  protected packageVersionString(pkg: PnpmDependency): string {
     // use .from instead of .name for pnpm
     return `${pkg.from}@${pkg.version}`
   }
@@ -75,7 +75,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
       for (const [, value] of Object.entries(deps)) {
         let p: string
         try {
-          p = (await this.resolveModuleDir({ pkg: value.from, base: value.path, virtualPath: value.resolved }))!
+          p = (await this.resolveModuleDir({ dependency: { ...value, name: value.from }, virtualPath: value.resolved }))!
         } catch {
           // ignore. optional dependency may not be installed (we throw in resolveModuleDir in this case)
           continue
@@ -86,7 +86,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
           name: value.from,
           path: p,
         }
-        const moduleKey = this.moduleKeyGenerator(m)
+        const moduleKey = this.cacheKey(m)
         if (this.allDependencies.has(moduleKey)) {
           continue
         }
@@ -100,9 +100,12 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
     await collect(tree.optionalDependencies)
   }
 
-  protected async resolveModuleDir(options: { pkg: string; base: string; virtualPath: string | undefined }): Promise<string | null> {
-    if (options.base === this.rootDir) {
-      return options.base
+  protected async resolveModuleDir(options: ResolveModuleOptions<PnpmDependency>): Promise<string | null> {
+    const {
+      dependency: { path: depPath },
+    } = options
+    if (depPath === this.rootDir) {
+      return depPath
     }
     return await super.resolveModuleDir(options)
   }

@@ -43,28 +43,31 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
       }
       const m = {
         ...value,
-        path: (await this.resolveModuleDir({ pkg: value.name, base: tree.path, virtualPath: value.resolved }))!,
+        path: tree.path
       }
-      this.allDependencies.set(this.moduleKeyGenerator(m), m)
+      m.path = (await this.resolveModuleDir({ dependency:  m, virtualPath: value.resolved }))!
+      this.allDependencies.set(this.cacheKey(m), m)
       await this.collectAllDependencies(m)
     }
 
     // Collect optional dependencies if they exist
     for (const [key, value] of Object.entries(tree.optionalDependencies || {})) {
+      const m = {
+        name: key,
+        version: value,
+        path: tree.path,
+        resolved: tree.path,
+      }
       let p: string
       try {
-        p = (await this.resolveModuleDir({ pkg: key, base: tree.path, virtualPath: value, isOptionalDependency: true }))!
+        p = (await this.resolveModuleDir({ dependency: m, virtualPath: value, isOptionalDependency: true }))!
       } catch {
         // ignore. optional dependency may not be installed (we throw in resolveModuleDir in this case)
         continue
       }
-      const m = {
-        name: key,
-        version: value,
-        path: p,
-        resolved: p,
-      }
-      const moduleKey = this.moduleKeyGenerator(m)
+      m.path = p
+      m.resolved = p
+      const moduleKey = this.cacheKey(m)
       if (this.allDependencies.has(moduleKey)) {
         continue
       }
@@ -87,10 +90,10 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
     const productionDeps = Object.entries(resolvedDeps)
       .filter(([packageName]) => prodDependencies[packageName])
       .map(async ([, dependency]) => {
-        const childDependencyId = this.moduleKeyGenerator(dependency)
+        const childDependencyId = this.packageVersionString(dependency)
         const dep = {
           ...dependency,
-          path: (await this.resolveModuleDir({ pkg: dependency.name, base: dependency.path, virtualPath: dependency.resolved }))!,
+          path: (await this.resolveModuleDir({ dependency, virtualPath: dependency.resolved }))!,
         }
         await this.extractProductionDependencyGraph(dep, childDependencyId)
         return childDependencyId
@@ -115,7 +118,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
       const pkg: PackageJson = await readJson(pkgPath)
 
       const base = { name: pkg.name, version: pkg.version, path: pkgDir }
-      const id = this.moduleKeyGenerator(base)
+      const id = this.packageVersionString(base)
 
       if (visited.has(id)) {
         return base
@@ -124,8 +127,8 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
 
       const prodDeps: Record<string, NpmDependency> = {}
 
-      for (const [name] of Object.entries(pkg.dependencies || {})) {
-        const p = await this.resolveModuleDir({ pkg: name, base: pkgDir })
+      for (const [name, version] of Object.entries(pkg.dependencies || {})) {
+        const p = await this.resolveModuleDir({ dependency: { name, version, path: pkgDir }, virtualPath: version })
         prodDeps[name] = await buildFromPackage(p!)
       }
 

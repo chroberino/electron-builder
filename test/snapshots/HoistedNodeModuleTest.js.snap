@@ -37974,6 +37974,1155 @@ exports[`pnpm shamefully-hoist=true 2`] = `
 }
 `;
 
+exports[`pnpm workspace with native module 1`] = `
+{
+  "linux": [],
+}
+`;
+
+exports[`pnpm workspace with native module 2`] = `
+{
+  "files": {
+    "index.html": {
+      "offset": "526006",
+      "size": 841,
+    },
+    "index.js": {
+      "offset": "526847",
+      "size": 2501,
+    },
+    "node_modules": {
+      "files": {
+        "base64-js": {
+          "files": {
+            "LICENSE": {
+              "offset": "0",
+              "size": 1081,
+            },
+            "base64js.min.js": {
+              "offset": "1081",
+              "size": 2192,
+            },
+            "index.js": {
+              "offset": "3273",
+              "size": 3932,
+            },
+            "package.json": {
+              "offset": "7205",
+              "size": 814,
+            },
+          },
+        },
+        "bindings": {
+          "files": {
+            "LICENSE.md": {
+              "offset": "8019",
+              "size": 1108,
+            },
+            "bindings.js": {
+              "offset": "9127",
+              "size": 5986,
+            },
+            "package.json": {
+              "offset": "15113",
+              "size": 472,
+            },
+          },
+        },
+        "bl": {
+          "files": {
+            "BufferList.js": {
+              "offset": "15585",
+              "size": 9524,
+            },
+            "LICENSE.md": {
+              "offset": "25109",
+              "size": 1216,
+            },
+            "bl.js": {
+              "offset": "26325",
+              "size": 2043,
+            },
+            "package.json": {
+              "offset": "28368",
+              "size": 764,
+            },
+          },
+        },
+        "buffer": {
+          "files": {
+            "AUTHORS.md": {
+              "offset": "29132",
+              "size": 2672,
+            },
+            "LICENSE": {
+              "offset": "31804",
+              "size": 1106,
+            },
+            "index.js": {
+              "offset": "32910",
+              "size": 50097,
+            },
+            "package.json": {
+              "offset": "83007",
+              "size": 1306,
+            },
+          },
+        },
+        "chownr": {
+          "files": {
+            "LICENSE": {
+              "offset": "84313",
+              "size": 765,
+            },
+            "chownr.js": {
+              "offset": "85078",
+              "size": 4275,
+            },
+            "package.json": {
+              "offset": "89353",
+              "size": 452,
+            },
+          },
+        },
+        "debug": {
+          "files": {
+            "LICENSE": {
+              "offset": "89805",
+              "size": 1139,
+            },
+            "package.json": {
+              "offset": "90944",
+              "size": 910,
+            },
+            "src": {
+              "files": {
+                "browser.js": {
+                  "offset": "91854",
+                  "size": 6103,
+                },
+                "common.js": {
+                  "offset": "97957",
+                  "size": 6915,
+                },
+                "index.js": {
+                  "offset": "104872",
+                  "size": 314,
+                },
+                "node.js": {
+                  "offset": "105186",
+                  "size": 4728,
+                },
+              },
+            },
+          },
+        },
+        "decompress-response": {
+          "files": {
+            "index.js": {
+              "offset": "109914",
+              "size": 1320,
+            },
+            "license": {
+              "offset": "111234",
+              "size": 1117,
+            },
+            "package.json": {
+              "offset": "112351",
+              "size": 685,
+            },
+          },
+        },
+        "deep-extend": {
+          "files": {
+            "LICENSE": {
+              "offset": "113036",
+              "size": 1093,
+            },
+            "index.js": {
+              "offset": "114129",
+              "size": 47,
+            },
+            "lib": {
+              "files": {
+                "deep-extend.js": {
+                  "offset": "114176",
+                  "size": 4293,
+                },
+              },
+            },
+            "package.json": {
+              "offset": "118469",
+              "size": 676,
+            },
+          },
+        },
+        "detect-libc": {
+          "files": {
+            "LICENSE": {
+              "offset": "119145",
+              "size": 11357,
+            },
+            "lib": {
+              "files": {
+                "detect-libc.js": {
+                  "offset": "130502",
+                  "size": 7503,
+                },
+                "elf.js": {
+                  "offset": "138005",
+                  "size": 982,
+                },
+                "filesystem.js": {
+                  "offset": "138987",
+                  "size": 1097,
+                },
+                "process.js": {
+                  "offset": "140084",
+                  "size": 569,
+                },
+              },
+            },
+            "package.json": {
+              "offset": "140653",
+              "size": 710,
+            },
+          },
+        },
+        "end-of-stream": {
+          "files": {
+            "LICENSE": {
+              "offset": "141363",
+              "size": 1078,
+            },
+            "index.js": {
+              "offset": "142441",
+              "size": 2739,
+            },
+            "package.json": {
+              "offset": "145180",
+              "size": 534,
+            },
+          },
+        },
+        "expand-template": {
+          "files": {
+            "LICENSE": {
+              "offset": "145714",
+              "size": 1082,
+            },
+            "index.js": {
+              "offset": "146796",
+              "size": 672,
+            },
+            "package.json": {
+              "offset": "147468",
+              "size": 522,
+            },
+            "test.js": {
+              "offset": "147990",
+              "size": 1762,
+            },
+          },
+        },
+        "file-uri-to-path": {
+          "files": {
+            "History.md": {
+              "offset": "149752",
+              "size": 433,
+            },
+            "LICENSE": {
+              "offset": "150185",
+              "size": 1083,
+            },
+            "index.js": {
+              "offset": "151268",
+              "size": 1723,
+            },
+            "package.json": {
+              "offset": "152991",
+              "size": 505,
+            },
+          },
+        },
+        "fs-constants": {
+          "files": {
+            "LICENSE": {
+              "offset": "153496",
+              "size": 1079,
+            },
+            "browser.js": {
+              "offset": "154575",
+              "size": 38,
+            },
+            "index.js": {
+              "offset": "154613",
+              "size": 65,
+            },
+            "package.json": {
+              "offset": "154678",
+              "size": 433,
+            },
+          },
+        },
+        "github-from-package": {
+          "files": {
+            "LICENSE": {
+              "offset": "155111",
+              "size": 1073,
+            },
+            "index.js": {
+              "offset": "156184",
+              "size": 406,
+            },
+            "package.json": {
+              "offset": "156590",
+              "size": 522,
+            },
+          },
+        },
+        "ieee754": {
+          "files": {
+            "LICENSE": {
+              "offset": "157112",
+              "size": 1465,
+            },
+            "index.js": {
+              "offset": "158577",
+              "size": 2154,
+            },
+            "package.json": {
+              "offset": "160731",
+              "size": 799,
+            },
+          },
+        },
+        "inherits": {
+          "files": {
+            "LICENSE": {
+              "offset": "161530",
+              "size": 749,
+            },
+            "inherits.js": {
+              "offset": "162279",
+              "size": 250,
+            },
+            "inherits_browser.js": {
+              "offset": "162529",
+              "size": 753,
+            },
+            "package.json": {
+              "offset": "163282",
+              "size": 394,
+            },
+          },
+        },
+        "ini": {
+          "files": {
+            "LICENSE": {
+              "offset": "163676",
+              "size": 765,
+            },
+            "ini.js": {
+              "offset": "164441",
+              "size": 4976,
+            },
+            "package.json": {
+              "offset": "169417",
+              "size": 541,
+            },
+          },
+        },
+        "mimic-response": {
+          "files": {
+            "index.js": {
+              "offset": "169958",
+              "size": 1581,
+            },
+            "license": {
+              "offset": "171539",
+              "size": 1117,
+            },
+            "package.json": {
+              "offset": "172656",
+              "size": 652,
+            },
+          },
+        },
+        "minimist": {
+          "files": {
+            ".nycrc": {
+              "offset": "173308",
+              "size": 229,
+            },
+            "LICENSE": {
+              "offset": "173537",
+              "size": 1073,
+            },
+            "index.js": {
+              "offset": "174610",
+              "size": 6196,
+            },
+            "package.json": {
+              "offset": "180806",
+              "size": 1247,
+            },
+          },
+        },
+        "mkdirp-classic": {
+          "files": {
+            "LICENSE": {
+              "offset": "182053",
+              "size": 1118,
+            },
+            "index.js": {
+              "offset": "183171",
+              "size": 2630,
+            },
+            "package.json": {
+              "offset": "185801",
+              "size": 389,
+            },
+          },
+        },
+        "ms": {
+          "files": {
+            "index.js": {
+              "offset": "186190",
+              "size": 3024,
+            },
+            "license.md": {
+              "offset": "189214",
+              "size": 1079,
+            },
+            "package.json": {
+              "offset": "190293",
+              "size": 497,
+            },
+          },
+        },
+        "napi-build-utils": {
+          "files": {
+            "LICENSE": {
+              "offset": "190790",
+              "size": 1069,
+            },
+            "index.js": {
+              "offset": "191859",
+              "size": 7334,
+            },
+            "index.md": {
+              "offset": "199193",
+              "size": 0,
+            },
+            "package.json": {
+              "offset": "199193",
+              "size": 716,
+            },
+          },
+        },
+        "node-abi": {
+          "files": {
+            "LICENSE": {
+              "offset": "199909",
+              "size": 1069,
+            },
+            "abi_registry.json": {
+              "offset": "200978",
+              "size": 6878,
+            },
+            "index.js": {
+              "offset": "207856",
+              "size": 6488,
+            },
+            "package.json": {
+              "offset": "214344",
+              "size": 709,
+            },
+          },
+        },
+        "once": {
+          "files": {
+            "LICENSE": {
+              "offset": "215053",
+              "size": 765,
+            },
+            "once.js": {
+              "offset": "215818",
+              "size": 935,
+            },
+            "package.json": {
+              "offset": "216753",
+              "size": 452,
+            },
+          },
+        },
+        "prebuild-install": {
+          "files": {
+            "CONTRIBUTING.md": {
+              "offset": "217205",
+              "size": 218,
+            },
+            "LICENSE": {
+              "offset": "217423",
+              "size": 1079,
+            },
+            "asset.js": {
+              "offset": "218502",
+              "size": 1128,
+            },
+            "bin.js": {
+              "executable": true,
+              "offset": "219630",
+              "size": 2304,
+            },
+            "download.js": {
+              "offset": "221934",
+              "size": 4098,
+            },
+            "error.js": {
+              "offset": "226032",
+              "size": 355,
+            },
+            "help.txt": {
+              "offset": "226387",
+              "size": 1079,
+            },
+            "index.js": {
+              "offset": "227466",
+              "size": 41,
+            },
+            "log.js": {
+              "offset": "227507",
+              "size": 627,
+            },
+            "package.json": {
+              "offset": "228134",
+              "size": 1042,
+            },
+            "proxy.js": {
+              "offset": "229176",
+              "size": 1147,
+            },
+            "rc.js": {
+              "offset": "230323",
+              "size": 2133,
+            },
+            "util.js": {
+              "offset": "232456",
+              "size": 4280,
+            },
+          },
+        },
+        "pump": {
+          "files": {
+            "LICENSE": {
+              "offset": "236736",
+              "size": 1078,
+            },
+            "SECURITY.md": {
+              "offset": "237814",
+              "size": 193,
+            },
+            "index.js": {
+              "offset": "238007",
+              "size": 2292,
+            },
+            "package.json": {
+              "offset": "240299",
+              "size": 375,
+            },
+            "test-browser.js": {
+              "offset": "240674",
+              "size": 1172,
+            },
+            "test-node.js": {
+              "offset": "241846",
+              "size": 992,
+            },
+          },
+        },
+        "rc": {
+          "files": {
+            "LICENSE.APACHE2": {
+              "offset": "242838",
+              "size": 586,
+            },
+            "LICENSE.BSD": {
+              "offset": "243424",
+              "size": 1516,
+            },
+            "LICENSE.MIT": {
+              "offset": "244940",
+              "size": 1088,
+            },
+            "browser.js": {
+              "offset": "246028",
+              "size": 137,
+            },
+            "cli.js": {
+              "executable": true,
+              "offset": "246165",
+              "size": 109,
+            },
+            "index.js": {
+              "executable": true,
+              "offset": "246274",
+              "size": 1503,
+            },
+            "lib": {
+              "files": {
+                "utils.js": {
+                  "offset": "247777",
+                  "size": 2759,
+                },
+              },
+            },
+            "package.json": {
+              "offset": "250536",
+              "size": 514,
+            },
+          },
+        },
+        "readable-stream": {
+          "files": {
+            "CONTRIBUTING.md": {
+              "offset": "251050",
+              "size": 1443,
+            },
+            "GOVERNANCE.md": {
+              "offset": "252493",
+              "size": 5550,
+            },
+            "LICENSE": {
+              "offset": "258043",
+              "size": 2337,
+            },
+            "errors-browser.js": {
+              "offset": "260380",
+              "size": 4197,
+            },
+            "errors.js": {
+              "offset": "264577",
+              "size": 3715,
+            },
+            "experimentalWarning.js": {
+              "offset": "268292",
+              "size": 460,
+            },
+            "lib": {
+              "files": {
+                "_stream_duplex.js": {
+                  "offset": "268752",
+                  "size": 4381,
+                },
+                "_stream_passthrough.js": {
+                  "offset": "273133",
+                  "size": 1628,
+                },
+                "_stream_readable.js": {
+                  "offset": "274761",
+                  "size": 36023,
+                },
+                "_stream_transform.js": {
+                  "offset": "310784",
+                  "size": 7936,
+                },
+                "_stream_writable.js": {
+                  "offset": "318720",
+                  "size": 21907,
+                },
+                "internal": {
+                  "files": {
+                    "streams": {
+                      "files": {
+                        "async_iterator.js": {
+                          "offset": "340627",
+                          "size": 6468,
+                        },
+                        "buffer_list.js": {
+                          "offset": "347095",
+                          "size": 6905,
+                        },
+                        "destroy.js": {
+                          "offset": "354000",
+                          "size": 3109,
+                        },
+                        "end-of-stream.js": {
+                          "offset": "357109",
+                          "size": 3084,
+                        },
+                        "from-browser.js": {
+                          "offset": "360193",
+                          "size": 101,
+                        },
+                        "from.js": {
+                          "offset": "360294",
+                          "size": 3668,
+                        },
+                        "pipeline.js": {
+                          "offset": "363962",
+                          "size": 2416,
+                        },
+                        "state.js": {
+                          "offset": "366378",
+                          "size": 745,
+                        },
+                        "stream-browser.js": {
+                          "offset": "367123",
+                          "size": 49,
+                        },
+                        "stream.js": {
+                          "offset": "367172",
+                          "size": 36,
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+            "package.json": {
+              "offset": "367208",
+              "size": 1299,
+            },
+            "readable-browser.js": {
+              "offset": "368507",
+              "size": 488,
+            },
+            "readable.js": {
+              "offset": "368995",
+              "size": 729,
+            },
+          },
+        },
+        "safe-buffer": {
+          "files": {
+            "LICENSE": {
+              "offset": "369724",
+              "size": 1081,
+            },
+            "index.js": {
+              "offset": "370805",
+              "size": 1670,
+            },
+            "package.json": {
+              "offset": "372475",
+              "size": 774,
+            },
+          },
+        },
+        "semver": {
+          "files": {
+            "LICENSE": {
+              "offset": "373249",
+              "size": 765,
+            },
+            "bin": {
+              "files": {
+                "semver.js": {
+                  "executable": true,
+                  "offset": "374014",
+                  "size": 4739,
+                },
+              },
+            },
+            "classes": {
+              "files": {
+                "comparator.js": {
+                  "offset": "378753",
+                  "size": 3631,
+                },
+                "index.js": {
+                  "offset": "382384",
+                  "size": 143,
+                },
+                "range.js": {
+                  "offset": "382527",
+                  "size": 14977,
+                },
+                "semver.js": {
+                  "offset": "397504",
+                  "size": 9480,
+                },
+              },
+            },
+            "functions": {
+              "files": {
+                "clean.js": {
+                  "offset": "406984",
+                  "size": 205,
+                },
+                "cmp.js": {
+                  "offset": "407189",
+                  "size": 961,
+                },
+                "coerce.js": {
+                  "offset": "408150",
+                  "size": 2004,
+                },
+                "compare-build.js": {
+                  "offset": "410154",
+                  "size": 281,
+                },
+                "compare-loose.js": {
+                  "offset": "410435",
+                  "size": 132,
+                },
+                "compare.js": {
+                  "offset": "410567",
+                  "size": 170,
+                },
+                "diff.js": {
+                  "offset": "410737",
+                  "size": 1421,
+                },
+                "eq.js": {
+                  "offset": "412158",
+                  "size": 126,
+                },
+                "gt.js": {
+                  "offset": "412284",
+                  "size": 124,
+                },
+                "gte.js": {
+                  "offset": "412408",
+                  "size": 127,
+                },
+                "inc.js": {
+                  "offset": "412535",
+                  "size": 478,
+                },
+                "lt.js": {
+                  "offset": "413013",
+                  "size": 124,
+                },
+                "lte.js": {
+                  "offset": "413137",
+                  "size": 127,
+                },
+                "major.js": {
+                  "offset": "413264",
+                  "size": 136,
+                },
+                "minor.js": {
+                  "offset": "413400",
+                  "size": 136,
+                },
+                "neq.js": {
+                  "offset": "413536",
+                  "size": 128,
+                },
+                "parse.js": {
+                  "offset": "413664",
+                  "size": 331,
+                },
+                "patch.js": {
+                  "offset": "413995",
+                  "size": 136,
+                },
+                "prerelease.js": {
+                  "offset": "414131",
+                  "size": 234,
+                },
+                "rcompare.js": {
+                  "offset": "414365",
+                  "size": 132,
+                },
+                "rsort.js": {
+                  "offset": "414497",
+                  "size": 163,
+                },
+                "satisfies.js": {
+                  "offset": "414660",
+                  "size": 247,
+                },
+                "sort.js": {
+                  "offset": "414907",
+                  "size": 161,
+                },
+                "valid.js": {
+                  "offset": "415068",
+                  "size": 176,
+                },
+              },
+            },
+            "index.js": {
+              "offset": "415244",
+              "size": 2630,
+            },
+            "internal": {
+              "files": {
+                "constants.js": {
+                  "offset": "417874",
+                  "size": 873,
+                },
+                "debug.js": {
+                  "offset": "418747",
+                  "size": 240,
+                },
+                "identifiers.js": {
+                  "offset": "418987",
+                  "size": 525,
+                },
+                "lrucache.js": {
+                  "offset": "419512",
+                  "size": 802,
+                },
+                "parse-options.js": {
+                  "offset": "420314",
+                  "size": 338,
+                },
+                "re.js": {
+                  "offset": "420652",
+                  "size": 8141,
+                },
+              },
+            },
+            "package.json": {
+              "offset": "428793",
+              "size": 1350,
+            },
+            "preload.js": {
+              "offset": "430143",
+              "size": 83,
+            },
+            "range.bnf": {
+              "offset": "430226",
+              "size": 619,
+            },
+            "ranges": {
+              "files": {
+                "gtr.js": {
+                  "offset": "430845",
+                  "size": 231,
+                },
+                "intersects.js": {
+                  "offset": "431076",
+                  "size": 224,
+                },
+                "ltr.js": {
+                  "offset": "431300",
+                  "size": 227,
+                },
+                "max-satisfying.js": {
+                  "offset": "431527",
+                  "size": 593,
+                },
+                "min-satisfying.js": {
+                  "offset": "432120",
+                  "size": 591,
+                },
+                "min-version.js": {
+                  "offset": "432711",
+                  "size": 1514,
+                },
+                "outside.js": {
+                  "offset": "434225",
+                  "size": 2204,
+                },
+                "simplify.js": {
+                  "offset": "436429",
+                  "size": 1355,
+                },
+                "subset.js": {
+                  "offset": "437784",
+                  "size": 7524,
+                },
+                "to-comparators.js": {
+                  "offset": "445308",
+                  "size": 282,
+                },
+                "valid.js": {
+                  "offset": "445590",
+                  "size": 326,
+                },
+              },
+            },
+          },
+        },
+        "simple-concat": {
+          "files": {
+            "LICENSE": {
+              "offset": "445916",
+              "size": 1081,
+            },
+            "index.js": {
+              "offset": "446997",
+              "size": 392,
+            },
+            "package.json": {
+              "offset": "447389",
+              "size": 817,
+            },
+          },
+        },
+        "simple-get": {
+          "files": {
+            "LICENSE": {
+              "offset": "448206",
+              "size": 1081,
+            },
+            "index.js": {
+              "offset": "449287",
+              "size": 4057,
+            },
+            "package.json": {
+              "offset": "453344",
+              "size": 1062,
+            },
+          },
+        },
+        "string_decoder": {
+          "files": {
+            "LICENSE": {
+              "offset": "454406",
+              "size": 2338,
+            },
+            "lib": {
+              "files": {
+                "string_decoder.js": {
+                  "offset": "456744",
+                  "size": 9465,
+                },
+              },
+            },
+            "package.json": {
+              "offset": "466209",
+              "size": 542,
+            },
+          },
+        },
+        "strip-json-comments": {
+          "files": {
+            "index.js": {
+              "offset": "466751",
+              "size": 1700,
+            },
+            "license": {
+              "offset": "468451",
+              "size": 1119,
+            },
+            "package.json": {
+              "offset": "469570",
+              "size": 468,
+            },
+          },
+        },
+        "tar-fs": {
+          "files": {
+            "LICENSE": {
+              "offset": "470038",
+              "size": 1078,
+            },
+            "index.js": {
+              "offset": "471116",
+              "size": 10026,
+            },
+            "package.json": {
+              "offset": "481142",
+              "size": 590,
+            },
+          },
+        },
+        "tar-stream": {
+          "files": {
+            "LICENSE": {
+              "offset": "481732",
+              "size": 1078,
+            },
+            "extract.js": {
+              "offset": "482810",
+              "size": 5960,
+            },
+            "headers.js": {
+              "offset": "488770",
+              "size": 7969,
+            },
+            "index.js": {
+              "offset": "496739",
+              "size": 72,
+            },
+            "pack.js": {
+              "offset": "496811",
+              "size": 5626,
+            },
+            "package.json": {
+              "offset": "502437",
+              "size": 924,
+            },
+            "sandbox.js": {
+              "offset": "503361",
+              "size": 371,
+            },
+          },
+        },
+        "tunnel-agent": {
+          "files": {
+            "LICENSE": {
+              "offset": "503732",
+              "size": 9140,
+            },
+            "index.js": {
+              "offset": "512872",
+              "size": 6884,
+            },
+            "package.json": {
+              "offset": "519756",
+              "size": 542,
+            },
+          },
+        },
+        "util-deprecate": {
+          "files": {
+            "History.md": {
+              "offset": "520298",
+              "size": 282,
+            },
+            "LICENSE": {
+              "offset": "520580",
+              "size": 1102,
+            },
+            "browser.js": {
+              "offset": "521682",
+              "size": 1614,
+            },
+            "node.js": {
+              "offset": "523296",
+              "size": 123,
+            },
+            "package.json": {
+              "offset": "523419",
+              "size": 438,
+            },
+          },
+        },
+        "wrappy": {
+          "files": {
+            "LICENSE": {
+              "offset": "523857",
+              "size": 765,
+            },
+            "package.json": {
+              "offset": "524622",
+              "size": 479,
+            },
+            "wrappy.js": {
+              "offset": "525101",
+              "size": 905,
+            },
+          },
+        },
+      },
+    },
+    "package.json": {
+      "offset": "529348",
+      "size": 318,
+    },
+  },
+}
+`;
+
 exports[`yarn electron-clear-data 1`] = `
 {
   "win": [],

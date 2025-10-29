@@ -111,16 +111,15 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
         let p: string
         try {
           p = (await this.resolveModuleDir({
-            pkg: value.name,
-            base: value.path,
+            dependency: value,
             isOptionalDependency,
           }))!
         } catch (e) {
           if (isOptionalDependency) {
-            log.debug({ pkg: value.name, base: value.path }, "Failed to resolve optional dependency, skipping")
+            log.debug({ pkg: this.cacheKey(value) }, "Failed to resolve optional dependency, skipping")
             continue
           }
-          log.error({ pkg: value.name, base: value.path }, "Failed to resolve module directory")
+          log.error({ pkg: this.cacheKey(value) }, "Failed to resolve module directory")
           throw e
         }
 
@@ -129,7 +128,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
           path: p,
         }
 
-        const moduleKey = this.moduleKeyGenerator(m)
+        const moduleKey = this.cacheKey(m)
         if (this.allDependencies.has(moduleKey)) {
           continue
         }
@@ -149,11 +148,10 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     }
 
     const productionDeps = Object.entries(tree.dependencies || {}).map(async ([, dependency]) => {
-      const childDependencyId = this.moduleKeyGenerator(dependency)
+      const childDependencyId = this.packageVersionString(dependency)
       const dep = {
         ...dependency,
-        name: dependency.name,
-        path: (await this.resolveModuleDir({ pkg: dependency.name, base: dependency.path }))!,
+        path: (await this.resolveModuleDir({ dependency, virtualPath: dependency.path }))!,
       }
       await this.extractProductionDependencyGraph(dep, childDependencyId)
       return childDependencyId
@@ -190,35 +188,53 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     }
 
     try {
-      // First pass: identify which packages are actually installed
-      // We need to be careful here - some packages like 'bindings' might be in the tree
-      // only because they're transitive deps of optional packages that aren't installed
+      // First pass: identify installed packages
       log.debug({ treeItemCount: data.length, root }, "Starting first pass to identify installed packages")
       const installedPackages = new Set<string>()
 
-      // Load root package.json to check which top-level packages are optional
       const rootPkgJson = await readPackageJson(root)
       log.debug({ rootPkgJson: rootPkgJson ? Object.keys(rootPkgJson) : null }, "Loaded root package.json")
 
       for (const item of data) {
-        const { name } = this.parseNameVersion(item.name)
+        const { name, version } = this.parseNameVersion(item.name)
         const isRootOptional = !!rootPkgJson?.optionalDependencies?.[name]
         const isRootDependency = !!rootPkgJson?.dependencies?.[name] || isRootOptional
 
-        log.debug({ name, fullName: item.name, isRootOptional, isRootDependency }, "Checking if package is installed")
-
-        // Skip packages that aren't direct dependencies of the root
-        // These are transitive deps that Yarn is showing at the top level due to hoisting
+        // Detect workspace packages
+        let isWorkspacePackage = false
+        let workspaceDir: string | null = null
         if (!isRootDependency) {
-          log.debug({ name }, "Not a root dependency, assuming it's a transitive/hoisted dep - will check later")
+          try {
+            const testResolve = await this.resolveModuleDir({
+              dependency: { name, version, path: root },
+              isOptionalDependency: true,
+            })
+            if (testResolve) {
+              const resolvedPkgJson = await readPackageJson(testResolve)
+              if (resolvedPkgJson?.name === name) {
+                isWorkspacePackage = true
+                workspaceDir = testResolve
+                log.debug({ name, path: testResolve }, "Detected workspace package")
+              }
+            }
+          } catch {}
+        }
+
+        if (!isRootDependency && !isWorkspacePackage) {
+          log.debug({ name }, "Not a root dependency or workspace package, skipping for now")
+          continue
+        }
+
+        if (isWorkspacePackage && workspaceDir) {
+          installedPackages.add(name)
+          log.debug({ name, dir: workspaceDir }, "Workspace package added to installedPackages set")
           continue
         }
 
         try {
-          log.debug({ name, base: root, isRootOptional }, "About to call resolveModuleDir")
+          log.debug({ name, root, isRootOptional }, "About to call resolveModuleDir")
           const dir = await this.resolveModuleDir({
-            pkg: name,
-            base: root,
+            dependency: { name, version, path: root },
             isOptionalDependency: isRootOptional,
           })
           log.debug({ name, dir }, "resolveModuleDir returned")
@@ -236,6 +252,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
           }
         }
       }
+
       log.debug({ installedCount: installedPackages.size, installed: Array.from(installedPackages) }, "First pass complete")
 
       const parseTree = async (node: YarnListTree, parentDir: string, inheritedOptional: boolean): Promise<YarnDependency | undefined> => {
@@ -249,10 +266,9 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
 
         let dir: string
         try {
-          log.debug({ name, base: parentDir, isOptionalDependency: effectiveOptional }, "Attempting to resolve module dir")
+          log.debug({ name, root: parentDir, isOptionalDependency: effectiveOptional }, "Attempting to resolve module dir")
           const resolved = await this.resolveModuleDir({
-            pkg: name,
-            base: parentDir,
+            dependency: { name, version, path: parentDir },
             isOptionalDependency: effectiveOptional,
           })
           if (!resolved) {
@@ -298,63 +314,87 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
         if (Array.isArray(node.children)) {
           log.debug({ name, childCount: node.children.length }, "Processing children")
           for (const child of node.children) {
-            const { name: childName } = this.parseNameVersion(child.name)
+            const { name: childName, version: childVersion } = this.parseNameVersion(child.name)
             log.debug({ parent: name, child: childName, shadow: child.shadow }, "Processing child node")
 
-            // Shadowed dependencies are hoisted elsewhere in the tree
-            // We need to find and reference them from the root level
+            // === Enhanced handling for shadowed (hoisted) dependencies ===
             if (child.shadow === true) {
-              log.debug({ childName, parent: name, finalOptional }, "Child is shadowed, attempting to resolve from root")
+              log.debug({ childName, parent: name, finalOptional }, "Child is shadowed (hoisted), try resolving under parent first to preserve nested node_modules")
 
+              // First, attempt to resolve as if still under the parent (to preserve nested node_modules/<child>)
+              let nestedDir: string | null = null
               try {
-                log.debug({ childName, base: this.rootDir }, "Attempting to resolve shadowed dependency from root")
-                // Try to resolve from root, as shadowed deps are typically hoisted
-                const shadowedDir = await this.resolveModuleDir({
-                  pkg: childName,
-                  base: this.rootDir,
-                  isOptionalDependency: finalOptional, // Use the parent's optional status
-                })
-
-                if (!shadowedDir) {
-                  log.debug({ childName, parent: name, finalOptional }, "Shadowed dependency resolved to null")
-                  if (!finalOptional) {
-                    log.warn({ childName, parent: name }, "Non-optional shadowed dependency not found")
-                  }
-                  continue
+                nestedDir =
+                  (await this.resolveModuleDir({
+                    dependency: { name: childName, version: childVersion, path: dir },
+                    isOptionalDependency: finalOptional,
+                  })) || null
+                if (nestedDir) {
+                  log.debug({ childName, nestedDir, parent: name }, "Resolved shadowed dependency under parent (nested node_modules)")
                 }
+              } catch (err: any) {
+                log.debug({ childName, parent: name, err: err.message }, "Failed to resolve shadowed dependency under parent")
+                nestedDir = null
+              }
 
-                log.debug({ childName, shadowedDir }, "Successfully resolved shadowed dependency")
-                const shadowedPkgJson = await readPackageJson(shadowedDir)
+              // If nested resolution failed, fall back to resolving from the project root (hoisted location)
+              let chosenDir: string | null = nestedDir
+              if (!chosenDir) {
+                try {
+                  const shadowedDir = await this.resolveModuleDir({
+                    dependency: { name: childName, version: childVersion, path: this.rootDir },
+                    isOptionalDependency: finalOptional,
+                  })
+                  chosenDir = shadowedDir || null
+                  if (chosenDir) {
+                    log.debug({ childName, chosenDir, parent: name }, "Resolved shadowed dependency at hoisted root location")
+                  } else {
+                    log.debug({ childName, parent: name }, "Shadowed dependency not found at root or under parent")
+                  }
+                } catch (err: any) {
+                  log.debug({ childName, parent: name, err: err.message }, "Failed to resolve shadowed dependency at root")
+                  if (!finalOptional) {
+                    log.error({ error: err.message, child: childName, parent: name }, "Failed to resolve required shadowed dependency")
+                    throw err
+                  }
+                  chosenDir = null
+                }
+              }
+
+              if (chosenDir) {
+                const shadowedPkgJson = await readPackageJson(chosenDir)
                 if (shadowedPkgJson) {
                   const shadowedDep: YarnDependency = {
                     name: childName,
                     version: shadowedPkgJson.version,
-                    path: shadowedDir,
+                    path: chosenDir,
                     dependencies: undefined,
                     optionalDependencies: undefined,
                   }
 
+                  // Include the transient dependency; prefer nestedDir (if resolved)
                   if (finalOptional) {
                     optionalDependencies[childName] = shadowedDep
-                    log.debug({ childName, parent: name }, "Added shadowed dep to optionalDependencies")
+                    log.debug({ childName, parent: name }, "Added shadowed transient dep to optionalDependencies")
                   } else {
                     dependencies[childName] = shadowedDep
-                    log.debug({ childName, parent: name }, "Added shadowed dep to dependencies")
+                    log.debug({ childName, parent: name }, "Added shadowed transient dep to dependencies")
                   }
-                  log.debug({ child: childName, parent: name, shadowedDir }, "Resolved shadowed dependency from hoisted location")
                 } else {
-                  log.debug({ childName, shadowedDir }, "Could not read package.json for shadowed dependency")
+                  log.debug({ childName, chosenDir }, "Could not read package.json for resolved shadowed dependency")
                 }
-              } catch (error: any) {
-                log.debug({ error: error.message, child: childName, parent: name, finalOptional }, "Failed to resolve shadowed dependency")
+              } else {
+                // No chosenDir: missing shadowed dep — warn for non-optional
                 if (!finalOptional) {
-                  log.error({ error: error.message, child: childName, parent: name }, "Failed to resolve required shadowed dependency")
-                  throw error
+                  log.warn({ childName, parent: name }, "Non-optional shadowed dependency could not be resolved")
                 }
               }
+
+              // Continue to next sibling. Do not skip subsequent (bold) siblings — they will still be parsed
               continue
             }
 
+            // Non-shadowed dependency — parse recursively under the current package dir
             try {
               log.debug({ childName, parent: name, finalOptional }, "Recursively parsing non-shadowed child")
               const dep = await parseTree(child, dir, finalOptional)

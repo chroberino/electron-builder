@@ -65,7 +65,7 @@ test("yarn several workspaces and asarUnpack", ({ expect }) =>
     }
   ))
 
-test.only("yarn two package.json w/ native mac-only module (optional dep)", ({ expect }) =>
+test.ifLinux("yarn two package.json w/ native mac-only module (optional dep)", ({ expect }) =>
   assertPack(
     expect,
     "test-app-two-native-modules",

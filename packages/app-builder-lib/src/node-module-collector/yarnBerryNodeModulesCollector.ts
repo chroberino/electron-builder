@@ -6,7 +6,7 @@ import { Lazy } from "lazy-val"
 import * as path from "path"
 import { NpmNodeModulesCollector } from "./npmNodeModulesCollector"
 import { PM } from "./packageManager"
-import { NpmDependency, ResolveModuleOptions } from "./types"
+import { NpmDependency, ResolveModuleOptions, YarnDependency } from "./types"
 
 export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
   public readonly installOptions = {
@@ -48,11 +48,11 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
       return
     }
     const productionDeps = Object.entries(tree.dependencies || {}).map(async ([, dependency]) => {
-      const childDependencyId = this.moduleKeyGenerator(dependency)
+      const childDependencyId = this.packageVersionString(dependency)
       const dep = {
         ...dependency,
         name: dependency.name,
-        path: (await this.resolveModuleDir({ pkg: dependency.name, base: dependency.path, virtualPath: undefined }))!,
+        path: (await this.resolveModuleDir({ dependency, virtualPath: undefined }))!,
       }
       await this.extractProductionDependencyGraph(dep, childDependencyId)
       return childDependencyId
@@ -60,8 +60,10 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
     this.productionGraph[dependencyId] = { dependencies: await Promise.all(productionDeps) }
   }
 
-  protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string | null> {
-    const { pkg, base, isOptionalDependency = false } = options
+  protected async resolveModuleDir(options: ResolveModuleOptions<NpmDependency>): Promise<string | null> {
+    const { dependency, isOptionalDependency = false } = options
+    const pkg = dependency.name
+    const base = dependency.path
     try {
       return await super.resolveModuleDir(options)
     } catch (error: any) {

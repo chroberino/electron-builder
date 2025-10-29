@@ -48,7 +48,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       return []
     }
 
-    const hoisterResult: HoisterResult = hoist(this.transToHoisterTree(this.productionGraph, packageName), { check: true })
+    const hoisterResult: HoisterResult = hoist(this.transformToHoisterTree(this.productionGraph, packageName), { check: true })
     const nodeModules: NodeModuleInfo[] = await this._getNodeModules(hoisterResult.dependencies)
 
     return nodeModules
@@ -109,9 +109,12 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     )
   }
 
-  protected async resolveModuleDir(options: ResolveModuleOptions): Promise<string | null> {
-    const { pkg, base, virtualPath, isOptionalDependency = false } = options
-    const cacheKey = `${pkg}::${base}::${virtualPath ?? ""}`
+  protected async resolveModuleDir(options: ResolveModuleOptions<ProdDepType>): Promise<string | null> {
+    const { dependency, virtualPath, isOptionalDependency = false } = options
+    const base = dependency.path
+
+    const pkg = dependency.name
+    const cacheKey = `${this.cacheKey(dependency)}::${base}::${virtualPath ?? ""}`
 
     const cached = this.memoResolvedModules.get(cacheKey)
     if (cached) {
@@ -207,7 +210,13 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     throw new Error(`Module not found: ${pkg}`)
   }
 
-  protected moduleKeyGenerator(pkg: ProdDepType): string {
+  protected cacheKey(pkg: ProdDepType): string {
+    // Include the directory path relative to the workspace root to disambiguate nested modules
+    const rel = path.relative(this.rootDir, pkg.path)
+    return `${pkg.name}::${pkg.version}::${rel ?? "."}`
+  }
+
+  protected packageVersionString(pkg: ProdDepType): string {
     return `${pkg.name}@${pkg.version}`
   }
 
@@ -238,7 +247,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     return tree
   }
 
-  private transToHoisterTree(obj: DependencyGraph, key: string, nodes: Map<string, HoisterTree> = new Map()): HoisterTree {
+  private transformToHoisterTree(obj: DependencyGraph, key: string, nodes: Map<string, HoisterTree> = new Map()): HoisterTree {
     let node = nodes.get(key)
     const { name, version: reference } = this.parseNameVersion(key)
     if (!node) {
@@ -253,7 +262,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
       const deps = (obj[key] || {}).dependencies || []
       for (const dep of deps) {
-        node.dependencies.add(this.transToHoisterTree(obj, dep, nodes))
+        node.dependencies.add(this.transformToHoisterTree(obj, dep, nodes))
       }
     }
     return node
@@ -268,9 +277,13 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
     for (const d of dependencies.values()) {
       const reference = [...d.references][0]
-      const dep = this.allDependencies.get(`${d.name}@${reference}`)
+      const depKey = [...this.allDependencies.keys()].find(key => {
+        const [nameKey, versionKey] = key.split("::")
+        return nameKey === d.name && versionKey === reference
+      })
+      const dep = depKey ? this.allDependencies.get(depKey) : undefined
       const p = dep?.path
-      if (p === undefined) {
+      if (!p) {
         log.debug({ name: d.name, reference }, "cannot find path for dependency")
         continue
       }
