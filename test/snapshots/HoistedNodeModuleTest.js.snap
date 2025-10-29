@@ -77896,11 +77896,11 @@ exports[`yarn two package.json 2`] = `
 {
   "files": {
     "index.html": {
-      "offset": "4445446",
+      "offset": "4444635",
       "size": 378,
     },
     "index.js": {
-      "offset": "4445824",
+      "offset": "4445013",
       "size": 619,
     },
     "node_modules": {
@@ -78109,29 +78109,45 @@ exports[`yarn two package.json 2`] = `
                   "files": {
                     "LICENSE": {
                       "offset": "665736",
-                      "size": 1139,
+                      "size": 1107,
+                    },
+                    "Makefile": {
+                      "offset": "666843",
+                      "size": 1059,
+                    },
+                    "component.json": {
+                      "offset": "667902",
+                      "size": 321,
+                    },
+                    "node.js": {
+                      "offset": "668223",
+                      "size": 40,
                     },
                     "package.json": {
-                      "offset": "666875",
-                      "size": 910,
+                      "offset": "668263",
+                      "size": 947,
                     },
                     "src": {
                       "files": {
                         "browser.js": {
-                          "offset": "667785",
-                          "size": 6103,
+                          "offset": "669210",
+                          "size": 4734,
                         },
-                        "common.js": {
-                          "offset": "673888",
-                          "size": 6915,
+                        "debug.js": {
+                          "offset": "673944",
+                          "size": 4394,
                         },
                         "index.js": {
-                          "offset": "680803",
-                          "size": 314,
+                          "offset": "678338",
+                          "size": 263,
+                        },
+                        "inspector-log.js": {
+                          "offset": "678601",
+                          "size": 373,
                         },
                         "node.js": {
-                          "offset": "681117",
-                          "size": 4728,
+                          "offset": "678974",
+                          "size": 6015,
                         },
                       },
                     },
@@ -78256,19 +78272,19 @@ exports[`yarn two package.json 2`] = `
         "bytes": {
           "files": {
             "History.md": {
-              "offset": "685845",
+              "offset": "684989",
               "size": 1775,
             },
             "LICENSE": {
-              "offset": "687620",
+              "offset": "686764",
               "size": 1153,
             },
             "index.js": {
-              "offset": "688773",
+              "offset": "687917",
               "size": 3613,
             },
             "package.json": {
-              "offset": "692386",
+              "offset": "691530",
               "size": 514,
             },
           },
@@ -78276,27 +78292,27 @@ exports[`yarn two package.json 2`] = `
         "call-bind": {
           "files": {
             ".eslintignore": {
-              "offset": "692900",
+              "offset": "692044",
               "size": 10,
             },
             ".nycrc": {
-              "offset": "692910",
+              "offset": "692054",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "693049",
+              "offset": "692193",
               "size": 1071,
             },
             "callBound.js": {
-              "offset": "694120",
+              "offset": "693264",
               "size": 413,
             },
             "index.js": {
-              "offset": "694533",
+              "offset": "693677",
               "size": 643,
             },
             "package.json": {
-              "offset": "695176",
+              "offset": "694320",
               "size": 1504,
             },
           },
@@ -78304,43 +78320,43 @@ exports[`yarn two package.json 2`] = `
         "call-bind-apply-helpers": {
           "files": {
             ".nycrc": {
-              "offset": "696680",
+              "offset": "695824",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "696819",
+              "offset": "695963",
               "size": 1071,
             },
             "actualApply.js": {
-              "offset": "697890",
+              "offset": "697034",
               "size": 280,
             },
             "applyBind.js": {
-              "offset": "698170",
+              "offset": "697314",
               "size": 264,
             },
             "functionApply.js": {
-              "offset": "698434",
+              "offset": "697578",
               "size": 99,
             },
             "functionCall.js": {
-              "offset": "698533",
+              "offset": "697677",
               "size": 97,
             },
             "index.js": {
-              "offset": "698630",
+              "offset": "697774",
               "size": 511,
             },
             "package.json": {
-              "offset": "699141",
+              "offset": "698285",
               "size": 1842,
             },
             "reflectApply.js": {
-              "offset": "700983",
+              "offset": "700127",
               "size": 132,
             },
             "tsconfig.json": {
-              "offset": "701115",
+              "offset": "700259",
               "size": 115,
             },
           },
@@ -78348,23 +78364,23 @@ exports[`yarn two package.json 2`] = `
         "call-bound": {
           "files": {
             ".nycrc": {
-              "offset": "701230",
+              "offset": "700374",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "701369",
+              "offset": "700513",
               "size": 1071,
             },
             "index.js": {
-              "offset": "702440",
+              "offset": "701584",
               "size": 687,
             },
             "package.json": {
-              "offset": "703127",
+              "offset": "702271",
               "size": 1689,
             },
             "tsconfig.json": {
-              "offset": "704816",
+              "offset": "703960",
               "size": 137,
             },
           },
@@ -78372,25 +78388,25 @@ exports[`yarn two package.json 2`] = `
         "chalk": {
           "files": {
             "license": {
-              "offset": "704953",
+              "offset": "704097",
               "size": 1109,
             },
             "package.json": {
-              "offset": "706062",
+              "offset": "705206",
               "size": 645,
             },
             "source": {
               "files": {
                 "index.js": {
-                  "offset": "706707",
+                  "offset": "705851",
                   "size": 6075,
                 },
                 "templates.js": {
-                  "offset": "712782",
+                  "offset": "711926",
                   "size": 3367,
                 },
                 "util.js": {
-                  "offset": "716149",
+                  "offset": "715293",
                   "size": 1035,
                 },
               },
@@ -78400,19 +78416,19 @@ exports[`yarn two package.json 2`] = `
         "ci-info": {
           "files": {
             "LICENSE": {
-              "offset": "717184",
+              "offset": "716328",
               "size": 1086,
             },
             "index.js": {
-              "offset": "718270",
+              "offset": "717414",
               "size": 2368,
             },
             "package.json": {
-              "offset": "720638",
+              "offset": "719782",
               "size": 750,
             },
             "vendors.json": {
-              "offset": "721388",
+              "offset": "720532",
               "size": 5720,
             },
           },
@@ -78420,23 +78436,23 @@ exports[`yarn two package.json 2`] = `
         "color-convert": {
           "files": {
             "LICENSE": {
-              "offset": "727108",
+              "offset": "726252",
               "size": 1087,
             },
             "conversions.js": {
-              "offset": "728195",
+              "offset": "727339",
               "size": 17040,
             },
             "index.js": {
-              "offset": "745235",
+              "offset": "744379",
               "size": 1708,
             },
             "package.json": {
-              "offset": "746943",
+              "offset": "746087",
               "size": 451,
             },
             "route.js": {
-              "offset": "747394",
+              "offset": "746538",
               "size": 2257,
             },
           },
@@ -78444,15 +78460,15 @@ exports[`yarn two package.json 2`] = `
         "color-name": {
           "files": {
             "LICENSE": {
-              "offset": "749651",
+              "offset": "748795",
               "size": 1085,
             },
             "index.js": {
-              "offset": "750736",
+              "offset": "749880",
               "size": 4617,
             },
             "package.json": {
-              "offset": "755353",
+              "offset": "754497",
               "size": 369,
             },
           },
@@ -78460,19 +78476,19 @@ exports[`yarn two package.json 2`] = `
         "content-disposition": {
           "files": {
             "HISTORY.md": {
-              "offset": "755722",
+              "offset": "754866",
               "size": 1020,
             },
             "LICENSE": {
-              "offset": "756742",
+              "offset": "755886",
               "size": 1094,
             },
             "index.js": {
-              "offset": "757836",
+              "offset": "756980",
               "size": 10594,
             },
             "package.json": {
-              "offset": "768430",
+              "offset": "767574",
               "size": 785,
             },
           },
@@ -78480,19 +78496,19 @@ exports[`yarn two package.json 2`] = `
         "content-type": {
           "files": {
             "HISTORY.md": {
-              "offset": "769215",
+              "offset": "768359",
               "size": 523,
             },
             "LICENSE": {
-              "offset": "769738",
+              "offset": "768882",
               "size": 1089,
             },
             "index.js": {
-              "offset": "770827",
+              "offset": "769971",
               "size": 5002,
             },
             "package.json": {
-              "offset": "775829",
+              "offset": "774973",
               "size": 675,
             },
           },
@@ -78500,19 +78516,19 @@ exports[`yarn two package.json 2`] = `
         "cookie": {
           "files": {
             "LICENSE": {
-              "offset": "776504",
+              "offset": "775648",
               "size": 1175,
             },
             "SECURITY.md": {
-              "offset": "777679",
+              "offset": "776823",
               "size": 1180,
             },
             "index.js": {
-              "offset": "778859",
+              "offset": "778003",
               "size": 8103,
             },
             "package.json": {
-              "offset": "786962",
+              "offset": "786106",
               "size": 629,
             },
           },
@@ -78520,15 +78536,15 @@ exports[`yarn two package.json 2`] = `
         "cookie-signature": {
           "files": {
             "History.md": {
-              "offset": "787591",
+              "offset": "786735",
               "size": 695,
             },
             "index.js": {
-              "offset": "788286",
+              "offset": "787430",
               "size": 1230,
             },
             "package.json": {
-              "offset": "789516",
+              "offset": "788660",
               "size": 385,
             },
           },
@@ -78536,35 +78552,35 @@ exports[`yarn two package.json 2`] = `
         "cross-spawn": {
           "files": {
             "LICENSE": {
-              "offset": "789901",
+              "offset": "789045",
               "size": 1105,
             },
             "index.js": {
-              "offset": "791006",
+              "offset": "790150",
               "size": 1192,
             },
             "lib": {
               "files": {
                 "enoent.js": {
-                  "offset": "792198",
+                  "offset": "791342",
                   "size": 1471,
                 },
                 "parse.js": {
-                  "offset": "793669",
+                  "offset": "792813",
                   "size": 3065,
                 },
                 "util": {
                   "files": {
                     "escape.js": {
-                      "offset": "796734",
+                      "offset": "795878",
                       "size": 1383,
                     },
                     "readShebang.js": {
-                      "offset": "798117",
+                      "offset": "797261",
                       "size": 549,
                     },
                     "resolveCommand.js": {
-                      "offset": "798666",
+                      "offset": "797810",
                       "size": 1557,
                     },
                   },
@@ -78572,7 +78588,7 @@ exports[`yarn two package.json 2`] = `
               },
             },
             "package.json": {
-              "offset": "800223",
+              "offset": "799367",
               "size": 1275,
             },
           },
@@ -78580,19 +78596,19 @@ exports[`yarn two package.json 2`] = `
         "debug": {
           "files": {
             "LICENSE": {
-              "offset": "801498",
+              "offset": "800642",
               "size": 1107,
             },
             "Makefile": {
-              "offset": "802605",
+              "offset": "801749",
               "size": 1059,
             },
             "component.json": {
-              "offset": "803664",
+              "offset": "802808",
               "size": 321,
             },
             "node.js": {
-              "offset": "803985",
+              "offset": "803129",
               "size": 40,
             },
             "node_modules": {
@@ -78600,45 +78616,45 @@ exports[`yarn two package.json 2`] = `
                 "ms": {
                   "files": {
                     "index.js": {
-                      "offset": "820751",
-                      "size": 2764,
+                      "offset": "819895",
+                      "size": 3024,
                     },
                     "license.md": {
-                      "offset": "823515",
-                      "size": 1077,
+                      "offset": "822919",
+                      "size": 1079,
                     },
                     "package.json": {
-                      "offset": "824592",
-                      "size": 469,
+                      "offset": "823998",
+                      "size": 497,
                     },
                   },
                 },
               },
             },
             "package.json": {
-              "offset": "804025",
+              "offset": "803169",
               "size": 947,
             },
             "src": {
               "files": {
                 "browser.js": {
-                  "offset": "804972",
+                  "offset": "804116",
                   "size": 4734,
                 },
                 "debug.js": {
-                  "offset": "809706",
+                  "offset": "808850",
                   "size": 4394,
                 },
                 "index.js": {
-                  "offset": "814100",
+                  "offset": "813244",
                   "size": 263,
                 },
                 "inspector-log.js": {
-                  "offset": "814363",
+                  "offset": "813507",
                   "size": 373,
                 },
                 "node.js": {
-                  "offset": "814736",
+                  "offset": "813880",
                   "size": 6015,
                 },
               },
@@ -78648,23 +78664,23 @@ exports[`yarn two package.json 2`] = `
         "define-data-property": {
           "files": {
             ".nycrc": {
-              "offset": "825061",
+              "offset": "824495",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "825277",
+              "offset": "824711",
               "size": 1071,
             },
             "index.js": {
-              "offset": "826348",
+              "offset": "825782",
               "size": 2336,
             },
             "package.json": {
-              "offset": "828684",
+              "offset": "828118",
               "size": 2073,
             },
             "tsconfig.json": {
-              "offset": "830757",
+              "offset": "830191",
               "size": 4883,
             },
           },
@@ -78672,15 +78688,15 @@ exports[`yarn two package.json 2`] = `
         "depd": {
           "files": {
             "History.md": {
-              "offset": "835640",
+              "offset": "835074",
               "size": 2256,
             },
             "LICENSE": {
-              "offset": "837896",
+              "offset": "837330",
               "size": 1094,
             },
             "index.js": {
-              "offset": "838990",
+              "offset": "838424",
               "size": 10932,
             },
             "lib": {
@@ -78688,7 +78704,7 @@ exports[`yarn two package.json 2`] = `
                 "browser": {
                   "files": {
                     "index.js": {
-                      "offset": "849922",
+                      "offset": "849356",
                       "size": 1512,
                     },
                   },
@@ -78696,7 +78712,7 @@ exports[`yarn two package.json 2`] = `
               },
             },
             "package.json": {
-              "offset": "851434",
+              "offset": "850868",
               "size": 836,
             },
           },
@@ -78704,15 +78720,15 @@ exports[`yarn two package.json 2`] = `
         "destroy": {
           "files": {
             "LICENSE": {
-              "offset": "852270",
+              "offset": "851704",
               "size": 1173,
             },
             "index.js": {
-              "offset": "853443",
+              "offset": "852877",
               "size": 4258,
             },
             "package.json": {
-              "offset": "857701",
+              "offset": "857135",
               "size": 732,
             },
           },
@@ -78720,27 +78736,27 @@ exports[`yarn two package.json 2`] = `
         "dunder-proto": {
           "files": {
             ".nycrc": {
-              "offset": "858433",
+              "offset": "857867",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "858649",
+              "offset": "858083",
               "size": 1073,
             },
             "get.js": {
-              "offset": "859722",
+              "offset": "859156",
               "size": 980,
             },
             "package.json": {
-              "offset": "860702",
+              "offset": "860136",
               "size": 1450,
             },
             "set.js": {
-              "offset": "862152",
+              "offset": "861586",
               "size": 1276,
             },
             "tsconfig.json": {
-              "offset": "863428",
+              "offset": "862862",
               "size": 116,
             },
           },
@@ -78748,15 +78764,15 @@ exports[`yarn two package.json 2`] = `
         "ee-first": {
           "files": {
             "LICENSE": {
-              "offset": "863544",
+              "offset": "862978",
               "size": 1099,
             },
             "index.js": {
-              "offset": "864643",
+              "offset": "864077",
               "size": 1684,
             },
             "package.json": {
-              "offset": "866327",
+              "offset": "865761",
               "size": 466,
             },
           },
@@ -78764,263 +78780,263 @@ exports[`yarn two package.json 2`] = `
         "electron-updater": {
           "files": {
             "LICENSE": {
-              "offset": "866793",
+              "offset": "866227",
               "size": 1084,
             },
             "out": {
               "files": {
                 "AppAdapter.js": {
-                  "offset": "867877",
+                  "offset": "867311",
                   "size": 740,
                 },
                 "AppAdapter.js.map": {
-                  "offset": "868617",
+                  "offset": "868051",
                   "size": 1814,
                 },
                 "AppImageUpdater.js": {
-                  "offset": "870431",
+                  "offset": "869865",
                   "size": 5402,
                 },
                 "AppImageUpdater.js.map": {
-                  "offset": "875833",
+                  "offset": "875267",
                   "size": 8831,
                 },
                 "AppUpdater.js": {
-                  "offset": "884664",
+                  "offset": "884098",
                   "size": 29849,
                 },
                 "AppUpdater.js.map": {
-                  "offset": "914513",
+                  "offset": "913947",
                   "size": 52226,
                 },
                 "BaseUpdater.js": {
-                  "offset": "966739",
+                  "offset": "966173",
                   "size": 6118,
                 },
                 "BaseUpdater.js.map": {
-                  "offset": "972857",
+                  "offset": "972291",
                   "size": 10883,
                 },
                 "DebUpdater.js": {
-                  "offset": "983740",
+                  "offset": "983174",
                   "size": 2150,
                 },
                 "DebUpdater.js.map": {
-                  "offset": "985890",
+                  "offset": "985324",
                   "size": 3862,
                 },
                 "DownloadedUpdateHelper.js": {
-                  "offset": "989752",
+                  "offset": "989186",
                   "size": 6907,
                 },
                 "DownloadedUpdateHelper.js.map": {
-                  "offset": "996659",
+                  "offset": "996093",
                   "size": 12251,
                 },
                 "ElectronAppAdapter.js": {
-                  "offset": "1008910",
+                  "offset": "1008344",
                   "size": 1180,
                 },
                 "ElectronAppAdapter.js.map": {
-                  "offset": "1010090",
+                  "offset": "1009524",
                   "size": 2289,
                 },
                 "MacUpdater.js": {
-                  "offset": "1012379",
+                  "offset": "1011813",
                   "size": 12563,
                 },
                 "MacUpdater.js.map": {
-                  "offset": "1024942",
+                  "offset": "1024376",
                   "size": 20681,
                 },
                 "NsisUpdater.js": {
-                  "offset": "1045623",
+                  "offset": "1045057",
                   "size": 9414,
                 },
                 "NsisUpdater.js.map": {
-                  "offset": "1055037",
+                  "offset": "1054471",
                   "size": 15022,
                 },
                 "PacmanUpdater.js": {
-                  "offset": "1070059",
+                  "offset": "1069493",
                   "size": 2145,
                 },
                 "PacmanUpdater.js.map": {
-                  "offset": "1072204",
+                  "offset": "1071638",
                   "size": 3803,
                 },
                 "RpmUpdater.js": {
-                  "offset": "1076007",
+                  "offset": "1075441",
                   "size": 2470,
                 },
                 "RpmUpdater.js.map": {
-                  "offset": "1078477",
+                  "offset": "1077911",
                   "size": 4406,
                 },
                 "differentialDownloader": {
                   "files": {
                     "DataSplitter.js": {
-                      "offset": "1082883",
+                      "offset": "1082317",
                       "size": 7981,
                     },
                     "DataSplitter.js.map": {
-                      "offset": "1090864",
+                      "offset": "1090298",
                       "size": 14197,
                     },
                     "DifferentialDownloader.js": {
-                      "offset": "1105061",
+                      "offset": "1104495",
                       "size": 12607,
                     },
                     "DifferentialDownloader.js.map": {
-                      "offset": "1117668",
+                      "offset": "1117102",
                       "size": 21465,
                     },
                     "FileWithEmbeddedBlockMapDifferentialDownloader.js": {
-                      "offset": "1139133",
+                      "offset": "1138567",
                       "size": 1861,
                     },
                     "FileWithEmbeddedBlockMapDifferentialDownloader.js.map": {
-                      "offset": "1140994",
+                      "offset": "1140428",
                       "size": 3213,
                     },
                     "GenericDifferentialDownloader.js": {
-                      "offset": "1144207",
+                      "offset": "1143641",
                       "size": 524,
                     },
                     "GenericDifferentialDownloader.js.map": {
-                      "offset": "1144731",
+                      "offset": "1144165",
                       "size": 709,
                     },
                     "ProgressDifferentialDownloadCallbackTransform.js": {
-                      "offset": "1145440",
+                      "offset": "1144874",
                       "size": 3824,
                     },
                     "ProgressDifferentialDownloadCallbackTransform.js.map": {
-                      "offset": "1149264",
+                      "offset": "1148698",
                       "size": 6590,
                     },
                     "downloadPlanBuilder.js": {
-                      "offset": "1155854",
+                      "offset": "1155288",
                       "size": 5517,
                     },
                     "downloadPlanBuilder.js.map": {
-                      "offset": "1161371",
+                      "offset": "1160805",
                       "size": 10248,
                     },
                     "multipleRangeDownloader.js": {
-                      "offset": "1171619",
+                      "offset": "1171053",
                       "size": 4872,
                     },
                     "multipleRangeDownloader.js.map": {
-                      "offset": "1176491",
+                      "offset": "1175925",
                       "size": 8881,
                     },
                   },
                 },
                 "electronHttpExecutor.js": {
-                  "offset": "1185372",
+                  "offset": "1184806",
                   "size": 3258,
                 },
                 "electronHttpExecutor.js.map": {
-                  "offset": "1188630",
+                  "offset": "1188064",
                   "size": 5547,
                 },
                 "main.js": {
-                  "offset": "1194177",
+                  "offset": "1193611",
                   "size": 4643,
                 },
                 "main.js.map": {
-                  "offset": "1198820",
+                  "offset": "1198254",
                   "size": 4664,
                 },
                 "providerFactory.js": {
-                  "offset": "1203484",
+                  "offset": "1202918",
                   "size": 3189,
                 },
                 "providerFactory.js.map": {
-                  "offset": "1206673",
+                  "offset": "1206107",
                   "size": 5173,
                 },
                 "providers": {
                   "files": {
                     "BitbucketProvider.js": {
-                      "offset": "1211846",
+                      "offset": "1211280",
                       "size": 1969,
                     },
                     "BitbucketProvider.js.map": {
-                      "offset": "1213815",
+                      "offset": "1213249",
                       "size": 3454,
                     },
                     "GenericProvider.js": {
-                      "offset": "1217269",
+                      "offset": "1216703",
                       "size": 2252,
                     },
                     "GenericProvider.js.map": {
-                      "offset": "1219521",
+                      "offset": "1218955",
                       "size": 3777,
                     },
                     "GitHubProvider.js": {
-                      "offset": "1223298",
+                      "offset": "1222732",
                       "size": 9893,
                     },
                     "GitHubProvider.js.map": {
-                      "offset": "1233191",
+                      "offset": "1232625",
                       "size": 16996,
                     },
                     "KeygenProvider.js": {
-                      "offset": "1250187",
+                      "offset": "1249621",
                       "size": 2205,
                     },
                     "KeygenProvider.js.map": {
-                      "offset": "1252392",
+                      "offset": "1251826",
                       "size": 3892,
                     },
                     "PrivateGitHubProvider.js": {
-                      "offset": "1256284",
+                      "offset": "1255718",
                       "size": 4152,
                     },
                     "PrivateGitHubProvider.js.map": {
-                      "offset": "1260436",
+                      "offset": "1259870",
                       "size": 7789,
                     },
                     "Provider.js": {
-                      "offset": "1268225",
+                      "offset": "1267659",
                       "size": 5043,
                     },
                     "Provider.js.map": {
-                      "offset": "1273268",
+                      "offset": "1272702",
                       "size": 10016,
                     },
                   },
                 },
                 "types.js": {
-                  "offset": "1283284",
+                  "offset": "1282718",
                   "size": 1551,
                 },
                 "types.js.map": {
-                  "offset": "1284835",
+                  "offset": "1284269",
                   "size": 3619,
                 },
                 "util.js": {
-                  "offset": "1288454",
+                  "offset": "1287888",
                   "size": 1720,
                 },
                 "util.js.map": {
-                  "offset": "1290174",
+                  "offset": "1289608",
                   "size": 2847,
                 },
                 "windowsExecutableCodeSignatureVerifier.js": {
-                  "offset": "1293021",
+                  "offset": "1292455",
                   "size": 7435,
                 },
                 "windowsExecutableCodeSignatureVerifier.js.map": {
-                  "offset": "1300456",
+                  "offset": "1299890",
                   "size": 11200,
                 },
               },
             },
             "package.json": {
-              "offset": "1311656",
+              "offset": "1311090",
               "size": 1040,
             },
           },
@@ -79028,15 +79044,15 @@ exports[`yarn two package.json 2`] = `
         "encodeurl": {
           "files": {
             "LICENSE": {
-              "offset": "1312696",
+              "offset": "1312130",
               "size": 1089,
             },
             "index.js": {
-              "offset": "1313785",
+              "offset": "1313219",
               "size": 1578,
             },
             "package.json": {
-              "offset": "1315363",
+              "offset": "1314797",
               "size": 613,
             },
           },
@@ -79044,23 +79060,23 @@ exports[`yarn two package.json 2`] = `
         "es-define-property": {
           "files": {
             ".nycrc": {
-              "offset": "1315976",
+              "offset": "1315410",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "1316115",
+              "offset": "1315549",
               "size": 1071,
             },
             "index.js": {
-              "offset": "1317186",
+              "offset": "1316620",
               "size": 288,
             },
             "package.json": {
-              "offset": "1317474",
+              "offset": "1316908",
               "size": 1338,
             },
             "tsconfig.json": {
-              "offset": "1318812",
+              "offset": "1318246",
               "size": 138,
             },
           },
@@ -79068,43 +79084,43 @@ exports[`yarn two package.json 2`] = `
         "es-errors": {
           "files": {
             "LICENSE": {
-              "offset": "1318950",
+              "offset": "1318384",
               "size": 1071,
             },
             "eval.js": {
-              "offset": "1320021",
+              "offset": "1319455",
               "size": 75,
             },
             "index.js": {
-              "offset": "1320096",
+              "offset": "1319530",
               "size": 66,
             },
             "package.json": {
-              "offset": "1320162",
+              "offset": "1319596",
               "size": 1334,
             },
             "range.js": {
-              "offset": "1321496",
+              "offset": "1320930",
               "size": 77,
             },
             "ref.js": {
-              "offset": "1321573",
+              "offset": "1321007",
               "size": 79,
             },
             "syntax.js": {
-              "offset": "1321652",
+              "offset": "1321086",
               "size": 79,
             },
             "tsconfig.json": {
-              "offset": "1321731",
+              "offset": "1321165",
               "size": 3170,
             },
             "type.js": {
-              "offset": "1324901",
+              "offset": "1324335",
               "size": 75,
             },
             "uri.js": {
-              "offset": "1324976",
+              "offset": "1324410",
               "size": 73,
             },
           },
@@ -79112,31 +79128,31 @@ exports[`yarn two package.json 2`] = `
         "es-object-atoms": {
           "files": {
             "LICENSE": {
-              "offset": "1325049",
+              "offset": "1324483",
               "size": 1071,
             },
             "RequireObjectCoercible.js": {
-              "offset": "1326120",
+              "offset": "1325554",
               "size": 313,
             },
             "ToObject.js": {
-              "offset": "1326433",
+              "offset": "1325867",
               "size": 250,
             },
             "index.js": {
-              "offset": "1326683",
+              "offset": "1326117",
               "size": 67,
             },
             "isObject.js": {
-              "offset": "1326750",
+              "offset": "1326184",
               "size": 161,
             },
             "package.json": {
-              "offset": "1326911",
+              "offset": "1326345",
               "size": 1423,
             },
             "tsconfig.json": {
-              "offset": "1328334",
+              "offset": "1327768",
               "size": 81,
             },
           },
@@ -79144,15 +79160,15 @@ exports[`yarn two package.json 2`] = `
         "escape-html": {
           "files": {
             "LICENSE": {
-              "offset": "1328415",
+              "offset": "1327849",
               "size": 1157,
             },
             "index.js": {
-              "offset": "1329572",
+              "offset": "1329006",
               "size": 1362,
             },
             "package.json": {
-              "offset": "1330934",
+              "offset": "1330368",
               "size": 313,
             },
           },
@@ -79160,19 +79176,19 @@ exports[`yarn two package.json 2`] = `
         "etag": {
           "files": {
             "HISTORY.md": {
-              "offset": "1331247",
+              "offset": "1330681",
               "size": 1732,
             },
             "LICENSE": {
-              "offset": "1332979",
+              "offset": "1332413",
               "size": 1094,
             },
             "index.js": {
-              "offset": "1334073",
+              "offset": "1333507",
               "size": 2479,
             },
             "package.json": {
-              "offset": "1336552",
+              "offset": "1335986",
               "size": 712,
             },
           },
@@ -79180,75 +79196,75 @@ exports[`yarn two package.json 2`] = `
         "express": {
           "files": {
             "History.md": {
-              "offset": "1337264",
+              "offset": "1336698",
               "size": 115153,
             },
             "LICENSE": {
-              "offset": "1452417",
+              "offset": "1451851",
               "size": 1249,
             },
             "index.js": {
-              "offset": "1453666",
+              "offset": "1453100",
               "size": 224,
             },
             "lib": {
               "files": {
                 "application.js": {
-                  "offset": "1453890",
+                  "offset": "1453324",
                   "size": 14593,
                 },
                 "express.js": {
-                  "offset": "1468483",
+                  "offset": "1467917",
                   "size": 2409,
                 },
                 "middleware": {
                   "files": {
                     "init.js": {
-                      "offset": "1470892",
+                      "offset": "1470326",
                       "size": 853,
                     },
                     "query.js": {
-                      "offset": "1471745",
+                      "offset": "1471179",
                       "size": 885,
                     },
                   },
                 },
                 "request.js": {
-                  "offset": "1472630",
+                  "offset": "1472064",
                   "size": 12505,
                 },
                 "response.js": {
-                  "offset": "1485135",
+                  "offset": "1484569",
                   "size": 28729,
                 },
                 "router": {
                   "files": {
                     "index.js": {
-                      "offset": "1513864",
+                      "offset": "1513298",
                       "size": 15123,
                     },
                     "layer.js": {
-                      "offset": "1528987",
+                      "offset": "1528421",
                       "size": 3296,
                     },
                     "route.js": {
-                      "offset": "1532283",
+                      "offset": "1531717",
                       "size": 4399,
                     },
                   },
                 },
                 "utils.js": {
-                  "offset": "1536682",
+                  "offset": "1536116",
                   "size": 5871,
                 },
                 "view.js": {
-                  "offset": "1542553",
+                  "offset": "1541987",
                   "size": 3325,
                 },
               },
             },
             "package.json": {
-              "offset": "1545878",
+              "offset": "1545312",
               "size": 1802,
             },
           },
@@ -79256,15 +79272,15 @@ exports[`yarn two package.json 2`] = `
         "fill-range": {
           "files": {
             "LICENSE": {
-              "offset": "1547680",
+              "offset": "1547114",
               "size": 1091,
             },
             "index.js": {
-              "offset": "1548771",
+              "offset": "1548205",
               "size": 6406,
             },
             "package.json": {
-              "offset": "1555177",
+              "offset": "1554611",
               "size": 845,
             },
           },
@@ -79272,23 +79288,23 @@ exports[`yarn two package.json 2`] = `
         "finalhandler": {
           "files": {
             "HISTORY.md": {
-              "offset": "1556022",
+              "offset": "1555456",
               "size": 4549,
             },
             "LICENSE": {
-              "offset": "1560571",
+              "offset": "1560005",
               "size": 1119,
             },
             "SECURITY.md": {
-              "offset": "1561690",
+              "offset": "1561124",
               "size": 1202,
             },
             "index.js": {
-              "offset": "1562892",
+              "offset": "1562326",
               "size": 6768,
             },
             "package.json": {
-              "offset": "1569660",
+              "offset": "1569094",
               "size": 969,
             },
           },
@@ -79296,15 +79312,15 @@ exports[`yarn two package.json 2`] = `
         "find-yarn-workspace-root": {
           "files": {
             "LICENSE": {
-              "offset": "1570629",
+              "offset": "1570063",
               "size": 11342,
             },
             "index.js": {
-              "offset": "1581971",
+              "offset": "1581405",
               "size": 1320,
             },
             "package.json": {
-              "offset": "1583291",
+              "offset": "1582725",
               "size": 675,
             },
           },
@@ -79312,19 +79328,19 @@ exports[`yarn two package.json 2`] = `
         "forwarded": {
           "files": {
             "HISTORY.md": {
-              "offset": "1583966",
+              "offset": "1583400",
               "size": 400,
             },
             "LICENSE": {
-              "offset": "1584366",
+              "offset": "1583800",
               "size": 1094,
             },
             "index.js": {
-              "offset": "1585460",
+              "offset": "1584894",
               "size": 1578,
             },
             "package.json": {
-              "offset": "1587038",
+              "offset": "1586472",
               "size": 654,
             },
           },
@@ -79332,19 +79348,19 @@ exports[`yarn two package.json 2`] = `
         "fresh": {
           "files": {
             "HISTORY.md": {
-              "offset": "1587692",
+              "offset": "1587126",
               "size": 1500,
             },
             "LICENSE": {
-              "offset": "1589192",
+              "offset": "1588626",
               "size": 1174,
             },
             "index.js": {
-              "offset": "1590366",
+              "offset": "1589800",
               "size": 2711,
             },
             "package.json": {
-              "offset": "1593077",
+              "offset": "1592511",
               "size": 727,
             },
           },
@@ -79352,7 +79368,7 @@ exports[`yarn two package.json 2`] = `
         "fs-extra": {
           "files": {
             "LICENSE": {
-              "offset": "1593804",
+              "offset": "1593238",
               "size": 1084,
             },
             "lib": {
@@ -79360,15 +79376,15 @@ exports[`yarn two package.json 2`] = `
                 "copy": {
                   "files": {
                     "copy-sync.js": {
-                      "offset": "1594888",
+                      "offset": "1594322",
                       "size": 5776,
                     },
                     "copy.js": {
-                      "offset": "1600664",
+                      "offset": "1600098",
                       "size": 7756,
                     },
                     "index.js": {
-                      "offset": "1608420",
+                      "offset": "1607854",
                       "size": 147,
                     },
                   },
@@ -79376,7 +79392,7 @@ exports[`yarn two package.json 2`] = `
                 "empty": {
                   "files": {
                     "index.js": {
-                      "offset": "1608567",
+                      "offset": "1608001",
                       "size": 747,
                     },
                   },
@@ -79384,27 +79400,27 @@ exports[`yarn two package.json 2`] = `
                 "ensure": {
                   "files": {
                     "file.js": {
-                      "offset": "1609314",
+                      "offset": "1608748",
                       "size": 1709,
                     },
                     "index.js": {
-                      "offset": "1611023",
+                      "offset": "1610457",
                       "size": 542,
                     },
                     "link.js": {
-                      "offset": "1611565",
+                      "offset": "1610999",
                       "size": 1652,
                     },
                     "symlink-paths.js": {
-                      "offset": "1613217",
+                      "offset": "1612651",
                       "size": 3374,
                     },
                     "symlink-type.js": {
-                      "offset": "1616591",
+                      "offset": "1616025",
                       "size": 694,
                     },
                     "symlink.js": {
-                      "offset": "1617285",
+                      "offset": "1616719",
                       "size": 2522,
                     },
                   },
@@ -79412,31 +79428,31 @@ exports[`yarn two package.json 2`] = `
                 "fs": {
                   "files": {
                     "index.js": {
-                      "offset": "1619807",
+                      "offset": "1619241",
                       "size": 3373,
                     },
                   },
                 },
                 "index.js": {
-                  "offset": "1623180",
+                  "offset": "1622614",
                   "size": 358,
                 },
                 "json": {
                   "files": {
                     "index.js": {
-                      "offset": "1623538",
+                      "offset": "1622972",
                       "size": 508,
                     },
                     "jsonfile.js": {
-                      "offset": "1624046",
+                      "offset": "1623480",
                       "size": 238,
                     },
                     "output-json-sync.js": {
-                      "offset": "1624284",
+                      "offset": "1623718",
                       "size": 276,
                     },
                     "output-json.js": {
-                      "offset": "1624560",
+                      "offset": "1623994",
                       "size": 277,
                     },
                   },
@@ -79444,15 +79460,15 @@ exports[`yarn two package.json 2`] = `
                 "mkdirs": {
                   "files": {
                     "index.js": {
-                      "offset": "1624837",
+                      "offset": "1624271",
                       "size": 328,
                     },
                     "make-dir.js": {
-                      "offset": "1625165",
+                      "offset": "1624599",
                       "size": 545,
                     },
                     "utils.js": {
-                      "offset": "1625710",
+                      "offset": "1625144",
                       "size": 1655,
                     },
                   },
@@ -79460,15 +79476,15 @@ exports[`yarn two package.json 2`] = `
                 "move": {
                   "files": {
                     "index.js": {
-                      "offset": "1627365",
+                      "offset": "1626799",
                       "size": 147,
                     },
                     "move-sync.js": {
-                      "offset": "1627512",
+                      "offset": "1626946",
                       "size": 1485,
                     },
                     "move.js": {
-                      "offset": "1628997",
+                      "offset": "1628431",
                       "size": 2010,
                     },
                   },
@@ -79476,7 +79492,7 @@ exports[`yarn two package.json 2`] = `
                 "output-file": {
                   "files": {
                     "index.js": {
-                      "offset": "1631007",
+                      "offset": "1630441",
                       "size": 947,
                     },
                   },
@@ -79484,7 +79500,7 @@ exports[`yarn two package.json 2`] = `
                 "path-exists": {
                   "files": {
                     "index.js": {
-                      "offset": "1631954",
+                      "offset": "1631388",
                       "size": 263,
                     },
                   },
@@ -79492,11 +79508,11 @@ exports[`yarn two package.json 2`] = `
                 "remove": {
                   "files": {
                     "index.js": {
-                      "offset": "1632217",
+                      "offset": "1631651",
                       "size": 489,
                     },
                     "rimraf.js": {
-                      "offset": "1632706",
+                      "offset": "1632140",
                       "size": 7443,
                     },
                   },
@@ -79504,11 +79520,11 @@ exports[`yarn two package.json 2`] = `
                 "util": {
                   "files": {
                     "stat.js": {
-                      "offset": "1640149",
+                      "offset": "1639583",
                       "size": 5226,
                     },
                     "utimes.js": {
-                      "offset": "1645375",
+                      "offset": "1644809",
                       "size": 615,
                     },
                   },
@@ -79516,7 +79532,7 @@ exports[`yarn two package.json 2`] = `
               },
             },
             "package.json": {
-              "offset": "1645990",
+              "offset": "1645424",
               "size": 950,
             },
           },
@@ -79524,23 +79540,23 @@ exports[`yarn two package.json 2`] = `
         "function-bind": {
           "files": {
             ".nycrc": {
-              "offset": "1646940",
+              "offset": "1646374",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "1647156",
+              "offset": "1646590",
               "size": 1052,
             },
             "implementation.js": {
-              "offset": "1648208",
+              "offset": "1647642",
               "size": 2043,
             },
             "index.js": {
-              "offset": "1650251",
+              "offset": "1649685",
               "size": 126,
             },
             "package.json": {
-              "offset": "1650377",
+              "offset": "1649811",
               "size": 1329,
             },
           },
@@ -79548,19 +79564,19 @@ exports[`yarn two package.json 2`] = `
         "get-intrinsic": {
           "files": {
             ".nycrc": {
-              "offset": "1651706",
+              "offset": "1651140",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "1651845",
+              "offset": "1651279",
               "size": 1071,
             },
             "index.js": {
-              "offset": "1652916",
+              "offset": "1652350",
               "size": 14439,
             },
             "package.json": {
-              "offset": "1667355",
+              "offset": "1666789",
               "size": 1864,
             },
           },
@@ -79568,31 +79584,31 @@ exports[`yarn two package.json 2`] = `
         "get-proto": {
           "files": {
             ".nycrc": {
-              "offset": "1669219",
+              "offset": "1668653",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "1669358",
+              "offset": "1668792",
               "size": 1071,
             },
             "Object.getPrototypeOf.js": {
-              "offset": "1670429",
+              "offset": "1669863",
               "size": 156,
             },
             "Reflect.getPrototypeOf.js": {
-              "offset": "1670585",
+              "offset": "1670019",
               "size": 150,
             },
             "index.js": {
-              "offset": "1670735",
+              "offset": "1670169",
               "size": 821,
             },
             "package.json": {
-              "offset": "1671556",
+              "offset": "1670990",
               "size": 1425,
             },
             "tsconfig.json": {
-              "offset": "1672981",
+              "offset": "1672415",
               "size": 118,
             },
           },
@@ -79600,23 +79616,23 @@ exports[`yarn two package.json 2`] = `
         "gopd": {
           "files": {
             "LICENSE": {
-              "offset": "1673099",
+              "offset": "1672533",
               "size": 1071,
             },
             "gOPD.js": {
-              "offset": "1674170",
+              "offset": "1673604",
               "size": 97,
             },
             "index.js": {
-              "offset": "1674267",
+              "offset": "1673701",
               "size": 206,
             },
             "package.json": {
-              "offset": "1674473",
+              "offset": "1673907",
               "size": 1309,
             },
             "tsconfig.json": {
-              "offset": "1675782",
+              "offset": "1675216",
               "size": 116,
             },
           },
@@ -79624,27 +79640,27 @@ exports[`yarn two package.json 2`] = `
         "graceful-fs": {
           "files": {
             "LICENSE": {
-              "offset": "1675898",
+              "offset": "1675332",
               "size": 791,
             },
             "clone.js": {
-              "offset": "1676689",
+              "offset": "1676123",
               "size": 496,
             },
             "graceful-fs.js": {
-              "offset": "1677185",
+              "offset": "1676619",
               "size": 12680,
             },
             "legacy-streams.js": {
-              "offset": "1689865",
+              "offset": "1689299",
               "size": 2655,
             },
             "package.json": {
-              "offset": "1692520",
+              "offset": "1691954",
               "size": 600,
             },
             "polyfills.js": {
-              "offset": "1693120",
+              "offset": "1692554",
               "size": 10141,
             },
           },
@@ -79652,15 +79668,15 @@ exports[`yarn two package.json 2`] = `
         "has-flag": {
           "files": {
             "index.js": {
-              "offset": "1703261",
+              "offset": "1702695",
               "size": 330,
             },
             "license": {
-              "offset": "1703591",
+              "offset": "1703025",
               "size": 1109,
             },
             "package.json": {
-              "offset": "1704700",
+              "offset": "1704134",
               "size": 457,
             },
           },
@@ -79668,19 +79684,19 @@ exports[`yarn two package.json 2`] = `
         "has-property-descriptors": {
           "files": {
             ".nycrc": {
-              "offset": "1705157",
+              "offset": "1704591",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "1705296",
+              "offset": "1704730",
               "size": 1067,
             },
             "index.js": {
-              "offset": "1706363",
+              "offset": "1705797",
               "size": 588,
             },
             "package.json": {
-              "offset": "1706951",
+              "offset": "1706385",
               "size": 1329,
             },
           },
@@ -79688,27 +79704,27 @@ exports[`yarn two package.json 2`] = `
         "has-symbols": {
           "files": {
             ".nycrc": {
-              "offset": "1708280",
+              "offset": "1707714",
               "size": 139,
             },
             "LICENSE": {
-              "offset": "1708419",
+              "offset": "1707853",
               "size": 1071,
             },
             "index.js": {
-              "offset": "1709490",
+              "offset": "1708924",
               "size": 447,
             },
             "package.json": {
-              "offset": "1709937",
+              "offset": "1709371",
               "size": 1792,
             },
             "shams.js": {
-              "offset": "1711729",
+              "offset": "1711163",
               "size": 1922,
             },
             "tsconfig.json": {
-              "offset": "1713651",
+              "offset": "1713085",
               "size": 143,
             },
           },
@@ -79716,23 +79732,23 @@ exports[`yarn two package.json 2`] = `
         "hasown": {
           "files": {
             ".nycrc": {
-              "offset": "1713794",
+              "offset": "1713228",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "1714010",
+              "offset": "1713444",
               "size": 1083,
             },
             "index.js": {
-              "offset": "1715093",
+              "offset": "1714527",
               "size": 206,
             },
             "package.json": {
-              "offset": "1715299",
+              "offset": "1714733",
               "size": 1474,
             },
             "tsconfig.json": {
-              "offset": "1716773",
+              "offset": "1716207",
               "size": 73,
             },
           },
@@ -79740,19 +79756,19 @@ exports[`yarn two package.json 2`] = `
         "http-errors": {
           "files": {
             "HISTORY.md": {
-              "offset": "1716846",
+              "offset": "1716280",
               "size": 3973,
             },
             "LICENSE": {
-              "offset": "1720819",
+              "offset": "1720253",
               "size": 1168,
             },
             "index.js": {
-              "offset": "1721987",
+              "offset": "1721421",
               "size": 6391,
             },
             "package.json": {
-              "offset": "1728378",
+              "offset": "1727812",
               "size": 830,
             },
           },
@@ -79760,81 +79776,81 @@ exports[`yarn two package.json 2`] = `
         "iconv-lite": {
           "files": {
             "LICENSE": {
-              "offset": "1729208",
+              "offset": "1728642",
               "size": 1064,
             },
             "encodings": {
               "files": {
                 "dbcs-codec.js": {
-                  "offset": "1730272",
+                  "offset": "1729706",
                   "size": 21415,
                 },
                 "dbcs-data.js": {
-                  "offset": "1751687",
+                  "offset": "1751121",
                   "size": 8291,
                 },
                 "index.js": {
-                  "offset": "1759978",
+                  "offset": "1759412",
                   "size": 710,
                 },
                 "internal.js": {
-                  "offset": "1760688",
+                  "offset": "1760122",
                   "size": 6115,
                 },
                 "sbcs-codec.js": {
-                  "offset": "1766803",
+                  "offset": "1766237",
                   "size": 2191,
                 },
                 "sbcs-data-generated.js": {
-                  "offset": "1768994",
+                  "offset": "1768428",
                   "size": 32034,
                 },
                 "sbcs-data.js": {
-                  "offset": "1801028",
+                  "offset": "1800462",
                   "size": 4686,
                 },
                 "tables": {
                   "files": {
                     "big5-added.json": {
-                      "offset": "1805714",
+                      "offset": "1805148",
                       "size": 17717,
                     },
                     "cp936.json": {
-                      "offset": "1823431",
+                      "offset": "1822865",
                       "size": 47320,
                     },
                     "cp949.json": {
-                      "offset": "1870751",
+                      "offset": "1870185",
                       "size": 38122,
                     },
                     "cp950.json": {
-                      "offset": "1908873",
+                      "offset": "1908307",
                       "size": 42356,
                     },
                     "eucjp.json": {
-                      "offset": "1951229",
+                      "offset": "1950663",
                       "size": 41064,
                     },
                     "gb18030-ranges.json": {
-                      "offset": "1992293",
+                      "offset": "1991727",
                       "size": 2216,
                     },
                     "gbk-added.json": {
-                      "offset": "1994509",
+                      "offset": "1993943",
                       "size": 1227,
                     },
                     "shiftjis.json": {
-                      "offset": "1995736",
+                      "offset": "1995170",
                       "size": 23782,
                     },
                   },
                 },
                 "utf16.js": {
-                  "offset": "2019518",
+                  "offset": "2018952",
                   "size": 5011,
                 },
                 "utf7.js": {
-                  "offset": "2024529",
+                  "offset": "2023963",
                   "size": 9215,
                 },
               },
@@ -79842,25 +79858,25 @@ exports[`yarn two package.json 2`] = `
             "lib": {
               "files": {
                 "bom-handling.js": {
-                  "offset": "2033744",
+                  "offset": "2033178",
                   "size": 1109,
                 },
                 "extend-node.js": {
-                  "offset": "2034853",
+                  "offset": "2034287",
                   "size": 8701,
                 },
                 "index.js": {
-                  "offset": "2043554",
+                  "offset": "2042988",
                   "size": 5123,
                 },
                 "streams.js": {
-                  "offset": "2048677",
+                  "offset": "2048111",
                   "size": 3387,
                 },
               },
             },
             "package.json": {
-              "offset": "2052064",
+              "offset": "2051498",
               "size": 782,
             },
           },
@@ -79868,19 +79884,19 @@ exports[`yarn two package.json 2`] = `
         "inherits": {
           "files": {
             "LICENSE": {
-              "offset": "2052846",
+              "offset": "2052280",
               "size": 749,
             },
             "inherits.js": {
-              "offset": "2053595",
+              "offset": "2053029",
               "size": 250,
             },
             "inherits_browser.js": {
-              "offset": "2053845",
+              "offset": "2053279",
               "size": 753,
             },
             "package.json": {
-              "offset": "2054598",
+              "offset": "2054032",
               "size": 394,
             },
           },
@@ -79888,23 +79904,23 @@ exports[`yarn two package.json 2`] = `
         "ipaddr.js": {
           "files": {
             "LICENSE": {
-              "offset": "2054992",
+              "offset": "2054426",
               "size": 1087,
             },
             "ipaddr.min.js": {
-              "offset": "2056079",
+              "offset": "2055513",
               "size": 9738,
             },
             "lib": {
               "files": {
                 "ipaddr.js": {
-                  "offset": "2065817",
+                  "offset": "2065251",
                   "size": 19333,
                 },
               },
             },
             "package.json": {
-              "offset": "2085150",
+              "offset": "2084584",
               "size": 614,
             },
           },
@@ -79913,19 +79929,19 @@ exports[`yarn two package.json 2`] = `
           "files": {
             "cli.js": {
               "executable": true,
-              "offset": "2085764",
+              "offset": "2085198",
               "size": 105,
             },
             "index.js": {
-              "offset": "2085869",
+              "offset": "2085303",
               "size": 449,
             },
             "license": {
-              "offset": "2086318",
+              "offset": "2085752",
               "size": 1117,
             },
             "package.json": {
-              "offset": "2087435",
+              "offset": "2086869",
               "size": 604,
             },
           },
@@ -79933,15 +79949,15 @@ exports[`yarn two package.json 2`] = `
         "is-number": {
           "files": {
             "LICENSE": {
-              "offset": "2088039",
+              "offset": "2087473",
               "size": 1091,
             },
             "index.js": {
-              "offset": "2089130",
+              "offset": "2088564",
               "size": 411,
             },
             "package.json": {
-              "offset": "2089541",
+              "offset": "2088975",
               "size": 921,
             },
           },
@@ -79949,15 +79965,15 @@ exports[`yarn two package.json 2`] = `
         "is-wsl": {
           "files": {
             "index.js": {
-              "offset": "2090462",
+              "offset": "2089896",
               "size": 558,
             },
             "license": {
-              "offset": "2091020",
+              "offset": "2090454",
               "size": 1109,
             },
             "package.json": {
-              "offset": "2092129",
+              "offset": "2091563",
               "size": 613,
             },
           },
@@ -79965,15 +79981,15 @@ exports[`yarn two package.json 2`] = `
         "isarray": {
           "files": {
             "LICENSE": {
-              "offset": "2092742",
+              "offset": "2092176",
               "size": 1096,
             },
             "index.js": {
-              "offset": "2093838",
+              "offset": "2093272",
               "size": 132,
             },
             "package.json": {
-              "offset": "2093970",
+              "offset": "2093404",
               "size": 880,
             },
           },
@@ -79981,23 +79997,23 @@ exports[`yarn two package.json 2`] = `
         "isexe": {
           "files": {
             "LICENSE": {
-              "offset": "2094850",
+              "offset": "2094284",
               "size": 765,
             },
             "index.js": {
-              "offset": "2095615",
+              "offset": "2095049",
               "size": 1192,
             },
             "mode.js": {
-              "offset": "2096807",
+              "offset": "2096241",
               "size": 909,
             },
             "package.json": {
-              "offset": "2097716",
+              "offset": "2097150",
               "size": 512,
             },
             "windows.js": {
-              "offset": "2098228",
+              "offset": "2097662",
               "size": 890,
             },
           },
@@ -80005,14 +80021,14 @@ exports[`yarn two package.json 2`] = `
         "js-yaml": {
           "files": {
             "LICENSE": {
-              "offset": "2099118",
+              "offset": "2098552",
               "size": 1084,
             },
             "bin": {
               "files": {
                 "js-yaml.js": {
                   "executable": true,
-                  "offset": "2100202",
+                  "offset": "2099636",
                   "size": 2736,
                 },
               },
@@ -80020,133 +80036,133 @@ exports[`yarn two package.json 2`] = `
             "dist": {
               "files": {
                 "js-yaml.js": {
-                  "offset": "2102938",
+                  "offset": "2102372",
                   "size": 114359,
                 },
                 "js-yaml.min.js": {
-                  "offset": "2217297",
+                  "offset": "2216731",
                   "size": 39430,
                 },
                 "js-yaml.mjs": {
-                  "offset": "2256727",
+                  "offset": "2256161",
                   "size": 107533,
                 },
               },
             },
             "index.js": {
-              "offset": "2364260",
+              "offset": "2363694",
               "size": 1793,
             },
             "lib": {
               "files": {
                 "common.js": {
-                  "offset": "2366053",
+                  "offset": "2365487",
                   "size": 1177,
                 },
                 "dumper.js": {
-                  "offset": "2367230",
+                  "offset": "2366664",
                   "size": 31893,
                 },
                 "exception.js": {
-                  "offset": "2399123",
+                  "offset": "2398557",
                   "size": 1299,
                 },
                 "loader.js": {
-                  "offset": "2400422",
+                  "offset": "2399856",
                   "size": 47142,
                 },
                 "schema": {
                   "files": {
                     "core.js": {
-                      "offset": "2450948",
+                      "offset": "2450382",
                       "size": 288,
                     },
                     "default.js": {
-                      "offset": "2451236",
+                      "offset": "2450670",
                       "size": 538,
                     },
                     "failsafe.js": {
-                      "offset": "2451774",
+                      "offset": "2451208",
                       "size": 278,
                     },
                     "json.js": {
-                      "offset": "2452052",
+                      "offset": "2451486",
                       "size": 523,
                     },
                   },
                 },
                 "schema.js": {
-                  "offset": "2447564",
+                  "offset": "2446998",
                   "size": 3384,
                 },
                 "snippet.js": {
-                  "offset": "2452575",
+                  "offset": "2452009",
                   "size": 3088,
                 },
                 "type": {
                   "files": {
                     "binary.js": {
-                      "offset": "2457512",
+                      "offset": "2456946",
                       "size": 2912,
                     },
                     "bool.js": {
-                      "offset": "2460424",
+                      "offset": "2459858",
                       "size": 971,
                     },
                     "float.js": {
-                      "offset": "2461395",
+                      "offset": "2460829",
                       "size": 2467,
                     },
                     "int.js": {
-                      "offset": "2463862",
+                      "offset": "2463296",
                       "size": 3691,
                     },
                     "map.js": {
-                      "offset": "2467553",
+                      "offset": "2466987",
                       "size": 190,
                     },
                     "merge.js": {
-                      "offset": "2467743",
+                      "offset": "2467177",
                       "size": 230,
                     },
                     "null.js": {
-                      "offset": "2467973",
+                      "offset": "2467407",
                       "size": 808,
                     },
                     "omap.js": {
-                      "offset": "2468781",
+                      "offset": "2468215",
                       "size": 1023,
                     },
                     "pairs.js": {
-                      "offset": "2469804",
+                      "offset": "2469238",
                       "size": 1084,
                     },
                     "seq.js": {
-                      "offset": "2470888",
+                      "offset": "2470322",
                       "size": 191,
                     },
                     "set.js": {
-                      "offset": "2471079",
+                      "offset": "2470513",
                       "size": 547,
                     },
                     "str.js": {
-                      "offset": "2471626",
+                      "offset": "2471060",
                       "size": 189,
                     },
                     "timestamp.js": {
-                      "offset": "2471815",
+                      "offset": "2471249",
                       "size": 2571,
                     },
                   },
                 },
                 "type.js": {
-                  "offset": "2455663",
+                  "offset": "2455097",
                   "size": 1849,
                 },
               },
             },
             "package.json": {
-              "offset": "2474386",
+              "offset": "2473820",
               "size": 1075,
             },
           },
@@ -80154,19 +80170,19 @@ exports[`yarn two package.json 2`] = `
         "json-stable-stringify": {
           "files": {
             "LICENSE": {
-              "offset": "2475461",
+              "offset": "2474895",
               "size": 1069,
             },
             "index.js": {
-              "offset": "2476530",
+              "offset": "2475964",
               "size": 4750,
             },
             "package.json": {
-              "offset": "2481280",
+              "offset": "2480714",
               "size": 1601,
             },
             "tsconfig.json": {
-              "offset": "2482881",
+              "offset": "2482315",
               "size": 145,
             },
           },
@@ -80174,19 +80190,19 @@ exports[`yarn two package.json 2`] = `
         "jsonfile": {
           "files": {
             "LICENSE": {
-              "offset": "2483026",
+              "offset": "2482460",
               "size": 1110,
             },
             "index.js": {
-              "offset": "2484136",
+              "offset": "2483570",
               "size": 2014,
             },
             "package.json": {
-              "offset": "2486150",
+              "offset": "2485584",
               "size": 558,
             },
             "utils.js": {
-              "offset": "2486708",
+              "offset": "2486142",
               "size": 498,
             },
           },
@@ -80194,23 +80210,23 @@ exports[`yarn two package.json 2`] = `
         "jsonify": {
           "files": {
             "index.js": {
-              "offset": "2487206",
+              "offset": "2486640",
               "size": 103,
             },
             "lib": {
               "files": {
                 "parse.js": {
-                  "offset": "2487309",
+                  "offset": "2486743",
                   "size": 4647,
                 },
                 "stringify.js": {
-                  "offset": "2491956",
+                  "offset": "2491390",
                   "size": 4306,
                 },
               },
             },
             "package.json": {
-              "offset": "2496262",
+              "offset": "2495696",
               "size": 1008,
             },
           },
@@ -80218,15 +80234,15 @@ exports[`yarn two package.json 2`] = `
         "klaw-sync": {
           "files": {
             "LICENSE": {
-              "offset": "2497270",
+              "offset": "2496704",
               "size": 1077,
             },
             "klaw-sync.js": {
-              "offset": "2498347",
+              "offset": "2497781",
               "size": 1021,
             },
             "package.json": {
-              "offset": "2499368",
+              "offset": "2498802",
               "size": 683,
             },
           },
@@ -80236,17 +80252,17 @@ exports[`yarn two package.json 2`] = `
             "out": {
               "files": {
                 "main.js": {
-                  "offset": "2500051",
+                  "offset": "2499485",
                   "size": 605,
                 },
                 "main.js.map": {
-                  "offset": "2500656",
+                  "offset": "2500090",
                   "size": 1156,
                 },
               },
             },
             "package.json": {
-              "offset": "2501812",
+              "offset": "2501246",
               "size": 330,
             },
           },
@@ -80254,15 +80270,15 @@ exports[`yarn two package.json 2`] = `
         "lodash.escaperegexp": {
           "files": {
             "LICENSE": {
-              "offset": "2502142",
+              "offset": "2501576",
               "size": 1951,
             },
             "index.js": {
-              "offset": "2504093",
+              "offset": "2503527",
               "size": 4398,
             },
             "package.json": {
-              "offset": "2508491",
+              "offset": "2507925",
               "size": 356,
             },
           },
@@ -80270,15 +80286,15 @@ exports[`yarn two package.json 2`] = `
         "lodash.isequal": {
           "files": {
             "LICENSE": {
-              "offset": "2508847",
+              "offset": "2508281",
               "size": 1950,
             },
             "index.js": {
-              "offset": "2510797",
+              "offset": "2510231",
               "size": 49598,
             },
             "package.json": {
-              "offset": "2560395",
+              "offset": "2559829",
               "size": 346,
             },
           },
@@ -80286,79 +80302,79 @@ exports[`yarn two package.json 2`] = `
         "math-intrinsics": {
           "files": {
             "LICENSE": {
-              "offset": "2560741",
+              "offset": "2560175",
               "size": 1073,
             },
             "abs.js": {
-              "offset": "2561814",
+              "offset": "2561248",
               "size": 73,
             },
             "constants": {
               "files": {
                 "maxArrayLength.js": {
-                  "offset": "2561887",
+                  "offset": "2561321",
                   "size": 110,
                 },
                 "maxSafeInteger.js": {
-                  "offset": "2561997",
+                  "offset": "2561431",
                   "size": 231,
                 },
                 "maxValue.js": {
-                  "offset": "2562228",
+                  "offset": "2561662",
                   "size": 197,
                 },
               },
             },
             "floor.js": {
-              "offset": "2562425",
+              "offset": "2561859",
               "size": 77,
             },
             "isFinite.js": {
-              "offset": "2562502",
+              "offset": "2561936",
               "size": 262,
             },
             "isInteger.js": {
-              "offset": "2562764",
+              "offset": "2562198",
               "size": 410,
             },
             "isNaN.js": {
-              "offset": "2563174",
+              "offset": "2562608",
               "size": 121,
             },
             "isNegativeZero.js": {
-              "offset": "2563295",
+              "offset": "2562729",
               "size": 143,
             },
             "max.js": {
-              "offset": "2563438",
+              "offset": "2562872",
               "size": 73,
             },
             "min.js": {
-              "offset": "2563511",
+              "offset": "2562945",
               "size": 73,
             },
             "mod.js": {
-              "offset": "2563584",
+              "offset": "2563018",
               "size": 218,
             },
             "package.json": {
-              "offset": "2563802",
+              "offset": "2563236",
               "size": 1933,
             },
             "pow.js": {
-              "offset": "2565735",
+              "offset": "2565169",
               "size": 73,
             },
             "round.js": {
-              "offset": "2565808",
+              "offset": "2565242",
               "size": 77,
             },
             "sign.js": {
-              "offset": "2565885",
+              "offset": "2565319",
               "size": 214,
             },
             "tsconfig.json": {
-              "offset": "2566099",
+              "offset": "2565533",
               "size": 36,
             },
           },
@@ -80366,19 +80382,19 @@ exports[`yarn two package.json 2`] = `
         "media-typer": {
           "files": {
             "HISTORY.md": {
-              "offset": "2566135",
+              "offset": "2565569",
               "size": 461,
             },
             "LICENSE": {
-              "offset": "2566596",
+              "offset": "2566030",
               "size": 1089,
             },
             "index.js": {
-              "offset": "2567685",
+              "offset": "2567119",
               "size": 6375,
             },
             "package.json": {
-              "offset": "2574060",
+              "offset": "2573494",
               "size": 449,
             },
           },
@@ -80386,19 +80402,19 @@ exports[`yarn two package.json 2`] = `
         "merge-descriptors": {
           "files": {
             "HISTORY.md": {
-              "offset": "2574509",
+              "offset": "2573943",
               "size": 363,
             },
             "LICENSE": {
-              "offset": "2574872",
+              "offset": "2574306",
               "size": 1167,
             },
             "index.js": {
-              "offset": "2576039",
+              "offset": "2575473",
               "size": 1218,
             },
             "package.json": {
-              "offset": "2577257",
+              "offset": "2576691",
               "size": 768,
             },
           },
@@ -80406,19 +80422,19 @@ exports[`yarn two package.json 2`] = `
         "methods": {
           "files": {
             "HISTORY.md": {
-              "offset": "2578025",
+              "offset": "2577459",
               "size": 427,
             },
             "LICENSE": {
-              "offset": "2578452",
+              "offset": "2577886",
               "size": 1180,
             },
             "index.js": {
-              "offset": "2579632",
+              "offset": "2579066",
               "size": 1040,
             },
             "package.json": {
-              "offset": "2580672",
+              "offset": "2580106",
               "size": 371,
             },
           },
@@ -80427,15 +80443,15 @@ exports[`yarn two package.json 2`] = `
           "files": {
             "LICENSE": {
               "executable": true,
-              "offset": "2581043",
+              "offset": "2580477",
               "size": 1091,
             },
             "index.js": {
-              "offset": "2582134",
+              "offset": "2581568",
               "size": 13898,
             },
             "package.json": {
-              "offset": "2596032",
+              "offset": "2595466",
               "size": 1190,
             },
           },
@@ -80443,37 +80459,37 @@ exports[`yarn two package.json 2`] = `
         "mime": {
           "files": {
             "LICENSE": {
-              "offset": "2597222",
+              "offset": "2596656",
               "size": 1098,
             },
             "cli.js": {
               "executable": true,
-              "offset": "2598320",
+              "offset": "2597754",
               "size": 149,
             },
             "mime.js": {
-              "offset": "2598469",
+              "offset": "2597903",
               "size": 2726,
             },
             "package.json": {
-              "offset": "2601195",
+              "offset": "2600629",
               "size": 575,
             },
             "src": {
               "files": {
                 "build.js": {
                   "executable": true,
-                  "offset": "2601770",
+                  "offset": "2601204",
                   "size": 1351,
                 },
                 "test.js": {
-                  "offset": "2603121",
+                  "offset": "2602555",
                   "size": 2334,
                 },
               },
             },
             "types.json": {
-              "offset": "2605455",
+              "offset": "2604889",
               "size": 31555,
             },
           },
@@ -80481,23 +80497,23 @@ exports[`yarn two package.json 2`] = `
         "mime-db": {
           "files": {
             "HISTORY.md": {
-              "offset": "2637010",
+              "offset": "2636444",
               "size": 12581,
             },
             "LICENSE": {
-              "offset": "2649591",
+              "offset": "2649025",
               "size": 1172,
             },
             "db.json": {
-              "offset": "2650763",
+              "offset": "2650197",
               "size": 185882,
             },
             "index.js": {
-              "offset": "2836645",
+              "offset": "2836079",
               "size": 189,
             },
             "package.json": {
-              "offset": "2836834",
+              "offset": "2836268",
               "size": 804,
             },
           },
@@ -80505,19 +80521,19 @@ exports[`yarn two package.json 2`] = `
         "mime-types": {
           "files": {
             "HISTORY.md": {
-              "offset": "2837638",
+              "offset": "2837072",
               "size": 8812,
             },
             "LICENSE": {
-              "offset": "2846450",
+              "offset": "2845884",
               "size": 1167,
             },
             "index.js": {
-              "offset": "2847617",
+              "offset": "2847051",
               "size": 3663,
             },
             "package.json": {
-              "offset": "2851280",
+              "offset": "2850714",
               "size": 652,
             },
           },
@@ -80525,19 +80541,19 @@ exports[`yarn two package.json 2`] = `
         "minimist": {
           "files": {
             ".nycrc": {
-              "offset": "2851932",
+              "offset": "2851366",
               "size": 229,
             },
             "LICENSE": {
-              "offset": "2852161",
+              "offset": "2851595",
               "size": 1073,
             },
             "index.js": {
-              "offset": "2853234",
+              "offset": "2852668",
               "size": 6196,
             },
             "package.json": {
-              "offset": "2859430",
+              "offset": "2858864",
               "size": 1247,
             },
           },
@@ -80545,15 +80561,15 @@ exports[`yarn two package.json 2`] = `
         "ms": {
           "files": {
             "index.js": {
-              "offset": "2860677",
+              "offset": "2860111",
               "size": 3024,
             },
             "license.md": {
-              "offset": "2863701",
+              "offset": "2863135",
               "size": 1079,
             },
             "package.json": {
-              "offset": "2864780",
+              "offset": "2864214",
               "size": 497,
             },
           },
@@ -80561,39 +80577,39 @@ exports[`yarn two package.json 2`] = `
         "negotiator": {
           "files": {
             "HISTORY.md": {
-              "offset": "2865277",
+              "offset": "2864711",
               "size": 2499,
             },
             "LICENSE": {
-              "offset": "2867776",
+              "offset": "2867210",
               "size": 1177,
             },
             "index.js": {
-              "offset": "2868953",
+              "offset": "2868387",
               "size": 2451,
             },
             "lib": {
               "files": {
                 "charset.js": {
-                  "offset": "2871404",
+                  "offset": "2870838",
                   "size": 3081,
                 },
                 "encoding.js": {
-                  "offset": "2874485",
+                  "offset": "2873919",
                   "size": 3506,
                 },
                 "language.js": {
-                  "offset": "2877991",
+                  "offset": "2877425",
                   "size": 3409,
                 },
                 "mediaType.js": {
-                  "offset": "2881400",
+                  "offset": "2880834",
                   "size": 5358,
                 },
               },
             },
             "package.json": {
-              "offset": "2886758",
+              "offset": "2886192",
               "size": 419,
             },
           },
@@ -80601,31 +80617,31 @@ exports[`yarn two package.json 2`] = `
         "object-inspect": {
           "files": {
             ".nycrc": {
-              "offset": "2887177",
+              "offset": "2886611",
               "size": 236,
             },
             "LICENSE": {
-              "offset": "2887413",
+              "offset": "2886847",
               "size": 1071,
             },
             "index.js": {
-              "offset": "2888484",
+              "offset": "2887918",
               "size": 19059,
             },
             "package-support.json": {
-              "offset": "2907543",
+              "offset": "2906977",
               "size": 365,
             },
             "package.json": {
-              "offset": "2907908",
+              "offset": "2907342",
               "size": 1991,
             },
             "test-core-js.js": {
-              "offset": "2909899",
+              "offset": "2909333",
               "size": 534,
             },
             "util.inspect.js": {
-              "offset": "2910433",
+              "offset": "2909867",
               "size": 42,
             },
           },
@@ -80633,27 +80649,27 @@ exports[`yarn two package.json 2`] = `
         "object-keys": {
           "files": {
             ".editorconfig": {
-              "offset": "2910475",
+              "offset": "2909909",
               "size": 276,
             },
             "LICENSE": {
-              "offset": "2910751",
+              "offset": "2910185",
               "size": 1080,
             },
             "implementation.js": {
-              "offset": "2911831",
+              "offset": "2911265",
               "size": 3218,
             },
             "index.js": {
-              "offset": "2915049",
+              "offset": "2914483",
               "size": 823,
             },
             "isArguments.js": {
-              "offset": "2915872",
+              "offset": "2915306",
               "size": 422,
             },
             "package.json": {
-              "offset": "2916294",
+              "offset": "2915728",
               "size": 1122,
             },
           },
@@ -80661,19 +80677,19 @@ exports[`yarn two package.json 2`] = `
         "on-finished": {
           "files": {
             "HISTORY.md": {
-              "offset": "2917416",
+              "offset": "2916850",
               "size": 1865,
             },
             "LICENSE": {
-              "offset": "2919281",
+              "offset": "2918715",
               "size": 1167,
             },
             "index.js": {
-              "offset": "2920448",
+              "offset": "2919882",
               "size": 4430,
             },
             "package.json": {
-              "offset": "2924878",
+              "offset": "2924312",
               "size": 669,
             },
           },
@@ -80681,20 +80697,20 @@ exports[`yarn two package.json 2`] = `
         "open": {
           "files": {
             "index.js": {
-              "offset": "2925547",
+              "offset": "2924981",
               "size": 4844,
             },
             "license": {
-              "offset": "2930391",
+              "offset": "2929825",
               "size": 1117,
             },
             "package.json": {
-              "offset": "2931508",
+              "offset": "2930942",
               "size": 660,
             },
             "xdg-open": {
               "executable": true,
-              "offset": "2932168",
+              "offset": "2931602",
               "size": 25763,
             },
           },
@@ -80702,19 +80718,19 @@ exports[`yarn two package.json 2`] = `
         "parseurl": {
           "files": {
             "HISTORY.md": {
-              "offset": "2957931",
+              "offset": "2957365",
               "size": 1043,
             },
             "LICENSE": {
-              "offset": "2958974",
+              "offset": "2958408",
               "size": 1173,
             },
             "index.js": {
-              "offset": "2960147",
+              "offset": "2959581",
               "size": 2809,
             },
             "package.json": {
-              "offset": "2962956",
+              "offset": "2962390",
               "size": 657,
             },
           },
@@ -80722,145 +80738,145 @@ exports[`yarn two package.json 2`] = `
         "patch-package": {
           "files": {
             "LICENSE": {
-              "offset": "2963613",
+              "offset": "2963047",
               "size": 1067,
             },
             "dist": {
               "files": {
                 "PackageDetails.js": {
-                  "offset": "2964680",
+                  "offset": "2964114",
                   "size": 14598,
                 },
                 "PackageDetails.test.js": {
-                  "offset": "2979278",
+                  "offset": "2978712",
                   "size": 26251,
                 },
                 "applyPatches.js": {
-                  "offset": "3005529",
+                  "offset": "3004963",
                   "size": 54153,
                 },
                 "assertNever.js": {
-                  "offset": "3059682",
+                  "offset": "3059116",
                   "size": 720,
                 },
                 "coerceSemVer.js": {
-                  "offset": "3060402",
+                  "offset": "3059836",
                   "size": 1124,
                 },
                 "createIssue.js": {
-                  "offset": "3061526",
+                  "offset": "3060960",
                   "size": 14220,
                 },
                 "createIssue.test.js": {
-                  "offset": "3075746",
+                  "offset": "3075180",
                   "size": 3013,
                 },
                 "detectPackageManager.js": {
-                  "offset": "3078759",
+                  "offset": "3078193",
                   "size": 7600,
                 },
                 "filterFiles.js": {
-                  "offset": "3086359",
+                  "offset": "3085793",
                   "size": 2366,
                 },
                 "getAppRootPath.js": {
-                  "offset": "3088725",
+                  "offset": "3088159",
                   "size": 2099,
                 },
                 "getPackageResolution.js": {
-                  "offset": "3090824",
+                  "offset": "3090258",
                   "size": 16772,
                 },
                 "getPackageVersion.js": {
-                  "offset": "3107596",
+                  "offset": "3107030",
                   "size": 973,
                 },
                 "getPackageVersion.test.js": {
-                  "offset": "3108569",
+                  "offset": "3108003",
                   "size": 8066,
                 },
                 "hash.js": {
-                  "offset": "3116635",
+                  "offset": "3116069",
                   "size": 3243,
                 },
                 "index.js": {
                   "executable": true,
-                  "offset": "3119878",
+                  "offset": "3119312",
                   "size": 21196,
                 },
                 "makePatch.js": {
-                  "offset": "3141074",
+                  "offset": "3140508",
                   "size": 64509,
                 },
                 "makeRegExp.js": {
-                  "offset": "3205583",
+                  "offset": "3205017",
                   "size": 2550,
                 },
                 "packageIsDevDependency.js": {
-                  "offset": "3208133",
+                  "offset": "3207567",
                   "size": 2058,
                 },
                 "packageIsDevDependency.test.js": {
-                  "offset": "3210191",
+                  "offset": "3209625",
                   "size": 4647,
                 },
                 "patch": {
                   "files": {
                     "apply.js": {
-                      "offset": "3214838",
+                      "offset": "3214272",
                       "size": 30163,
                     },
                     "parse.js": {
-                      "offset": "3245001",
+                      "offset": "3244435",
                       "size": 41350,
                     },
                     "read.js": {
-                      "offset": "3286351",
+                      "offset": "3285785",
                       "size": 6396,
                     },
                     "reverse.js": {
-                      "offset": "3292747",
+                      "offset": "3292181",
                       "size": 9838,
                     },
                   },
                 },
                 "patchFs.js": {
-                  "offset": "3302585",
+                  "offset": "3302019",
                   "size": 6348,
                 },
                 "path.js": {
-                  "offset": "3308933",
+                  "offset": "3308367",
                   "size": 2138,
                 },
                 "rebase.js": {
-                  "offset": "3311071",
+                  "offset": "3310505",
                   "size": 20835,
                 },
                 "resolveRelativeFileDependencies.js": {
-                  "offset": "3331906",
+                  "offset": "3331340",
                   "size": 2614,
                 },
                 "resolveRelativeFileDependencies.test.js": {
-                  "offset": "3334520",
+                  "offset": "3333954",
                   "size": 2932,
                 },
                 "spawnSafe.js": {
-                  "offset": "3337452",
+                  "offset": "3336886",
                   "size": 3250,
                 },
                 "stateFile.js": {
-                  "offset": "3340702",
+                  "offset": "3340136",
                   "size": 9097,
                 },
               },
             },
             "index.js": {
               "executable": true,
-              "offset": "3349799",
+              "offset": "3349233",
               "size": 49,
             },
             "package.json": {
-              "offset": "3349848",
+              "offset": "3349282",
               "size": 2068,
             },
           },
@@ -80868,15 +80884,15 @@ exports[`yarn two package.json 2`] = `
         "path-key": {
           "files": {
             "index.js": {
-              "offset": "3351916",
+              "offset": "3351350",
               "size": 415,
             },
             "license": {
-              "offset": "3352331",
+              "offset": "3351765",
               "size": 1109,
             },
             "package.json": {
-              "offset": "3353440",
+              "offset": "3352874",
               "size": 507,
             },
           },
@@ -80884,15 +80900,15 @@ exports[`yarn two package.json 2`] = `
         "path-to-regexp": {
           "files": {
             "LICENSE": {
-              "offset": "3353947",
+              "offset": "3353381",
               "size": 1103,
             },
             "index.js": {
-              "offset": "3355050",
+              "offset": "3354484",
               "size": 3839,
             },
             "package.json": {
-              "offset": "3358889",
+              "offset": "3358323",
               "size": 437,
             },
           },
@@ -80900,39 +80916,39 @@ exports[`yarn two package.json 2`] = `
         "picomatch": {
           "files": {
             "LICENSE": {
-              "offset": "3359326",
+              "offset": "3358760",
               "size": 1091,
             },
             "index.js": {
-              "offset": "3360417",
+              "offset": "3359851",
               "size": 60,
             },
             "lib": {
               "files": {
                 "constants.js": {
-                  "offset": "3360477",
+                  "offset": "3359911",
                   "size": 4448,
                 },
                 "parse.js": {
-                  "offset": "3364925",
+                  "offset": "3364359",
                   "size": 27763,
                 },
                 "picomatch.js": {
-                  "offset": "3392688",
+                  "offset": "3392122",
                   "size": 9956,
                 },
                 "scan.js": {
-                  "offset": "3402644",
+                  "offset": "3402078",
                   "size": 9189,
                 },
                 "utils.js": {
-                  "offset": "3411833",
+                  "offset": "3411267",
                   "size": 1885,
                 },
               },
             },
             "package.json": {
-              "offset": "3413718",
+              "offset": "3413152",
               "size": 1364,
             },
           },
@@ -80940,19 +80956,19 @@ exports[`yarn two package.json 2`] = `
         "proxy-addr": {
           "files": {
             "HISTORY.md": {
-              "offset": "3415082",
+              "offset": "3414516",
               "size": 2991,
             },
             "LICENSE": {
-              "offset": "3418073",
+              "offset": "3417507",
               "size": 1094,
             },
             "index.js": {
-              "offset": "3419167",
+              "offset": "3418601",
               "size": 6000,
             },
             "package.json": {
-              "offset": "3425167",
+              "offset": "3424601",
               "size": 842,
             },
           },
@@ -80960,21 +80976,21 @@ exports[`yarn two package.json 2`] = `
         "qs": {
           "files": {
             ".editorconfig": {
-              "offset": "3426009",
+              "offset": "3425443",
               "size": 597,
             },
             ".nycrc": {
-              "offset": "3426606",
+              "offset": "3426040",
               "size": 216,
             },
             "LICENSE.md": {
-              "offset": "3426822",
+              "offset": "3426256",
               "size": 1600,
             },
             "dist": {
               "files": {
                 "qs.js": {
-                  "offset": "3428422",
+                  "offset": "3427856",
                   "size": 46649,
                 },
               },
@@ -80982,29 +80998,29 @@ exports[`yarn two package.json 2`] = `
             "lib": {
               "files": {
                 "formats.js": {
-                  "offset": "3475071",
+                  "offset": "3474505",
                   "size": 476,
                 },
                 "index.js": {
-                  "offset": "3475547",
+                  "offset": "3474981",
                   "size": 211,
                 },
                 "parse.js": {
-                  "offset": "3475758",
+                  "offset": "3475192",
                   "size": 11317,
                 },
                 "stringify.js": {
-                  "offset": "3487075",
+                  "offset": "3486509",
                   "size": 11331,
                 },
                 "utils.js": {
-                  "offset": "3498406",
+                  "offset": "3497840",
                   "size": 7267,
                 },
               },
             },
             "package.json": {
-              "offset": "3505673",
+              "offset": "3505107",
               "size": 1575,
             },
           },
@@ -81012,19 +81028,19 @@ exports[`yarn two package.json 2`] = `
         "range-parser": {
           "files": {
             "HISTORY.md": {
-              "offset": "3507248",
+              "offset": "3506682",
               "size": 917,
             },
             "LICENSE": {
-              "offset": "3508165",
+              "offset": "3507599",
               "size": 1178,
             },
             "index.js": {
-              "offset": "3509343",
+              "offset": "3508777",
               "size": 2900,
             },
             "package.json": {
-              "offset": "3512243",
+              "offset": "3511677",
               "size": 697,
             },
           },
@@ -81032,23 +81048,23 @@ exports[`yarn two package.json 2`] = `
         "raw-body": {
           "files": {
             "HISTORY.md": {
-              "offset": "3512940",
+              "offset": "3512374",
               "size": 6048,
             },
             "LICENSE": {
-              "offset": "3518988",
+              "offset": "3518422",
               "size": 1181,
             },
             "SECURITY.md": {
-              "offset": "3520169",
+              "offset": "3519603",
               "size": 1188,
             },
             "index.js": {
-              "offset": "3521357",
+              "offset": "3520791",
               "size": 7171,
             },
             "package.json": {
-              "offset": "3528528",
+              "offset": "3527962",
               "size": 949,
             },
           },
@@ -81056,15 +81072,15 @@ exports[`yarn two package.json 2`] = `
         "safe-buffer": {
           "files": {
             "LICENSE": {
-              "offset": "3529477",
+              "offset": "3528911",
               "size": 1081,
             },
             "index.js": {
-              "offset": "3530558",
+              "offset": "3529992",
               "size": 1670,
             },
             "package.json": {
-              "offset": "3532228",
+              "offset": "3531662",
               "size": 774,
             },
           },
@@ -81072,27 +81088,27 @@ exports[`yarn two package.json 2`] = `
         "safer-buffer": {
           "files": {
             "LICENSE": {
-              "offset": "3533002",
+              "offset": "3532436",
               "size": 1094,
             },
             "Porting-Buffer.md": {
-              "offset": "3534096",
+              "offset": "3533530",
               "size": 12794,
             },
             "dangerous.js": {
-              "offset": "3546890",
+              "offset": "3546324",
               "size": 1483,
             },
             "package.json": {
-              "offset": "3548373",
+              "offset": "3547807",
               "size": 572,
             },
             "safer.js": {
-              "offset": "3548945",
+              "offset": "3548379",
               "size": 2110,
             },
             "tests.js": {
-              "offset": "3551055",
+              "offset": "3550489",
               "size": 15735,
             },
           },
@@ -81100,19 +81116,19 @@ exports[`yarn two package.json 2`] = `
         "sax": {
           "files": {
             "LICENSE": {
-              "offset": "3566790",
+              "offset": "3566224",
               "size": 2031,
             },
             "lib": {
               "files": {
                 "sax.js": {
-                  "offset": "3568821",
+                  "offset": "3568255",
                   "size": 44774,
                 },
               },
             },
             "package.json": {
-              "offset": "3613595",
+              "offset": "3613029",
               "size": 483,
             },
           },
@@ -81120,14 +81136,14 @@ exports[`yarn two package.json 2`] = `
         "semver": {
           "files": {
             "LICENSE": {
-              "offset": "3614078",
+              "offset": "3613512",
               "size": 765,
             },
             "bin": {
               "files": {
                 "semver.js": {
                   "executable": true,
-                  "offset": "3614843",
+                  "offset": "3614277",
                   "size": 4739,
                 },
               },
@@ -81135,19 +81151,19 @@ exports[`yarn two package.json 2`] = `
             "classes": {
               "files": {
                 "comparator.js": {
-                  "offset": "3619582",
+                  "offset": "3619016",
                   "size": 3631,
                 },
                 "index.js": {
-                  "offset": "3623213",
+                  "offset": "3622647",
                   "size": 143,
                 },
                 "range.js": {
-                  "offset": "3623356",
+                  "offset": "3622790",
                   "size": 14977,
                 },
                 "semver.js": {
-                  "offset": "3638333",
+                  "offset": "3637767",
                   "size": 9480,
                 },
               },
@@ -81155,191 +81171,191 @@ exports[`yarn two package.json 2`] = `
             "functions": {
               "files": {
                 "clean.js": {
-                  "offset": "3647813",
+                  "offset": "3647247",
                   "size": 205,
                 },
                 "cmp.js": {
-                  "offset": "3648018",
+                  "offset": "3647452",
                   "size": 961,
                 },
                 "coerce.js": {
-                  "offset": "3648979",
+                  "offset": "3648413",
                   "size": 2004,
                 },
                 "compare-build.js": {
-                  "offset": "3650983",
+                  "offset": "3650417",
                   "size": 281,
                 },
                 "compare-loose.js": {
-                  "offset": "3651264",
+                  "offset": "3650698",
                   "size": 132,
                 },
                 "compare.js": {
-                  "offset": "3651396",
+                  "offset": "3650830",
                   "size": 170,
                 },
                 "diff.js": {
-                  "offset": "3651566",
+                  "offset": "3651000",
                   "size": 1421,
                 },
                 "eq.js": {
-                  "offset": "3652987",
+                  "offset": "3652421",
                   "size": 126,
                 },
                 "gt.js": {
-                  "offset": "3653113",
+                  "offset": "3652547",
                   "size": 124,
                 },
                 "gte.js": {
-                  "offset": "3653237",
+                  "offset": "3652671",
                   "size": 127,
                 },
                 "inc.js": {
-                  "offset": "3653364",
+                  "offset": "3652798",
                   "size": 478,
                 },
                 "lt.js": {
-                  "offset": "3653842",
+                  "offset": "3653276",
                   "size": 124,
                 },
                 "lte.js": {
-                  "offset": "3653966",
+                  "offset": "3653400",
                   "size": 127,
                 },
                 "major.js": {
-                  "offset": "3654093",
+                  "offset": "3653527",
                   "size": 136,
                 },
                 "minor.js": {
-                  "offset": "3654229",
+                  "offset": "3653663",
                   "size": 136,
                 },
                 "neq.js": {
-                  "offset": "3654365",
+                  "offset": "3653799",
                   "size": 128,
                 },
                 "parse.js": {
-                  "offset": "3654493",
+                  "offset": "3653927",
                   "size": 331,
                 },
                 "patch.js": {
-                  "offset": "3654824",
+                  "offset": "3654258",
                   "size": 136,
                 },
                 "prerelease.js": {
-                  "offset": "3654960",
+                  "offset": "3654394",
                   "size": 234,
                 },
                 "rcompare.js": {
-                  "offset": "3655194",
+                  "offset": "3654628",
                   "size": 132,
                 },
                 "rsort.js": {
-                  "offset": "3655326",
+                  "offset": "3654760",
                   "size": 163,
                 },
                 "satisfies.js": {
-                  "offset": "3655489",
+                  "offset": "3654923",
                   "size": 247,
                 },
                 "sort.js": {
-                  "offset": "3655736",
+                  "offset": "3655170",
                   "size": 161,
                 },
                 "valid.js": {
-                  "offset": "3655897",
+                  "offset": "3655331",
                   "size": 176,
                 },
               },
             },
             "index.js": {
-              "offset": "3656073",
+              "offset": "3655507",
               "size": 2630,
             },
             "internal": {
               "files": {
                 "constants.js": {
-                  "offset": "3658703",
+                  "offset": "3658137",
                   "size": 873,
                 },
                 "debug.js": {
-                  "offset": "3659576",
+                  "offset": "3659010",
                   "size": 240,
                 },
                 "identifiers.js": {
-                  "offset": "3659816",
+                  "offset": "3659250",
                   "size": 525,
                 },
                 "lrucache.js": {
-                  "offset": "3660341",
+                  "offset": "3659775",
                   "size": 802,
                 },
                 "parse-options.js": {
-                  "offset": "3661143",
+                  "offset": "3660577",
                   "size": 338,
                 },
                 "re.js": {
-                  "offset": "3661481",
+                  "offset": "3660915",
                   "size": 8141,
                 },
               },
             },
             "package.json": {
-              "offset": "3669622",
+              "offset": "3669056",
               "size": 1350,
             },
             "preload.js": {
-              "offset": "3670972",
+              "offset": "3670406",
               "size": 83,
             },
             "range.bnf": {
-              "offset": "3671055",
+              "offset": "3670489",
               "size": 619,
             },
             "ranges": {
               "files": {
                 "gtr.js": {
-                  "offset": "3671674",
+                  "offset": "3671108",
                   "size": 231,
                 },
                 "intersects.js": {
-                  "offset": "3671905",
+                  "offset": "3671339",
                   "size": 224,
                 },
                 "ltr.js": {
-                  "offset": "3672129",
+                  "offset": "3671563",
                   "size": 227,
                 },
                 "max-satisfying.js": {
-                  "offset": "3672356",
+                  "offset": "3671790",
                   "size": 593,
                 },
                 "min-satisfying.js": {
-                  "offset": "3672949",
+                  "offset": "3672383",
                   "size": 591,
                 },
                 "min-version.js": {
-                  "offset": "3673540",
+                  "offset": "3672974",
                   "size": 1514,
                 },
                 "outside.js": {
-                  "offset": "3675054",
+                  "offset": "3674488",
                   "size": 2204,
                 },
                 "simplify.js": {
-                  "offset": "3677258",
+                  "offset": "3676692",
                   "size": 1355,
                 },
                 "subset.js": {
-                  "offset": "3678613",
+                  "offset": "3678047",
                   "size": 7524,
                 },
                 "to-comparators.js": {
-                  "offset": "3686137",
+                  "offset": "3685571",
                   "size": 282,
                 },
                 "valid.js": {
-                  "offset": "3686419",
+                  "offset": "3685853",
                   "size": 326,
                 },
               },
@@ -81349,47 +81365,43 @@ exports[`yarn two package.json 2`] = `
         "send": {
           "files": {
             "HISTORY.md": {
-              "offset": "3686745",
+              "offset": "3686179",
               "size": 13397,
             },
             "LICENSE": {
-              "offset": "3700142",
+              "offset": "3699576",
               "size": 1128,
             },
             "SECURITY.md": {
-              "offset": "3701270",
+              "offset": "3700704",
               "size": 1170,
             },
             "index.js": {
-              "offset": "3702440",
+              "offset": "3701874",
               "size": 23455,
             },
             "node_modules": {
               "files": {
                 "encodeurl": {
                   "files": {
-                    "HISTORY.md": {
-                      "offset": "3726996",
-                      "size": 238,
-                    },
                     "LICENSE": {
-                      "offset": "3727234",
+                      "offset": "3726430",
                       "size": 1089,
                     },
                     "index.js": {
-                      "offset": "3728323",
-                      "size": 1586,
+                      "offset": "3727519",
+                      "size": 1578,
                     },
                     "package.json": {
-                      "offset": "3729909",
-                      "size": 612,
+                      "offset": "3729097",
+                      "size": 613,
                     },
                   },
                 },
               },
             },
             "package.json": {
-              "offset": "3725895",
+              "offset": "3725329",
               "size": 1101,
             },
           },
@@ -81397,19 +81409,19 @@ exports[`yarn two package.json 2`] = `
         "serve-static": {
           "files": {
             "HISTORY.md": {
-              "offset": "3730521",
+              "offset": "3729710",
               "size": 10763,
             },
             "LICENSE": {
-              "offset": "3741284",
+              "offset": "3740473",
               "size": 1189,
             },
             "index.js": {
-              "offset": "3742473",
+              "offset": "3741662",
               "size": 4521,
             },
             "package.json": {
-              "offset": "3746994",
+              "offset": "3746183",
               "size": 834,
             },
           },
@@ -81417,27 +81429,27 @@ exports[`yarn two package.json 2`] = `
         "set-function-length": {
           "files": {
             ".nycrc": {
-              "offset": "3747828",
+              "offset": "3747017",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3748044",
+              "offset": "3747233",
               "size": 1083,
             },
             "env.js": {
-              "offset": "3749127",
+              "offset": "3748316",
               "size": 867,
             },
             "index.js": {
-              "offset": "3749994",
+              "offset": "3749183",
               "size": 1273,
             },
             "package.json": {
-              "offset": "3751267",
+              "offset": "3750456",
               "size": 1953,
             },
             "tsconfig.json": {
-              "offset": "3753220",
+              "offset": "3752409",
               "size": 116,
             },
           },
@@ -81445,15 +81457,15 @@ exports[`yarn two package.json 2`] = `
         "setprototypeof": {
           "files": {
             "LICENSE": {
-              "offset": "3753336",
+              "offset": "3752525",
               "size": 727,
             },
             "index.js": {
-              "offset": "3754063",
+              "offset": "3753252",
               "size": 407,
             },
             "package.json": {
-              "offset": "3754470",
+              "offset": "3753659",
               "size": 451,
             },
           },
@@ -81461,15 +81473,15 @@ exports[`yarn two package.json 2`] = `
         "shebang-command": {
           "files": {
             "index.js": {
-              "offset": "3754921",
+              "offset": "3754110",
               "size": 387,
             },
             "license": {
-              "offset": "3755308",
+              "offset": "3754497",
               "size": 1116,
             },
             "package.json": {
-              "offset": "3756424",
+              "offset": "3755613",
               "size": 484,
             },
           },
@@ -81477,15 +81489,15 @@ exports[`yarn two package.json 2`] = `
         "shebang-regex": {
           "files": {
             "index.js": {
-              "offset": "3756908",
+              "offset": "3756097",
               "size": 42,
             },
             "license": {
-              "offset": "3756950",
+              "offset": "3756139",
               "size": 1109,
             },
             "package.json": {
-              "offset": "3758059",
+              "offset": "3757248",
               "size": 480,
             },
           },
@@ -81493,27 +81505,27 @@ exports[`yarn two package.json 2`] = `
         "side-channel": {
           "files": {
             ".editorconfig": {
-              "offset": "3758539",
+              "offset": "3757728",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3758684",
+              "offset": "3757873",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3758900",
+              "offset": "3758089",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3759971",
+              "offset": "3759160",
               "size": 1189,
             },
             "package.json": {
-              "offset": "3761160",
+              "offset": "3760349",
               "size": 1564,
             },
             "tsconfig.json": {
-              "offset": "3762724",
+              "offset": "3761913",
               "size": 116,
             },
           },
@@ -81521,27 +81533,27 @@ exports[`yarn two package.json 2`] = `
         "side-channel-list": {
           "files": {
             ".editorconfig": {
-              "offset": "3762840",
+              "offset": "3762029",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3762985",
+              "offset": "3762174",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3763201",
+              "offset": "3762390",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3764272",
+              "offset": "3763461",
               "size": 3391,
             },
             "package.json": {
-              "offset": "3767663",
+              "offset": "3766852",
               "size": 1490,
             },
             "tsconfig.json": {
-              "offset": "3769153",
+              "offset": "3768342",
               "size": 116,
             },
           },
@@ -81549,27 +81561,27 @@ exports[`yarn two package.json 2`] = `
         "side-channel-map": {
           "files": {
             ".editorconfig": {
-              "offset": "3769269",
+              "offset": "3768458",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3769414",
+              "offset": "3768603",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3769630",
+              "offset": "3768819",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3770701",
+              "offset": "3769890",
               "size": 1981,
             },
             "package.json": {
-              "offset": "3772682",
+              "offset": "3771871",
               "size": 1576,
             },
             "tsconfig.json": {
-              "offset": "3774258",
+              "offset": "3773447",
               "size": 116,
             },
           },
@@ -81577,27 +81589,27 @@ exports[`yarn two package.json 2`] = `
         "side-channel-weakmap": {
           "files": {
             ".editorconfig": {
-              "offset": "3774374",
+              "offset": "3773563",
               "size": 145,
             },
             ".nycrc": {
-              "offset": "3774519",
+              "offset": "3773708",
               "size": 216,
             },
             "LICENSE": {
-              "offset": "3774735",
+              "offset": "3773924",
               "size": 1071,
             },
             "index.js": {
-              "offset": "3775806",
+              "offset": "3774995",
               "size": 2708,
             },
             "package.json": {
-              "offset": "3778514",
+              "offset": "3777703",
               "size": 1646,
             },
             "tsconfig.json": {
-              "offset": "3780160",
+              "offset": "3779349",
               "size": 116,
             },
           },
@@ -81605,15 +81617,15 @@ exports[`yarn two package.json 2`] = `
         "slash": {
           "files": {
             "index.js": {
-              "offset": "3780276",
+              "offset": "3779465",
               "size": 294,
             },
             "license": {
-              "offset": "3780570",
+              "offset": "3779759",
               "size": 1109,
             },
             "package.json": {
-              "offset": "3781679",
+              "offset": "3780868",
               "size": 414,
             },
           },
@@ -81621,23 +81633,23 @@ exports[`yarn two package.json 2`] = `
         "statuses": {
           "files": {
             "HISTORY.md": {
-              "offset": "3782093",
+              "offset": "3781282",
               "size": 1546,
             },
             "LICENSE": {
-              "offset": "3783639",
+              "offset": "3782828",
               "size": 1172,
             },
             "codes.json": {
-              "offset": "3784811",
+              "offset": "3784000",
               "size": 1789,
             },
             "index.js": {
-              "offset": "3786600",
+              "offset": "3785789",
               "size": 2610,
             },
             "package.json": {
-              "offset": "3789210",
+              "offset": "3788399",
               "size": 674,
             },
           },
@@ -81645,19 +81657,19 @@ exports[`yarn two package.json 2`] = `
         "supports-color": {
           "files": {
             "browser.js": {
-              "offset": "3789884",
+              "offset": "3789073",
               "size": 67,
             },
             "index.js": {
-              "offset": "3789951",
+              "offset": "3789140",
               "size": 2748,
             },
             "license": {
-              "offset": "3792699",
+              "offset": "3791888",
               "size": 1109,
             },
             "package.json": {
-              "offset": "3793808",
+              "offset": "3792997",
               "size": 555,
             },
           },
@@ -81665,19 +81677,19 @@ exports[`yarn two package.json 2`] = `
         "tiny-typed-emitter": {
           "files": {
             "LICENSE": {
-              "offset": "3794363",
+              "offset": "3793552",
               "size": 1104,
             },
             "lib": {
               "files": {
                 "index.js": {
-                  "offset": "3795467",
+                  "offset": "3794656",
                   "size": 132,
                 },
               },
             },
             "package.json": {
-              "offset": "3795599",
+              "offset": "3794788",
               "size": 395,
             },
           },
@@ -81685,19 +81697,19 @@ exports[`yarn two package.json 2`] = `
         "tmp": {
           "files": {
             "LICENSE": {
-              "offset": "3795994",
+              "offset": "3795183",
               "size": 1082,
             },
             "lib": {
               "files": {
                 "tmp.js": {
-                  "offset": "3797076",
+                  "offset": "3796265",
                   "size": 24067,
                 },
               },
             },
             "package.json": {
-              "offset": "3821143",
+              "offset": "3820332",
               "size": 844,
             },
           },
@@ -81705,15 +81717,15 @@ exports[`yarn two package.json 2`] = `
         "to-regex-range": {
           "files": {
             "LICENSE": {
-              "offset": "3821987",
+              "offset": "3821176",
               "size": 1091,
             },
             "index.js": {
-              "offset": "3823078",
+              "offset": "3822267",
               "size": 6481,
             },
             "package.json": {
-              "offset": "3829559",
+              "offset": "3828748",
               "size": 1148,
             },
           },
@@ -81721,19 +81733,19 @@ exports[`yarn two package.json 2`] = `
         "toidentifier": {
           "files": {
             "HISTORY.md": {
-              "offset": "3830707",
+              "offset": "3829896",
               "size": 128,
             },
             "LICENSE": {
-              "offset": "3830835",
+              "offset": "3830024",
               "size": 1108,
             },
             "index.js": {
-              "offset": "3831943",
+              "offset": "3831132",
               "size": 504,
             },
             "package.json": {
-              "offset": "3832447",
+              "offset": "3831636",
               "size": 682,
             },
           },
@@ -81741,19 +81753,19 @@ exports[`yarn two package.json 2`] = `
         "type-is": {
           "files": {
             "HISTORY.md": {
-              "offset": "3833129",
+              "offset": "3832318",
               "size": 5447,
             },
             "LICENSE": {
-              "offset": "3838576",
+              "offset": "3837765",
               "size": 1172,
             },
             "index.js": {
-              "offset": "3839748",
+              "offset": "3838937",
               "size": 5562,
             },
             "package.json": {
-              "offset": "3845310",
+              "offset": "3844499",
               "size": 668,
             },
           },
@@ -81761,15 +81773,15 @@ exports[`yarn two package.json 2`] = `
         "universalify": {
           "files": {
             "LICENSE": {
-              "offset": "3845978",
+              "offset": "3845167",
               "size": 1100,
             },
             "index.js": {
-              "offset": "3847078",
+              "offset": "3846267",
               "size": 706,
             },
             "package.json": {
-              "offset": "3847784",
+              "offset": "3846973",
               "size": 618,
             },
           },
@@ -81777,19 +81789,19 @@ exports[`yarn two package.json 2`] = `
         "unpipe": {
           "files": {
             "HISTORY.md": {
-              "offset": "3848402",
+              "offset": "3847591",
               "size": 59,
             },
             "LICENSE": {
-              "offset": "3848461",
+              "offset": "3847650",
               "size": 1114,
             },
             "index.js": {
-              "offset": "3849575",
+              "offset": "3848764",
               "size": 1118,
             },
             "package.json": {
-              "offset": "3850693",
+              "offset": "3849882",
               "size": 460,
             },
           },
@@ -81797,15 +81809,15 @@ exports[`yarn two package.json 2`] = `
         "utils-merge": {
           "files": {
             "LICENSE": {
-              "offset": "3851153",
+              "offset": "3850342",
               "size": 1084,
             },
             "index.js": {
-              "offset": "3852237",
+              "offset": "3851426",
               "size": 381,
             },
             "package.json": {
-              "offset": "3852618",
+              "offset": "3851807",
               "size": 626,
             },
           },
@@ -81813,19 +81825,19 @@ exports[`yarn two package.json 2`] = `
         "vary": {
           "files": {
             "HISTORY.md": {
-              "offset": "3853244",
+              "offset": "3852433",
               "size": 792,
             },
             "LICENSE": {
-              "offset": "3854036",
+              "offset": "3853225",
               "size": 1094,
             },
             "index.js": {
-              "offset": "3855130",
+              "offset": "3854319",
               "size": 2930,
             },
             "package.json": {
-              "offset": "3858060",
+              "offset": "3857249",
               "size": 756,
             },
           },
@@ -81833,24 +81845,24 @@ exports[`yarn two package.json 2`] = `
         "which": {
           "files": {
             "LICENSE": {
-              "offset": "3858816",
+              "offset": "3858005",
               "size": 765,
             },
             "bin": {
               "files": {
                 "node-which": {
                   "executable": true,
-                  "offset": "3859581",
+                  "offset": "3858770",
                   "size": 985,
                 },
               },
             },
             "package.json": {
-              "offset": "3860566",
+              "offset": "3859755",
               "size": 681,
             },
             "which.js": {
-              "offset": "3861247",
+              "offset": "3860436",
               "size": 3163,
             },
           },
@@ -81858,12 +81870,12 @@ exports[`yarn two package.json 2`] = `
         "yaml": {
           "files": {
             "LICENSE": {
-              "offset": "3864410",
+              "offset": "3863599",
               "size": 738,
             },
             "bin.mjs": {
               "executable": true,
-              "offset": "3865148",
+              "offset": "3864337",
               "size": 310,
             },
             "browser": {
@@ -81873,67 +81885,67 @@ exports[`yarn two package.json 2`] = `
                     "compose": {
                       "files": {
                         "compose-collection.js": {
-                          "offset": "3865458",
+                          "offset": "3864647",
                           "size": 3505,
                         },
                         "compose-doc.js": {
-                          "offset": "3868963",
+                          "offset": "3868152",
                           "size": 1555,
                         },
                         "compose-node.js": {
-                          "offset": "3870518",
+                          "offset": "3869707",
                           "size": 3817,
                         },
                         "compose-scalar.js": {
-                          "offset": "3874335",
+                          "offset": "3873524",
                           "size": 3316,
                         },
                         "composer.js": {
-                          "offset": "3877651",
+                          "offset": "3876840",
                           "size": 8400,
                         },
                         "resolve-block-map.js": {
-                          "offset": "3886051",
+                          "offset": "3885240",
                           "size": 4915,
                         },
                         "resolve-block-scalar.js": {
-                          "offset": "3890966",
+                          "offset": "3890155",
                           "size": 7447,
                         },
                         "resolve-block-seq.js": {
-                          "offset": "3898413",
+                          "offset": "3897602",
                           "size": 1748,
                         },
                         "resolve-end.js": {
-                          "offset": "3900161",
+                          "offset": "3899350",
                           "size": 1239,
                         },
                         "resolve-flow-collection.js": {
-                          "offset": "3901400",
+                          "offset": "3900589",
                           "size": 8797,
                         },
                         "resolve-flow-scalar.js": {
-                          "offset": "3910197",
+                          "offset": "3909386",
                           "size": 7302,
                         },
                         "resolve-props.js": {
-                          "offset": "3917499",
+                          "offset": "3916688",
                           "size": 5552,
                         },
                         "util-contains-newline.js": {
-                          "offset": "3923051",
+                          "offset": "3922240",
                           "size": 1051,
                         },
                         "util-empty-scalar-position.js": {
-                          "offset": "3924102",
+                          "offset": "3923291",
                           "size": 816,
                         },
                         "util-flow-indent-check.js": {
-                          "offset": "3924918",
+                          "offset": "3924107",
                           "size": 494,
                         },
                         "util-map-includes.js": {
-                          "offset": "3925412",
+                          "offset": "3924601",
                           "size": 428,
                         },
                       },
@@ -81941,79 +81953,79 @@ exports[`yarn two package.json 2`] = `
                     "doc": {
                       "files": {
                         "Document.js": {
-                          "offset": "3925840",
+                          "offset": "3925029",
                           "size": 12903,
                         },
                         "anchors.js": {
-                          "offset": "3938743",
+                          "offset": "3937932",
                           "size": 2276,
                         },
                         "applyReviver.js": {
-                          "offset": "3941019",
+                          "offset": "3940208",
                           "size": 1923,
                         },
                         "createNode.js": {
-                          "offset": "3942942",
+                          "offset": "3942131",
                           "size": 3061,
                         },
                         "directives.js": {
-                          "offset": "3946003",
+                          "offset": "3945192",
                           "size": 6188,
                         },
                       },
                     },
                     "errors.js": {
-                      "offset": "3952191",
+                      "offset": "3951380",
                       "size": 2029,
                     },
                     "index.js": {
-                      "offset": "3954220",
+                      "offset": "3953409",
                       "size": 879,
                     },
                     "log.js": {
-                      "offset": "3955099",
+                      "offset": "3954288",
                       "size": 260,
                     },
                     "nodes": {
                       "files": {
                         "Alias.js": {
-                          "offset": "3955359",
+                          "offset": "3954548",
                           "size": 3757,
                         },
                         "Collection.js": {
-                          "offset": "3959116",
+                          "offset": "3958305",
                           "size": 5076,
                         },
                         "Node.js": {
-                          "offset": "3964192",
+                          "offset": "3963381",
                           "size": 1339,
                         },
                         "Pair.js": {
-                          "offset": "3965531",
+                          "offset": "3964720",
                           "size": 1124,
                         },
                         "Scalar.js": {
-                          "offset": "3966655",
+                          "offset": "3965844",
                           "size": 700,
                         },
                         "YAMLMap.js": {
-                          "offset": "3967355",
+                          "offset": "3966544",
                           "size": 4957,
                         },
                         "YAMLSeq.js": {
-                          "offset": "3972312",
+                          "offset": "3971501",
                           "size": 3573,
                         },
                         "addPairToJSMap.js": {
-                          "offset": "3975885",
+                          "offset": "3975074",
                           "size": 2289,
                         },
                         "identity.js": {
-                          "offset": "3978174",
+                          "offset": "3977363",
                           "size": 1513,
                         },
                         "toJS.js": {
-                          "offset": "3979687",
+                          "offset": "3978876",
                           "size": 1266,
                         },
                       },
@@ -82021,61 +82033,61 @@ exports[`yarn two package.json 2`] = `
                     "parse": {
                       "files": {
                         "cst-scalar.js": {
-                          "offset": "3980953",
+                          "offset": "3980142",
                           "size": 9235,
                         },
                         "cst-stringify.js": {
-                          "offset": "3990188",
+                          "offset": "3989377",
                           "size": 1775,
                         },
                         "cst-visit.js": {
-                          "offset": "3991963",
+                          "offset": "3991152",
                           "size": 3966,
                         },
                         "cst.js": {
-                          "offset": "3995929",
+                          "offset": "3995118",
                           "size": 2886,
                         },
                         "lexer.js": {
-                          "offset": "3998815",
+                          "offset": "3998004",
                           "size": 24062,
                         },
                         "line-counter.js": {
-                          "offset": "4022877",
+                          "offset": "4022066",
                           "size": 1419,
                         },
                         "parser.js": {
-                          "offset": "4024296",
+                          "offset": "4023485",
                           "size": 35182,
                         },
                       },
                     },
                     "public-api.js": {
-                      "offset": "4059478",
+                      "offset": "4058667",
                       "size": 3992,
                     },
                     "schema": {
                       "files": {
                         "Schema.js": {
-                          "offset": "4063470",
+                          "offset": "4062659",
                           "size": 1495,
                         },
                         "common": {
                           "files": {
                             "map.js": {
-                              "offset": "4064965",
+                              "offset": "4064154",
                               "size": 439,
                             },
                             "null.js": {
-                              "offset": "4065404",
+                              "offset": "4064593",
                               "size": 434,
                             },
                             "seq.js": {
-                              "offset": "4065838",
+                              "offset": "4065027",
                               "size": 440,
                             },
                             "string.js": {
-                              "offset": "4066278",
+                              "offset": "4065467",
                               "size": 421,
                             },
                           },
@@ -82083,19 +82095,19 @@ exports[`yarn two package.json 2`] = `
                         "core": {
                           "files": {
                             "bool.js": {
-                              "offset": "4066699",
+                              "offset": "4065888",
                               "size": 607,
                             },
                             "float.js": {
-                              "offset": "4067306",
+                              "offset": "4066495",
                               "size": 1399,
                             },
                             "int.js": {
-                              "offset": "4068705",
+                              "offset": "4067894",
                               "size": 1324,
                             },
                             "schema.js": {
-                              "offset": "4070029",
+                              "offset": "4069218",
                               "size": 480,
                             },
                           },
@@ -82103,55 +82115,55 @@ exports[`yarn two package.json 2`] = `
                         "json": {
                           "files": {
                             "schema.js": {
-                              "offset": "4070509",
+                              "offset": "4069698",
                               "size": 1867,
                             },
                           },
                         },
                         "tags.js": {
-                          "offset": "4072376",
+                          "offset": "4071565",
                           "size": 2962,
                         },
                         "yaml-1.1": {
                           "files": {
                             "binary.js": {
-                              "offset": "4075338",
+                              "offset": "4074527",
                               "size": 2315,
                             },
                             "bool.js": {
-                              "offset": "4077653",
+                              "offset": "4076842",
                               "size": 787,
                             },
                             "float.js": {
-                              "offset": "4078440",
+                              "offset": "4077629",
                               "size": 1515,
                             },
                             "int.js": {
-                              "offset": "4079955",
+                              "offset": "4079144",
                               "size": 2132,
                             },
                             "merge.js": {
-                              "offset": "4082087",
+                              "offset": "4081276",
                               "size": 2447,
                             },
                             "omap.js": {
-                              "offset": "4084534",
+                              "offset": "4083723",
                               "size": 2473,
                             },
                             "pairs.js": {
-                              "offset": "4087007",
+                              "offset": "4086196",
                               "size": 2751,
                             },
                             "schema.js": {
-                              "offset": "4089758",
+                              "offset": "4088947",
                               "size": 860,
                             },
                             "set.js": {
-                              "offset": "4090618",
+                              "offset": "4089807",
                               "size": 3030,
                             },
                             "timestamp.js": {
-                              "offset": "4093648",
+                              "offset": "4092837",
                               "size": 3698,
                             },
                           },
@@ -82161,55 +82173,55 @@ exports[`yarn two package.json 2`] = `
                     "stringify": {
                       "files": {
                         "foldFlowLines.js": {
-                          "offset": "4097346",
+                          "offset": "4096535",
                           "size": 4794,
                         },
                         "stringify.js": {
-                          "offset": "4102140",
+                          "offset": "4101329",
                           "size": 4370,
                         },
                         "stringifyCollection.js": {
-                          "offset": "4106510",
+                          "offset": "4105699",
                           "size": 5193,
                         },
                         "stringifyComment.js": {
-                          "offset": "4111703",
+                          "offset": "4110892",
                           "size": 724,
                         },
                         "stringifyDocument.js": {
-                          "offset": "4112427",
+                          "offset": "4111616",
                           "size": 2983,
                         },
                         "stringifyNumber.js": {
-                          "offset": "4115410",
+                          "offset": "4114599",
                           "size": 718,
                         },
                         "stringifyPair.js": {
-                          "offset": "4116128",
+                          "offset": "4115317",
                           "size": 5269,
                         },
                         "stringifyString.js": {
-                          "offset": "4121397",
+                          "offset": "4120586",
                           "size": 13164,
                         },
                       },
                     },
                     "util.js": {
-                      "offset": "4134561",
+                      "offset": "4133750",
                       "size": 594,
                     },
                     "visit.js": {
-                      "offset": "4135155",
+                      "offset": "4134344",
                       "size": 9107,
                     },
                   },
                 },
                 "index.js": {
-                  "offset": "4144262",
+                  "offset": "4143451",
                   "size": 191,
                 },
                 "package.json": {
-                  "offset": "4144453",
+                  "offset": "4143642",
                   "size": 23,
                 },
               },
@@ -82217,73 +82229,73 @@ exports[`yarn two package.json 2`] = `
             "dist": {
               "files": {
                 "cli.mjs": {
-                  "offset": "4144476",
+                  "offset": "4143665",
                   "size": 7462,
                 },
                 "compose": {
                   "files": {
                     "compose-collection.js": {
-                      "offset": "4151938",
+                      "offset": "4151127",
                       "size": 3618,
                     },
                     "compose-doc.js": {
-                      "offset": "4155556",
+                      "offset": "4154745",
                       "size": 1615,
                     },
                     "compose-node.js": {
-                      "offset": "4157171",
+                      "offset": "4156360",
                       "size": 3964,
                     },
                     "compose-scalar.js": {
-                      "offset": "4161135",
+                      "offset": "4160324",
                       "size": 3446,
                     },
                     "composer.js": {
-                      "offset": "4164581",
+                      "offset": "4163770",
                       "size": 8608,
                     },
                     "resolve-block-map.js": {
-                      "offset": "4173189",
+                      "offset": "4172378",
                       "size": 5071,
                     },
                     "resolve-block-scalar.js": {
-                      "offset": "4178260",
+                      "offset": "4177449",
                       "size": 7500,
                     },
                     "resolve-block-seq.js": {
-                      "offset": "4185760",
+                      "offset": "4184949",
                       "size": 1820,
                     },
                     "resolve-end.js": {
-                      "offset": "4187580",
+                      "offset": "4186769",
                       "size": 1264,
                     },
                     "resolve-flow-collection.js": {
-                      "offset": "4188844",
+                      "offset": "4188033",
                       "size": 8946,
                     },
                     "resolve-flow-scalar.js": {
-                      "offset": "4197790",
+                      "offset": "4196979",
                       "size": 7364,
                     },
                     "resolve-props.js": {
-                      "offset": "4205154",
+                      "offset": "4204343",
                       "size": 5579,
                     },
                     "util-contains-newline.js": {
-                      "offset": "4210733",
+                      "offset": "4209922",
                       "size": 1081,
                     },
                     "util-empty-scalar-position.js": {
-                      "offset": "4211814",
+                      "offset": "4211003",
                       "size": 850,
                     },
                     "util-flow-indent-check.js": {
-                      "offset": "4212664",
+                      "offset": "4211853",
                       "size": 547,
                     },
                     "util-map-includes.js": {
-                      "offset": "4213211",
+                      "offset": "4212400",
                       "size": 471,
                     },
                   },
@@ -82291,79 +82303,79 @@ exports[`yarn two package.json 2`] = `
                 "doc": {
                   "files": {
                     "Document.js": {
-                      "offset": "4213682",
+                      "offset": "4212871",
                       "size": 13114,
                     },
                     "anchors.js": {
-                      "offset": "4226796",
+                      "offset": "4225985",
                       "size": 2386,
                     },
                     "applyReviver.js": {
-                      "offset": "4229182",
+                      "offset": "4228371",
                       "size": 1950,
                     },
                     "createNode.js": {
-                      "offset": "4231132",
+                      "offset": "4230321",
                       "size": 3138,
                     },
                     "directives.js": {
-                      "offset": "4234270",
+                      "offset": "4233459",
                       "size": 6237,
                     },
                   },
                 },
                 "errors.js": {
-                  "offset": "4240507",
+                  "offset": "4239696",
                   "size": 2124,
                 },
                 "index.js": {
-                  "offset": "4242631",
+                  "offset": "4241820",
                   "size": 1769,
                 },
                 "log.js": {
-                  "offset": "4244400",
+                  "offset": "4243589",
                   "size": 459,
                 },
                 "nodes": {
                   "files": {
                     "Alias.js": {
-                      "offset": "4244859",
+                      "offset": "4244048",
                       "size": 3801,
                     },
                     "Collection.js": {
-                      "offset": "4248660",
+                      "offset": "4247849",
                       "size": 5221,
                     },
                     "Node.js": {
-                      "offset": "4253881",
+                      "offset": "4253070",
                       "size": 1382,
                     },
                     "Pair.js": {
-                      "offset": "4255263",
+                      "offset": "4254452",
                       "size": 1232,
                     },
                     "Scalar.js": {
-                      "offset": "4256495",
+                      "offset": "4255684",
                       "size": 759,
                     },
                     "YAMLMap.js": {
-                      "offset": "4257254",
+                      "offset": "4256443",
                       "size": 5105,
                     },
                     "YAMLSeq.js": {
-                      "offset": "4262359",
+                      "offset": "4261548",
                       "size": 3667,
                     },
                     "addPairToJSMap.js": {
-                      "offset": "4266026",
+                      "offset": "4265215",
                       "size": 2338,
                     },
                     "identity.js": {
-                      "offset": "4268364",
+                      "offset": "4267553",
                       "size": 1794,
                     },
                     "toJS.js": {
-                      "offset": "4270158",
+                      "offset": "4269347",
                       "size": 1292,
                     },
                   },
@@ -82371,61 +82383,61 @@ exports[`yarn two package.json 2`] = `
                 "parse": {
                   "files": {
                     "cst-scalar.js": {
-                      "offset": "4271450",
+                      "offset": "4270639",
                       "size": 9382,
                     },
                     "cst-stringify.js": {
-                      "offset": "4280832",
+                      "offset": "4280021",
                       "size": 1799,
                     },
                     "cst-visit.js": {
-                      "offset": "4282631",
+                      "offset": "4281820",
                       "size": 3986,
                     },
                     "cst.js": {
-                      "offset": "4286617",
+                      "offset": "4285806",
                       "size": 3242,
                     },
                     "lexer.js": {
-                      "offset": "4289859",
+                      "offset": "4289048",
                       "size": 24073,
                     },
                     "line-counter.js": {
-                      "offset": "4313932",
+                      "offset": "4313121",
                       "size": 1445,
                     },
                     "parser.js": {
-                      "offset": "4315377",
+                      "offset": "4314566",
                       "size": 35340,
                     },
                   },
                 },
                 "public-api.js": {
-                  "offset": "4350717",
+                  "offset": "4349906",
                   "size": 4187,
                 },
                 "schema": {
                   "files": {
                     "Schema.js": {
-                      "offset": "4354904",
+                      "offset": "4354093",
                       "size": 1547,
                     },
                     "common": {
                       "files": {
                         "map.js": {
-                          "offset": "4356451",
+                          "offset": "4355640",
                           "size": 483,
                         },
                         "null.js": {
-                          "offset": "4356934",
+                          "offset": "4356123",
                           "size": 469,
                         },
                         "seq.js": {
-                          "offset": "4357403",
+                          "offset": "4356592",
                           "size": 484,
                         },
                         "string.js": {
-                          "offset": "4357887",
+                          "offset": "4357076",
                           "size": 457,
                         },
                       },
@@ -82433,19 +82445,19 @@ exports[`yarn two package.json 2`] = `
                     "core": {
                       "files": {
                         "bool.js": {
-                          "offset": "4358344",
+                          "offset": "4357533",
                           "size": 635,
                         },
                         "float.js": {
-                          "offset": "4358979",
+                          "offset": "4358168",
                           "size": 1510,
                         },
                         "int.js": {
-                          "offset": "4360489",
+                          "offset": "4359678",
                           "size": 1407,
                         },
                         "schema.js": {
-                          "offset": "4361896",
+                          "offset": "4361085",
                           "size": 509,
                         },
                       },
@@ -82453,55 +82465,55 @@ exports[`yarn two package.json 2`] = `
                     "json": {
                       "files": {
                         "schema.js": {
-                          "offset": "4362405",
+                          "offset": "4361594",
                           "size": 1900,
                         },
                       },
                     },
                     "tags.js": {
-                      "offset": "4364305",
+                      "offset": "4363494",
                       "size": 3239,
                     },
                     "yaml-1.1": {
                       "files": {
                         "binary.js": {
-                          "offset": "4367544",
+                          "offset": "4366733",
                           "size": 2800,
                         },
                         "bool.js": {
-                          "offset": "4370344",
+                          "offset": "4369533",
                           "size": 841,
                         },
                         "float.js": {
-                          "offset": "4371185",
+                          "offset": "4370374",
                           "size": 1626,
                         },
                         "int.js": {
-                          "offset": "4372811",
+                          "offset": "4372000",
                           "size": 2232,
                         },
                         "merge.js": {
-                          "offset": "4375043",
+                          "offset": "4374232",
                           "size": 2548,
                         },
                         "omap.js": {
-                          "offset": "4377591",
+                          "offset": "4376780",
                           "size": 2581,
                         },
                         "pairs.js": {
-                          "offset": "4380172",
+                          "offset": "4379361",
                           "size": 2854,
                         },
                         "schema.js": {
-                          "offset": "4383026",
+                          "offset": "4382215",
                           "size": 912,
                         },
                         "set.js": {
-                          "offset": "4383938",
+                          "offset": "4383127",
                           "size": 3114,
                         },
                         "timestamp.js": {
-                          "offset": "4387052",
+                          "offset": "4386241",
                           "size": 3775,
                         },
                       },
@@ -82511,59 +82523,59 @@ exports[`yarn two package.json 2`] = `
                 "stringify": {
                   "files": {
                     "foldFlowLines.js": {
-                      "offset": "4390827",
+                      "offset": "4390016",
                       "size": 4885,
                     },
                     "stringify.js": {
-                      "offset": "4395712",
+                      "offset": "4394901",
                       "size": 4504,
                     },
                     "stringifyCollection.js": {
-                      "offset": "4400216",
+                      "offset": "4399405",
                       "size": 5359,
                     },
                     "stringifyComment.js": {
-                      "offset": "4405575",
+                      "offset": "4404764",
                       "size": 801,
                     },
                     "stringifyDocument.js": {
-                      "offset": "4406376",
+                      "offset": "4405565",
                       "size": 3104,
                     },
                     "stringifyNumber.js": {
-                      "offset": "4409480",
+                      "offset": "4408669",
                       "size": 748,
                     },
                     "stringifyPair.js": {
-                      "offset": "4410228",
+                      "offset": "4409417",
                       "size": 5454,
                     },
                     "stringifyString.js": {
-                      "offset": "4415682",
+                      "offset": "4414871",
                       "size": 13345,
                     },
                   },
                 },
                 "test-events.js": {
-                  "offset": "4429027",
+                  "offset": "4428216",
                   "size": 4274,
                 },
                 "util.js": {
-                  "offset": "4433301",
+                  "offset": "4432490",
                   "size": 1008,
                 },
                 "visit.js": {
-                  "offset": "4434309",
+                  "offset": "4433498",
                   "size": 9253,
                 },
               },
             },
             "package.json": {
-              "offset": "4443562",
+              "offset": "4442751",
               "size": 1804,
             },
             "util.js": {
-              "offset": "4445366",
+              "offset": "4444555",
               "size": 80,
             },
           },
@@ -82571,7 +82583,7 @@ exports[`yarn two package.json 2`] = `
       },
     },
     "package.json": {
-      "offset": "4446443",
+      "offset": "4445632",
       "size": 353,
     },
   },

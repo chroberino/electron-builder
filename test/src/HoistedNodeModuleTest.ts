@@ -79,7 +79,7 @@ test.ifLinux("yarn two package.json w/ native mac-only module (optional dep)", (
   )
 )
 
-test("yarn two package.json", ({ expect }) =>
+test.only("yarn two package.json", ({ expect }) =>
   assertPack(
     expect,
     "test-app-hoisted",

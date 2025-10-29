@@ -544,11 +544,11 @@ exports[`yarn multi-package workspace 2`] = `
 {
   "files": {
     "index.html": {
-      "offset": "29181",
+      "offset": "28891",
       "size": 841,
     },
     "index.js": {
-      "offset": "30022",
+      "offset": "29732",
       "size": 2501,
     },
     "node_modules": {
@@ -565,15 +565,15 @@ exports[`yarn multi-package workspace 2`] = `
                   "files": {
                     "index.js": {
                       "offset": "20109",
-                      "size": 3024,
+                      "size": 2764,
                     },
                     "license.md": {
-                      "offset": "23133",
-                      "size": 1079,
+                      "offset": "22873",
+                      "size": 1077,
                     },
                     "package.json": {
-                      "offset": "24212",
-                      "size": 497,
+                      "offset": "23950",
+                      "size": 469,
                     },
                   },
                 },
@@ -608,11 +608,11 @@ exports[`yarn multi-package workspace 2`] = `
         "foo": {
           "files": {
             "index.js": {
-              "offset": "24709",
+              "offset": "24419",
               "size": 35,
             },
             "package.json": {
-              "offset": "24744",
+              "offset": "24454",
               "size": 127,
             },
           },
@@ -620,15 +620,15 @@ exports[`yarn multi-package workspace 2`] = `
         "ms": {
           "files": {
             "index.js": {
-              "offset": "24871",
+              "offset": "24581",
               "size": 2764,
             },
             "license.md": {
-              "offset": "27635",
+              "offset": "27345",
               "size": 1077,
             },
             "package.json": {
-              "offset": "28712",
+              "offset": "28422",
               "size": 469,
             },
           },
@@ -636,7 +636,7 @@ exports[`yarn multi-package workspace 2`] = `
       },
     },
     "package.json": {
-      "offset": "32523",
+      "offset": "32233",
       "size": 361,
     },
   },

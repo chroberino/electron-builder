@@ -122,7 +122,7 @@ test("yarn berry workspace", ({ expect }) =>
     }
   ))
 // yarn multi-package workspace
-test.only("yarn multi-package workspace", ({ expect }) =>
+test("yarn multi-package workspace", ({ expect }) =>
   assertPack(
     expect,
     "test-app-yarn-several-workspace",

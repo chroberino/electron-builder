@@ -249,62 +249,78 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
   private transformToHoisterTree(obj: DependencyGraph, key: string, nodes: Map<string, HoisterTree> = new Map()): HoisterTree {
     let node = nodes.get(key)
-    const { name, version: reference } = this.parseNameVersion(key)
+    const { name, version } = this.parseNameVersion(key)
+
     if (!node) {
       node = {
         name,
         identName: name,
-        reference,
+        reference: version,
         dependencies: new Set<HoisterTree>(),
-        peerNames: new Set<string>([]),
+        peerNames: new Set<string>(),
       }
       nodes.set(key, node)
 
       const deps = (obj[key] || {}).dependencies || []
       for (const dep of deps) {
-        node.dependencies.add(this.transformToHoisterTree(obj, dep, nodes))
+        const child = this.transformToHoisterTree(obj, dep, nodes)
+        node.dependencies.add(child)
       }
     }
+
     return node
   }
 
   private async _getNodeModules(dependencies: Set<HoisterResult>): Promise<NodeModuleInfo[]> {
     const result: NodeModuleInfo[] = []
 
-    if (dependencies.size === 0) {
-      return result
+    if (dependencies.size === 0) return result
+
+    for (const dep of dependencies.values()) {
+      // Iterate over all versions referenced by this HoisterResult
+      for (const version of dep.references) {
+        // Look up the resolved dependency in allDependencies
+        const depKey = [...this.allDependencies.keys()].find(key => {
+          const [nameKey, versionKey] = key.split("::")
+          return nameKey === dep.name && versionKey === version
+        })
+        const resolvedDep = depKey ? this.allDependencies.get(depKey) : undefined
+        const p = resolvedDep?.path
+
+        if (!resolvedDep || !p) {
+          log.debug({ name: dep.name, version }, "cannot find path for dependency")
+          continue
+        }
+
+        if (!(await exists(p))) {
+          log.debug({ name: dep.name, version, path: p }, "dependency path does not exist")
+          continue
+        }
+
+        const node: NodeModuleInfo = {
+          name: dep.name,
+          version,
+          dir: p,
+        }
+
+        // Recursively process child HoisterResult nodes
+        const childDeps: NodeModuleInfo[] = []
+
+        for (const child of dep.dependencies) {
+          // Wrap child in a Set so all references are iterated
+          const children = await this._getNodeModules(new Set([child]))
+          childDeps.push(...children)
+        }
+
+        if (childDeps.length > 0) {
+          node.dependencies = childDeps
+        }
+
+        result.push(node)
+      }
     }
 
-    for (const d of dependencies.values()) {
-      const reference = [...d.references][0]
-      const depKey = [...this.allDependencies.keys()].find(key => {
-        const [nameKey, versionKey] = key.split("::")
-        return nameKey === d.name && versionKey === reference
-      })
-      const dep = depKey ? this.allDependencies.get(depKey) : undefined
-      const p = dep?.path
-      if (!p) {
-        log.debug({ name: d.name, reference }, "cannot find path for dependency")
-        continue
-      }
-
-      // fix npm list issue
-      // https://github.com/npm/cli/issues/8535
-      if (!(await exists(p))) {
-        log.debug({ name: d.name, reference, p }, "dependency path does not exist")
-        continue
-      }
-
-      const node: NodeModuleInfo = {
-        name: d.name,
-        version: reference,
-        dir: p,
-      }
-      result.push(node)
-      if (d.dependencies.size > 0) {
-        node.dependencies = await this._getNodeModules(d.dependencies)
-      }
-    }
+    // Ensure deterministic order
     return result.sort((a, b) => a.name.localeCompare(b.name))
   }
 
