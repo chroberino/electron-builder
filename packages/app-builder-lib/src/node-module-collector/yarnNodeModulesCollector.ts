@@ -55,38 +55,41 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
   }
 
   protected async collectAllDependencies(tree: YarnDependency) {
-    const traverseDeps = async (deps: YarnDependency["dependencies"] | YarnDependency["optionalDependencies"] = {}, isOptional: boolean) => {
-      for (const [, dep] of Object.entries(deps)) {
-        let resolvedPath: string
+    const collect = async (
+      deps: YarnDependency["dependencies"] | YarnDependency["optionalDependencies"] = {},
+      isOptionalDependency: boolean
+    ) => {
+      for (const [, value] of Object.entries(deps)) {
+        let p: string
 
         try {
-          resolvedPath = (await this.resolveModuleDir({ dependency: dep, isOptionalDependency: isOptional }))!
-        } catch (err: any) {
-          if (isOptional) {
-            log.debug({ pkg: this.cacheKey(dep) }, "failed to resolve optional dependency, skipping")
+          p = (await this.resolveModuleDir({
+            dependency: value,
+            isOptionalDependency,
+          }))!
+        } catch (e) {
+          if (isOptionalDependency) {
+            log.debug({ pkg: this.cacheKey(value) }, "failed to resolve optional dependency, skipping")
             continue
-          } else {
-            log.error({ pkg: this.cacheKey(dep) }, "failed to resolve module directory")
-            throw err
           }
+
+          log.error({ pkg: this.cacheKey(value) }, "failed to resolve module directory")
+          throw e
         }
 
-        // Extract actual resolved version
-        let resolvedVersion = dep.version
-        const versionMatch = resolvedPath.match(/[/\\]node_modules[/\\][^@]+@([^/\\]+)[/\\]/)
+        let resolvedVersion = value.version
+        const versionMatch = p.match(/[/\\]node_modules[/\\][^@]+@([^/\\]+)[/\\]/)
         if (versionMatch) {
           resolvedVersion = versionMatch[1]
-          if (resolvedVersion !== dep.version) {
-            log.debug({ name: dep.name, declared: dep.version, resolved: resolvedVersion }, "resolved actual version from path")
+          if (resolvedVersion !== value.version) {
+            log.debug({ name: value.name, declared: value.version, resolved: resolvedVersion }, "resolved actual version from path")
           }
         }
 
         const m: YarnDependency = {
-          ...dep,
+          ...value,
           version: resolvedVersion,
-          path: resolvedPath,
-          dependencies: {},
-          optionalDependencies: {},
+          path: p,
         }
 
         const moduleKey = this.cacheKey(m)
@@ -94,17 +97,13 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
           continue
         }
 
-        log.debug({ name: m.name, version: m.version, path: m.path }, "collecting dependency")
         this.allDependencies.set(moduleKey, m)
-
-        // Recurse
-        await traverseDeps(dep.dependencies, false)
-        await traverseDeps(dep.optionalDependencies, true)
+        await this.collectAllDependencies(m)
       }
     }
 
-    await traverseDeps(tree.dependencies, false)
-    await traverseDeps(tree.optionalDependencies, true)
+    await collect(tree.dependencies, false)
+    await collect(tree.optionalDependencies, true)
   }
 
   protected async extractProductionDependencyGraph(tree: YarnDependency, dependencyId: string): Promise<void> {
@@ -112,35 +111,39 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       return
     }
 
-    const productionDeps = await Promise.all(
-      Object.entries(tree.dependencies || {}).map(async ([, dependency]) => {
-        const resolvedPath = await this.resolveModuleDir({ dependency })
-        const dep = { ...dependency, path: resolvedPath! }
-        const childDependencyId = this.packageVersionString(dep)
+    const productionDeps = Object.entries(tree.dependencies || {}).map(async ([, dependency]) => {
+      const childDependencyId = this.packageVersionString(dependency)
+      const resolvedPath = (await this.resolveModuleDir({ dependency }))!
 
-        log.debug({ parent: dependencyId, child: childDependencyId, path: dep.path }, "processing production dependency")
-        await this.extractProductionDependencyGraph(dep, childDependencyId)
+      const dep = {
+        ...dependency,
+        path: resolvedPath,
+      }
 
-        return childDependencyId
-      })
-    )
+      await this.extractProductionDependencyGraph(dep, childDependencyId)
+      return childDependencyId
+    })
 
-    this.productionGraph[dependencyId] = { dependencies: productionDeps }
+    this.productionGraph[dependencyId] = { dependencies: await Promise.all(productionDeps) }
   }
 
   protected getDependencyType(pkgName: string, parentPkgJson: any): "prod" | "dev" | "optional" {
     if (parentPkgJson.optionalDependencies?.[pkgName]) {
       return "optional"
-    } else if (parentPkgJson.devDependencies?.[pkgName]) {
+    }
+
+    if (parentPkgJson.devDependencies?.[pkgName]) {
       return "dev"
-    } else if (parentPkgJson.dependencies?.[pkgName]) {
-      return "prod"
-    } else {
+    }
+
+    if (parentPkgJson.dependencies?.[pkgName]) {
       return "prod"
     }
+
+    return "prod"
   }
 
-  protected async parseDependenciesTree(jsonBlob: string): Promise<YarnDependency> {
+  protected parseDependenciesTree(jsonBlob: string): Promise<YarnDependency> {
     const lines = jsonBlob
       .split("\n")
       .map(l => l.trim())
@@ -154,64 +157,94 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       })
       .filter(Boolean) as YarnListJsonLine[]
 
-    const parsedTree = lines
+    const parsedTree: YarnListTree[] | undefined = lines
       .filter(l => l.type === "tree")
-      .map(l => l.data.trees)
+      .map(l => (l.data as any).trees)
       .shift()
 
     if (!parsedTree) {
       throw new Error(`Failed to extract Yarn tree: no "type":"tree" line found`)
     }
 
-    log.debug({ root: this.rootDir, nodes: parsedTree.length }, "normalizing yarn dependency tree")
-    const normalizedTree = await this.normalizeTree(parsedTree)
-    return { name: ".", version: "unknown", path: this.rootDir, dependencies: normalizedTree }
+    const normalizedTree = this.normalizeTree(parsedTree)
+
+    const dependencies: Record<string, YarnDependency> = {}
+    for (const [name, dep] of Object.entries(normalizedTree)) {
+      dependencies[name] = dep
+    }
+
+    return Promise.resolve({
+      name: ".",
+      version: "unknown",
+      path: this.rootDir,
+      dependencies,
+    })
   }
 
-  private async normalizeTree(tree: YarnListTree[], seen = new Set<string>()): Promise<Record<string, YarnDependency>> {
+  private normalizeTree(tree: YarnListTree[], seen = new Set<string>()): Record<string, YarnDependency> {
     const normalized: Record<string, YarnDependency> = {}
 
     for (const node of tree) {
       const match = node.name.match(/^(.*)@([^@]+)$/)
       if (!match) {
-        log.debug({ name: node.name }, "invalid node name format, skipping")
+        log.debug({ name: node.name }, "invalid node name format")
         continue
       }
 
       const [, pkgName, version] = match
       const id = `${pkgName}@${version}`
 
-      if (seen.has(id)) {
-        log.debug({ name: pkgName, version }, "already normalized, skipping")
+      const isShadow = node.shadow && node.color === "dim"
+      if (isShadow) {
+        log.debug({ pkgName, version }, "skipping shadow node")
         continue
       }
 
-      if (node.shadow && node.color === "dim") {
-        log.debug({ name: pkgName, version }, "skipping shadow node")
+      if (seen.has(id)) {
         continue
       }
 
       seen.add(id)
 
-      const dep: YarnDependency = {
+      const depKey = [...this.allDependencies.keys()].find(key => {
+        const [nameKey, versionKey] = key.split("::")
+        return nameKey === pkgName && versionKey === version
+      })
+
+      const dep = depKey ? this.allDependencies.get(depKey) : undefined
+
+      const normalizedDep: YarnDependency = {
         name: pkgName,
         version,
-        path: path.join(this.rootDir, "node_modules", pkgName),
+        path: dep?.path ?? path.join(this.rootDir, "node_modules", pkgName),
         dependencies: {},
         optionalDependencies: {},
       }
 
-      log.debug({ name: pkgName, version }, "normalizing dependency")
-      if (node.children?.length) {
+      log.debug({ name: pkgName, version }, "+ normalize")
+
+      if (node.children && node.children.length > 0) {
         for (const child of node.children) {
-          const childDeps = await this.normalizeTree([child], seen)
-          for (const [childName, childDep] of Object.entries(childDeps)) {
-            dep.dependencies![childName] = childDep
+          const childMatch = child.name.match(/^(.*)@([^@]+)$/)
+          if (!childMatch) {
+            continue
+          }
+
+          const [, childName, childVersion] = childMatch
+          if (child.shadow && child.color === "dim") {
+            continue
+          }
+
+          log.debug({ parent: pkgName, childName, childVersion }, "  + normalize child")
+          const childDeps = this.normalizeTree([child], seen)
+
+          for (const [childDepName, childDep] of Object.entries(childDeps)) {
+            normalizedDep.dependencies![childDepName] = childDep
           }
         }
       }
 
-      normalized[pkgName] = dep
+      normalized[pkgName] = normalizedDep
     }
 
     return normalized
