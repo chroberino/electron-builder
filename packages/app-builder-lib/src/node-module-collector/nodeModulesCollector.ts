@@ -164,12 +164,13 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         try {
           const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", filePath))
           return resolved
-        } catch {
+        } catch (e: any) {
           if (isOptionalDependency) {
             log.debug({ pkg, virtualPath }, "optional file dependency not found")
             return null
           }
-          throw new Error(`Cannot resolve file dependency ${virtualPath}`)
+          log.error({ pkg, virtualPath }, `cannot resolve file dependency`)
+          throw e
         }
       }
 
