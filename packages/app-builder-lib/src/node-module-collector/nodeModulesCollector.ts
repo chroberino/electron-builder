@@ -45,8 +45,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     const tree: ProdDepType = await this.getDependenciesTree(this.installOptions.manager)
 
     if (cancellationToken.cancelled) {
-      log.debug({ packageName }, "getNodeModules cancelled after fetching dependency tree")
-      return []
+      throw new Error("getNodeModules cancelled after fetching dependency tree")
     }
 
     await this.collectAllDependencies(tree)
@@ -55,14 +54,13 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     await this.extractProductionDependencyGraph(realTree, packageName)
 
     if (cancellationToken.cancelled) {
-      log.debug({ packageName }, "getNodeModules cancelled after building production graph")
-      return []
+      throw new Error("getNodeModules cancelled after building production graph")
     }
 
     const hoisterResult: HoisterResult = hoist(this.transformToHoisterTree(this.productionGraph, packageName), { check: true })
 
     const nodeModules: NodeModuleInfo[] = await this._getNodeModules(hoisterResult.dependencies)
-    log.debug({ packageName, count: nodeModules.length }, "node modules collection complete")
+    log.debug({ packageName, depCount: nodeModules.length }, "node modules collection complete")
 
     return nodeModules
   }
@@ -162,7 +160,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         try {
-          const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", filePath))
+          const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", path.normalize(filePath)))
           return resolved
         } catch (e: any) {
           if (isOptionalDependency) {
