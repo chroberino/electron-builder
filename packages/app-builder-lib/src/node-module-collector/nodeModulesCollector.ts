@@ -91,6 +91,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         await this.streamCollectorCommandToJsonFile(command, args, this.rootDir, tempOutputFile)
 
         const shellOutput = await fs.readFile(tempOutputFile, { encoding: "utf8" })
+        log.debug({ shellOutput }, "PM list output")
         return await this.parseDependenciesTree(shellOutput)
       },
       {
@@ -127,76 +128,76 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     const { dependency, virtualPath, isOptionalDependency = false } = options
     const base = dependency.path
     const pkg = dependency.name
-    const cacheKey = `${this.cacheKey(dependency)}::${base}::${virtualPath ?? ""}`
+    const cacheKey = `${this.cacheKey(dependency)}::${virtualPath ?? ""}`
 
+    // Check cache
     const cached = this.memoResolvedModules.get(cacheKey)
-    if (cached) {
+    if (cached !== undefined) {
       const result = await cached
-      if (result) {
+      if (result || isOptionalDependency) {
         return result
       }
-
-      if (!isOptionalDependency) {
-        throw new Error(`Module not found: ${pkg}`)
-      }
+      throw new Error(`Module not found in memoized modules: ${pkg}`)
     }
 
+    // Resolve and memoize
     const resolver = (async (): Promise<string | null> => {
+      // Try standard Node resolution
       try {
         const resolvedEntry = require.resolve(pkg, { paths: [base, this.rootDir] })
-
         let dir = path.dirname(resolvedEntry)
+
         while (dir !== path.dirname(dir)) {
           if (await exists(path.join(dir, "package.json"))) {
             log.debug({ pkg, dir }, "resolved module via standard Node resolution")
             return dir
           }
-
           dir = path.dirname(dir)
         }
       } catch (err: any) {
         log.debug({ pkg, base, err: err.message }, "standard require.resolve failed")
       }
 
+      // Try file: protocol for virtualPath
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         try {
           const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", filePath))
-
           return resolved
         } catch {
-          if (!isOptionalDependency) {
-            throw new Error(`Cannot resolve file dependency ${virtualPath}`)
+          if (isOptionalDependency) {
+            log.debug({ pkg, virtualPath }, "optional file dependency not found")
+            return null
           }
-
-          log.debug({ pkg, virtualPath }, "optional file dependency not found")
-          return null
+          throw new Error(`Cannot resolve file dependency ${virtualPath}`)
         }
       }
 
-      const candidateDirs: string[] = []
+      // Try node_modules hierarchy
       let current = base
       const visited = new Set<string>()
 
       while (current && !visited.has(current)) {
         visited.add(current)
-        candidateDirs.push(path.join(current, "node_modules", pkg))
-        const next = path.dirname(current)
-        if (next === current) {
-          break
-        }
-        current = next
-      }
-
-      candidateDirs.push(path.join(this.rootDir, "node_modules", pkg))
-
-      for (const dir of candidateDirs) {
+        const dir = path.join(current, "node_modules", pkg)
         if (await exists(path.join(dir, "package.json"))) {
           log.debug({ pkg, dir }, "resolved module in node_modules hierarchy")
           return dir
         }
+
+        const next = path.dirname(current)
+        if (next === current) break
+        current = next
       }
 
+      // Try root node_modules
+      const rootDir = path.join(this.rootDir, "node_modules", pkg)
+      if (await exists(path.join(rootDir, "package.json"))) {
+        log.debug({ pkg, dir: rootDir }, "resolved module in root node_modules")
+        return rootDir
+      }
+
+      // Try yarn cache
       const yarnCache = path.join(this.rootDir, ".yarn", "cache")
       if (await exists(yarnCache)) {
         const entries = await fs.readdir(yarnCache)
@@ -208,6 +209,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         }
       }
 
+      // Not found
       if (isOptionalDependency) {
         log.debug({ pkg }, "optional dependency not found, returning null")
         return null
@@ -217,12 +219,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     })()
 
     this.memoResolvedModules.set(cacheKey, resolver)
-    const result = await resolver
-    if (result) {
-      return result
-    }
-
-    throw new Error(`Module not found: ${pkg}`)
+    return await resolver
   }
 
   protected cacheKey(pkg: ProdDepType): string {

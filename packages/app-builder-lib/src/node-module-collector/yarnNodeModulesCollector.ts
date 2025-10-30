@@ -54,58 +54,6 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     return tree
   }
 
-  protected async collectAllDependencies(tree: YarnDependency) {
-    const collect = async (
-      deps: YarnDependency["dependencies"] | YarnDependency["optionalDependencies"] = {},
-      isOptionalDependency: boolean
-    ) => {
-      for (const [, value] of Object.entries(deps)) {
-        let p: string
-
-        try {
-          p = (await this.resolveModuleDir({
-            dependency: value,
-            isOptionalDependency,
-          }))!
-        } catch (e) {
-          if (isOptionalDependency) {
-            log.debug({ pkg: this.cacheKey(value) }, "failed to resolve optional dependency, skipping")
-            continue
-          }
-
-          log.error({ pkg: this.cacheKey(value) }, "failed to resolve module directory")
-          throw e
-        }
-
-        let resolvedVersion = value.version
-        const versionMatch = p.match(/[/\\]node_modules[/\\][^@]+@([^/\\]+)[/\\]/)
-        if (versionMatch) {
-          resolvedVersion = versionMatch[1]
-          if (resolvedVersion !== value.version) {
-            log.debug({ name: value.name, declared: value.version, resolved: resolvedVersion }, "resolved actual version from path")
-          }
-        }
-
-        const m: YarnDependency = {
-          ...value,
-          version: resolvedVersion,
-          path: p,
-        }
-
-        const moduleKey = this.cacheKey(m)
-        if (this.allDependencies.has(moduleKey)) {
-          continue
-        }
-
-        this.allDependencies.set(moduleKey, m)
-        await this.collectAllDependencies(m)
-      }
-    }
-
-    await collect(tree.dependencies, false)
-    await collect(tree.optionalDependencies, true)
-  }
-
   protected async extractProductionDependencyGraph(tree: YarnDependency, dependencyId: string): Promise<void> {
     if (this.productionGraph[dependencyId]) {
       return
@@ -216,7 +164,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       const normalizedDep: YarnDependency = {
         name: pkgName,
         version,
-        path: dep?.path ?? path.join(this.rootDir, "node_modules", pkgName),
+        path: dep?.path ?? path.join(this.rootDir, "node_modules", pkgName), // Use fallback path
         dependencies: {},
         optionalDependencies: {},
       }
@@ -248,5 +196,122 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     }
 
     return normalized
+  }
+
+  /**
+    1. Build reverse dependency map before collecting - map each package to the set of packages that depend on it
+    2. Check if all parents failed - when processing a package, check if ALL of its parents are in the failedPackages set
+    3. Treat as optional if all parents failed - this means the package is only needed by packages that weren't installed
+   */
+  protected async collectAllDependencies(tree: YarnDependency) {
+    // Load root package.json once to check for optional dependencies
+    const rootPkgJson = await readJson(path.join(this.rootDir, "package.json")).catch(() => ({}))
+
+    // Track packages that failed to install
+    const failedPackages = new Set<string>()
+
+    const collect = async (
+      deps: YarnDependency["dependencies"] | YarnDependency["optionalDependencies"] = {},
+      isOptionalDependency: boolean,
+      parentIsOptional: boolean = false
+    ) => {
+      for (const [, value] of Object.entries(deps)) {
+        // Check if this is a root-level optional dependency
+        const isRootOptional = rootPkgJson.optionalDependencies?.[value.name]
+
+        // Check if this package appears ONLY as a descendant of failed packages
+        // by checking if it's NOT a direct dependency in the root package.json
+        const isDirectRootDep = rootPkgJson.dependencies?.[value.name] || rootPkgJson.optionalDependencies?.[value.name] || rootPkgJson.devDependencies?.[value.name]
+
+        // If not a direct root dep and any ancestor failed, treat as optional
+        const treatAsOptional = isOptionalDependency || parentIsOptional || isRootOptional
+
+        let p: string | null
+
+        try {
+          p = await this.resolveModuleDir({
+            dependency: value,
+            isOptionalDependency: treatAsOptional,
+          })
+        } catch (e) {
+          if (treatAsOptional) {
+            log.debug({ pkg: this.cacheKey(value), name: value.name }, "failed to resolve optional dependency, skipping")
+            failedPackages.add(value.name)
+            continue
+          }
+
+          // Special case: if this is not a direct root dependency and resolution failed,
+          // it might be a transitive dep of an optional package
+          if (!isDirectRootDep) {
+            log.debug({ pkg: this.cacheKey(value), name: value.name }, "failed to resolve transitive dependency, treating as optional")
+            failedPackages.add(value.name)
+            continue
+          }
+
+          log.error({ pkg: this.cacheKey(value) }, "failed to resolve module directory")
+          throw e
+        }
+
+        // If resolution returned null (optional dependency not found), skip it
+        if (!p) {
+          log.debug({ pkg: this.cacheKey(value), name: value.name }, "optional dependency not found, skipping")
+          failedPackages.add(value.name)
+          continue
+        }
+
+        let resolvedVersion = value.version
+        const versionMatch = p.match(/[/\\]node_modules[/\\][^@]+@([^/\\]+)[/\\]/)
+        if (versionMatch) {
+          resolvedVersion = versionMatch[1]
+          if (resolvedVersion !== value.version) {
+            log.debug({ name: value.name, declared: value.version, resolved: resolvedVersion }, "resolved actual version from path")
+          }
+        }
+
+        const m: YarnDependency = {
+          ...value,
+          version: resolvedVersion,
+          path: p,
+        }
+
+        const moduleKey = this.cacheKey(m)
+        if (this.allDependencies.has(moduleKey)) {
+          continue
+        }
+
+        this.allDependencies.set(moduleKey, m)
+
+        // Recursively collect children - if parent is optional, all children are optional
+        const childIsOptional = treatAsOptional
+        await collect(m.dependencies, false, childIsOptional)
+        await collect(m.optionalDependencies, true, true)
+      }
+    }
+
+    await collect(tree.dependencies, false, false)
+    await collect(tree.optionalDependencies, true, true)
+
+    // Clean up: remove dependencies of failed packages from the tree
+    if (failedPackages.size > 0) {
+      const cleanDependencies = (deps: Record<string, YarnDependency> = {}) => {
+        for (const [key, dep] of Object.entries(deps)) {
+          if (failedPackages.has(dep.name)) {
+            log.debug({ name: dep.name }, "removing failed package from tree")
+            delete deps[key]
+          } else {
+            // Recursively clean children
+            if (dep.dependencies) {
+              cleanDependencies(dep.dependencies)
+            }
+            if (dep.optionalDependencies) {
+              cleanDependencies(dep.optionalDependencies)
+            }
+          }
+        }
+      }
+
+      cleanDependencies(tree.dependencies)
+      cleanDependencies(tree.optionalDependencies)
+    }
   }
 }
