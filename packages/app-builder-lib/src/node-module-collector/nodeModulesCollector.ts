@@ -140,7 +140,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
     // Resolve and memoize
     const resolver = (async (): Promise<string | null> => {
-      // Try standard Node resolution
+      // 1. Try standard Node resolution
       try {
         const resolvedEntry = require.resolve(pkg, { paths: [base, this.rootDir] })
         let dir = path.dirname(resolvedEntry)
@@ -156,23 +156,42 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         log.debug({ pkg, base, err: err.message }, "standard require.resolve failed")
       }
 
-      // Try file: protocol for virtualPath
+      // 2. Handle file: protocol or pnpm-style virtual paths
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
+        const normalized = path.normalize(filePath)
+
+        // Try resolving relative to root node_modules (npm-safe)
         try {
-          const resolved = path.isAbsolute(filePath) ? await fs.realpath(filePath) : await fs.realpath(path.resolve(this.rootDir, "node_modules", path.normalize(filePath)))
-          return resolved
-        } catch (e: any) {
-          if (isOptionalDependency) {
-            log.debug({ pkg, virtualPath }, "optional file dependency not found")
-            return null
+          const candidate = path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, "node_modules", normalized)
+
+          const real = await fs.realpath(candidate)
+          if (await exists(path.join(real, "package.json"))) {
+            log.debug({ pkg, real }, "resolved file: dependency via normalized path")
+            return real
           }
-          log.error({ pkg, virtualPath }, `cannot resolve file dependency`)
-          throw e
+        } catch (e: any) {
+          log.debug({ pkg, virtualPath, err: e.message }, "file: resolution attempt failed")
         }
+
+        // Fallback: detect pnpm-style .pnpm virtual store paths
+        const pnpmStorePath = path.resolve(this.rootDir, "node_modules", ".pnpm", normalized)
+        if (await exists(path.join(pnpmStorePath, "package.json"))) {
+          log.debug({ pkg, pnpmStorePath }, "resolved file: dependency via .pnpm virtual store")
+          return pnpmStorePath
+        }
+
+        // Not found
+        if (isOptionalDependency) {
+          log.debug({ pkg, virtualPath }, "optional file dependency not found")
+          return null
+        }
+
+        log.error({ pkg, virtualPath }, "cannot resolve file dependency")
+        throw new Error(`Cannot resolve file dependency: ${pkg}`)
       }
 
-      // Try node_modules hierarchy
+      // 3. Traverse node_modules hierarchy manually
       let current = base
       const visited = new Set<string>()
 
@@ -185,18 +204,20 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         }
 
         const next = path.dirname(current)
-        if (next === current) break
+        if (next === current) {
+          break
+        }
         current = next
       }
 
-      // Try root node_modules
+      // 4. Check root node_modules
       const rootDir = path.join(this.rootDir, "node_modules", pkg)
       if (await exists(path.join(rootDir, "package.json"))) {
         log.debug({ pkg, dir: rootDir }, "resolved module in root node_modules")
         return rootDir
       }
 
-      // Try yarn cache
+      // 5. Check Yarn cache (for completeness)
       const yarnCache = path.join(this.rootDir, ".yarn", "cache")
       if (await exists(yarnCache)) {
         const entries = await fs.readdir(yarnCache)
@@ -208,7 +229,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         }
       }
 
-      // Not found
+      // 6. Not found
       if (isOptionalDependency) {
         log.debug({ pkg }, "optional dependency not found, returning null")
         return null
