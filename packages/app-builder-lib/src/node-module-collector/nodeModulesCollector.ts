@@ -161,9 +161,9 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         const normalized = path.normalize(filePath)
 
-        // Try resolving relative to root node_modules (npm-safe)
+        // Try resolving relative to root (npm-safe)
         try {
-          const candidate = path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, "node_modules", normalized)
+          const candidate = path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, normalized)
 
           const real = await fs.realpath(candidate)
           if (await exists(path.join(real, "package.json"))) {
