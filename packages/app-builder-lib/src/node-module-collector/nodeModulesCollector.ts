@@ -156,22 +156,21 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         log.debug({ pkg, base, err: err.message }, "standard require.resolve failed")
       }
 
-      // 2. Handle file: protocol or pnpm-style virtual paths
+      // 2. Handle file: and file:// protocol or pnpm-style virtual paths
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         const normalized = path.normalize(filePath)
 
-        // Try resolving relative to root (npm-safe)
+        // Try resolving relative to root node_modules (npm-safe)
+        const candidate = path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, "node_modules", normalized)
         try {
-          const candidate = path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, normalized)
-
           const real = await fs.realpath(candidate)
           if (await exists(path.join(real, "package.json"))) {
             log.debug({ pkg, real }, "resolved file: dependency via normalized path")
             return real
           }
         } catch (e: any) {
-          log.debug({ pkg, virtualPath, err: e.message }, "file: resolution attempt failed")
+          log.debug({ pkg, virtualPath, candidate, err: e.message }, "file: resolution attempt failed")
         }
 
         // Fallback: detect pnpm-style .pnpm virtual store paths
@@ -183,12 +182,12 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
         // Not found
         if (isOptionalDependency) {
-          log.debug({ pkg, virtualPath }, "optional file dependency not found")
+          log.debug({ pkg, virtualPath, searchPaths: [candidate, pnpmStorePath] }, "optional file dependency not found")
           return null
         }
 
-        log.error({ pkg, virtualPath }, "cannot resolve file dependency")
-        throw new Error(`Cannot resolve file dependency: ${pkg}`)
+        log.error({ pkg, virtualPath, searchPaths: [candidate, pnpmStorePath] }, "cannot resolve file dependency")
+        throw new Error(`Cannot resolve \`file:\` dependency: ${pkg}`)
       }
 
       // 3. Traverse node_modules hierarchy manually
