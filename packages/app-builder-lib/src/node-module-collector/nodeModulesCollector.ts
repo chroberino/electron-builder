@@ -161,32 +161,62 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         const normalized = path.normalize(filePath)
 
-        // Try resolving relative to root node_modules (npm-safe)
-        const candidate = path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, "node_modules", normalized)
-        try {
-          const real = await fs.realpath(candidate)
-          if (await exists(path.join(real, "package.json"))) {
-            log.debug({ pkg, real }, "resolved file: dependency via normalized path")
-            return real
+        const searchPaths = {
+          projectRoot: {
+            searchPath: path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, normalized),
+            errorMessage: "dependency via root project path",
+          },
+          npmSafe: {
+            searchPath: path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, "node_modules", normalized),
+            errorMessage: "dependency via npm-safe path",
+          },
+          pnpmStore: {
+            searchPath: path.resolve(this.rootDir, "node_modules", ".pnpm", normalized),
+            errorMessage: "dependency via .pnpm store",
+          },
+        } as const
+
+        for (const [, { searchPath, errorMessage }] of Object.entries(searchPaths)) {
+          log.debug({ pkg, virtualPath, candidate: searchPath }, `trying ${errorMessage}`)
+          try {
+            const real = await fs.realpath(searchPath)
+            if (await exists(path.join(real, "package.json"))) {
+              log.debug({ pkg, real }, `resolved file: ${errorMessage}`)
+              return real
+            }
+          } catch (e: any) {
+            log.debug({ pkg, virtualPath, candidate: searchPath, err: e.message }, `file: resolution attempt failed for ${errorMessage}`)
           }
-        } catch (e: any) {
-          log.debug({ pkg, virtualPath, candidate, err: e.message }, "file: resolution attempt failed")
         }
 
-        // Fallback: detect pnpm-style .pnpm virtual store paths
-        const pnpmStorePath = path.resolve(this.rootDir, "node_modules", ".pnpm", normalized)
-        if (await exists(path.join(pnpmStorePath, "package.json"))) {
-          log.debug({ pkg, pnpmStorePath }, "resolved file: dependency via .pnpm virtual store")
-          return pnpmStorePath
-        }
+        // // Try resolving relative to root node_modules (npm-safe)
+        // const candidate = path.isAbsolute(normalized) ? normalized : path.resolve(this.rootDir, "node_modules", normalized)
+        // try {
+        //   const real = await fs.realpath(candidate)
+        //   if (await exists(path.join(real, "package.json"))) {
+        //     log.debug({ pkg, real }, "resolved file: dependency via normalized path")
+        //     return real
+        //   }
+        // } catch (e: any) {
+        //   log.debug({ pkg, virtualPath, candidate, err: e.message }, "file: resolution attempt failed")
+        // }
+
+        // // Fallback: detect pnpm-style .pnpm virtual store paths
+        // const pnpmStorePath = path.resolve(this.rootDir, "node_modules", ".pnpm", normalized)
+        // if (await exists(path.join(pnpmStorePath, "package.json"))) {
+        //   log.debug({ pkg, pnpmStorePath }, "resolved file: dependency via .pnpm virtual store")
+        //   return pnpmStorePath
+        // }
 
         // Not found
+        const attemptedPaths = Object.values(searchPaths).map(sp => sp.searchPath)
+        const candidate = attemptedPaths.join(" or ")
         if (isOptionalDependency) {
-          log.debug({ pkg, virtualPath, searchPaths: [candidate, pnpmStorePath] }, "optional file dependency not found")
+          log.debug({ pkg, virtualPath, searchPaths: candidate }, "optional file dependency not found")
           return null
         }
 
-        log.error({ pkg, virtualPath, searchPaths: [candidate, pnpmStorePath] }, "cannot resolve file dependency")
+        log.error({ pkg, virtualPath, searchPaths: candidate }, "cannot resolve file dependency")
         throw new Error(`Cannot resolve \`file:\` dependency: ${pkg}`)
       }
 
