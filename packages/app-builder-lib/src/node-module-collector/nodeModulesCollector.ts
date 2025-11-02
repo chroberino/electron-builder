@@ -157,36 +157,41 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       }
 
       // 2. Handle file: and file:// protocol or pnpm-style virtual paths
+      // Try file: protocol for virtualPath
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
-        try {
-          let resolvedPath: string
+        const normalizedPath = filePath.replace(/\//g, path.sep)
 
-          if (path.isAbsolute(filePath)) {
-            // Absolute path
-            resolvedPath = await fs.realpath(filePath)
-          } else {
-            // Relative path - resolve relative to the dependency's location (base), not rootDir
-            const normalizedPath = filePath.replace(/\//g, path.sep)
-            const fullPath = path.resolve(base, normalizedPath)
-            resolvedPath = await fs.realpath(fullPath)
+        // Build candidate paths
+        const candidatePaths = [
+          path.isAbsolute(filePath) ? filePath : path.resolve(base, normalizedPath),
+          path.resolve(this.rootDir, "node_modules", normalizedPath),
+          path.resolve(this.rootDir, normalizedPath),
+        ]
+
+        // Try each candidate path
+        for (const candidatePath of candidatePaths) {
+          try {
+            const resolvedPath = await fs.realpath(candidatePath)
+            // Verify it has a package.json
+            if (await exists(path.join(resolvedPath, "package.json"))) {
+              log.debug({ pkg, resolvedPath }, "resolved file dependency")
+              return resolvedPath
+            }
+          } catch {
+            // Try next candidate
+            continue
           }
-
-          log.debug({ pkg, resolvedPath }, "resolved file dependency")
-          return resolvedPath
-        } catch (err: any) {
-          if (isOptionalDependency) {
-            log.debug({ pkg, virtualPath, err: err.message }, "optional file dependency not found")
-            return null
-          }
-
-          // Try alternative paths before failing
-          const normalizedPath = filePath.replace(/\//g, path.sep)
-          const searchPaths = [path.resolve(base, normalizedPath), path.resolve(this.rootDir, "node_modules", normalizedPath), path.resolve(this.rootDir, normalizedPath)]
-
-          log.error({ pkg, virtualPath, searchPaths }, "cannot resolve file dependency")
-          throw new Error(`Cannot resolve file dependency ${virtualPath}`)
         }
+
+        // None of the candidates worked
+        if (isOptionalDependency) {
+          log.debug({ pkg, virtualPath, candidatePaths }, "optional file dependency not found")
+          return null
+        }
+
+        log.error({ pkg, virtualPath, searchPaths: candidatePaths }, "cannot resolve file dependency")
+        throw new Error(`Cannot resolve file dependency ${virtualPath}`)
       }
 
       // 3. Traverse node_modules hierarchy manually
