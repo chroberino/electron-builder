@@ -158,16 +158,37 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
       // 2. Handle file: and file:// protocol or pnpm-style virtual paths
       // Try file: protocol for virtualPath
+      // Try file: protocol for virtualPath
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         const normalizedPath = filePath.replace(/\//g, path.sep)
 
         // Build candidate paths
-        const candidatePaths = [
-          path.isAbsolute(filePath) ? filePath : path.resolve(base, normalizedPath),
-          path.resolve(this.rootDir, "node_modules", normalizedPath),
-          path.resolve(this.rootDir, normalizedPath),
-        ]
+        const candidatePaths: string[] = []
+
+        // Relative to dependency's location
+        if (path.isAbsolute(filePath)) {
+          candidatePaths.push(filePath)
+        } else {
+          candidatePaths.push(path.resolve(base, normalizedPath))
+        }
+
+        // Relative to root node_modules
+        candidatePaths.push(path.resolve(this.rootDir, "node_modules", normalizedPath))
+
+        // Relative to root
+        candidatePaths.push(path.resolve(this.rootDir, normalizedPath))
+
+        // If the path contains .pnpm, also try the non-pnpm version
+        // Extract package name from pnpm path: .pnpm/@types+fs-extra@9.0.13/node_modules/@types/fs-extra -> @types/fs-extra
+        const pnpmMatch = normalizedPath.match(/\.pnpm[/\\][^/\\]+[/\\]node_modules[/\\](.+)$/)
+        if (pnpmMatch) {
+          const pkgName = pnpmMatch[1].replace(/\\/g, "/") // normalize separators for package name
+          candidatePaths.push(path.resolve(this.rootDir, "node_modules", pkgName))
+          log.error({ normalizedPath, extractedPkgName: pkgName }, "extracted package name from pnpm path")
+        }
+
+        log.error({ pkg, virtualPath, candidatePaths }, "trying to resolve file dependency")
 
         // Try each candidate path
         for (const candidatePath of candidatePaths) {
@@ -175,7 +196,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
             const resolvedPath = await fs.realpath(candidatePath)
             // Verify it has a package.json
             if (await exists(path.join(resolvedPath, "package.json"))) {
-              log.info({ pkg, resolvedPath }, "resolved file dependency")
+              log.error({ pkg, resolvedPath }, "resolved file dependency")
               return resolvedPath
             }
           } catch {
@@ -186,14 +207,13 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
         // None of the candidates worked
         if (isOptionalDependency) {
-          log.info({ pkg, virtualPath, candidatePaths }, "optional file dependency not found")
+          log.error({ pkg, virtualPath, candidatePaths }, "optional file dependency not found")
           return null
         }
 
         log.error({ pkg, virtualPath, searchPaths: candidatePaths }, "cannot resolve file dependency")
         throw new Error(`Cannot resolve file dependency ${virtualPath}`)
       }
-
       // 3. Traverse node_modules hierarchy manually
       let current = base
       const visited = new Set<string>()
