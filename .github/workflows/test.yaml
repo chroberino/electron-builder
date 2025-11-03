@@ -22,7 +22,6 @@ permissions:
 
 env:
   TEST_IMAGE_NODE_MAJOR_VERSION: 22
-  DEBUG: electron-builder
 
 jobs:
   check-if-docker-build:

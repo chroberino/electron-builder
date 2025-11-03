@@ -26,11 +26,11 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       const lines = Object.fromEntries(config.split("\n").map(line => line.split("=").map(s => s.trim())))
 
       if (lines["node-linker"] === "hoisted") {
-        log.debug({ manager: this.installOptions.manager }, "node_modules are hoisted")
+        log.info({ manager: this.installOptions.manager }, "node_modules are hoisted")
         return true
       }
     } catch (error: any) {
-      log.debug({ error: error.message }, "error checking if node modules are hoisted, falling back to non-hoisted")
+      log.info({ error: error.message }, "error checking if node modules are hoisted, falling back to non-hoisted")
     }
 
     return false
@@ -60,7 +60,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     const hoisterResult: HoisterResult = hoist(this.transformToHoisterTree(this.productionGraph, packageName), { check: true })
 
     const nodeModules: NodeModuleInfo[] = await this._getNodeModules(hoisterResult.dependencies)
-    log.debug({ packageName, depCount: nodeModules.length }, "node modules collection complete")
+    log.info({ packageName, depCount: nodeModules.length }, "node modules collection complete")
 
     return nodeModules
   }
@@ -89,7 +89,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         await this.streamCollectorCommandToJsonFile(command, args, this.rootDir, tempOutputFile)
 
         const shellOutput = await fs.readFile(tempOutputFile, { encoding: "utf8" })
-        log.debug({ shellOutput }, "PM list output")
+        log.info({ shellOutput }, "PM list output")
         return await this.parseDependenciesTree(shellOutput)
       },
       {
@@ -100,18 +100,18 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
           const logFields = { error: error.message, tempOutputFile, cwd: this.rootDir }
 
           if (!(await exists(tempOutputFile))) {
-            log.debug(logFields, "dependency tree output file missing, retrying")
+            log.info(logFields, "dependency tree output file missing, retrying")
             return true
           }
 
           const fileContent = await fs.readFile(tempOutputFile, { encoding: "utf8" })
           if (fileContent.trim().length === 0) {
-            log.debug(logFields, "dependency tree output file empty, retrying")
+            log.info(logFields, "dependency tree output file empty, retrying")
             return true
           }
 
           if (error.message?.includes("Unexpected end of JSON input")) {
-            log.debug({ ...logFields, fileContent }, "JSON parse error in dependency tree, retrying")
+            log.info({ ...logFields, fileContent }, "JSON parse error in dependency tree, retrying")
             return true
           }
 
@@ -147,13 +147,13 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
         while (dir !== path.dirname(dir)) {
           if (await exists(path.join(dir, "package.json"))) {
-            log.debug({ pkg, dir }, "resolved module via standard Node resolution")
+            log.info({ pkg, dir }, "resolved module via standard Node resolution")
             return dir
           }
           dir = path.dirname(dir)
         }
       } catch (err: any) {
-        log.debug({ pkg, base, err: err.message }, "standard require.resolve failed")
+        log.info({ pkg, base, err: err.message }, "standard require.resolve failed")
       }
 
       // 2. Handle file: and file:// protocol or pnpm-style virtual paths
@@ -175,7 +175,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
             const resolvedPath = await fs.realpath(candidatePath)
             // Verify it has a package.json
             if (await exists(path.join(resolvedPath, "package.json"))) {
-              log.debug({ pkg, resolvedPath }, "resolved file dependency")
+              log.info({ pkg, resolvedPath }, "resolved file dependency")
               return resolvedPath
             }
           } catch {
@@ -186,7 +186,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
         // None of the candidates worked
         if (isOptionalDependency) {
-          log.debug({ pkg, virtualPath, candidatePaths }, "optional file dependency not found")
+          log.info({ pkg, virtualPath, candidatePaths }, "optional file dependency not found")
           return null
         }
 
@@ -202,7 +202,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         visited.add(current)
         const dir = path.join(current, "node_modules", pkg)
         if (await exists(path.join(dir, "package.json"))) {
-          log.debug({ pkg, dir }, "resolved module in node_modules hierarchy")
+          log.info({ pkg, dir }, "resolved module in node_modules hierarchy")
           return dir
         }
 
@@ -216,7 +216,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
       // 4. Check root node_modules
       const rootDir = path.join(this.rootDir, "node_modules", pkg)
       if (await exists(path.join(rootDir, "package.json"))) {
-        log.debug({ pkg, dir: rootDir }, "resolved module in root node_modules")
+        log.info({ pkg, dir: rootDir }, "resolved module in root node_modules")
         return rootDir
       }
 
@@ -227,14 +227,14 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         const match = entries.find(e => e.startsWith(`${pkg}-`))
         if (match) {
           const entry = path.join(yarnCache, match)
-          log.debug({ pkg, entry }, "resolved module in yarn cache")
+          log.info({ pkg, entry }, "resolved module in yarn cache")
           return entry
         }
       }
 
       // 6. Not found
       if (isOptionalDependency) {
-        log.debug({ pkg }, "optional dependency not found, returning null")
+        log.info({ pkg }, "optional dependency not found, returning null")
         return null
       }
 
@@ -275,7 +275,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
       for (const [key, value] of Object.entries(tree.dependencies)) {
         if (key === dependencyName) {
-          log.debug({ key, path: value.path }, "returning workspace tree for root dependency")
+          log.info({ key, path: value.path }, "returning workspace tree for root dependency")
           return value
         }
       }
@@ -327,12 +327,12 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         const p = resolvedDep?.path
 
         if (!resolvedDep || !p) {
-          log.debug({ name: dep.name, version }, "cannot find path for dependency")
+          log.info({ name: dep.name, version }, "cannot find path for dependency")
           continue
         }
 
         if (!(await exists(p))) {
-          log.debug({ name: dep.name, version, path: p }, "dependency path does not exist")
+          log.info({ name: dep.name, version, path: p }, "dependency path does not exist")
           continue
         }
 
@@ -408,7 +408,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         if (code === 1 && "npm" === execName.toLowerCase() && args.includes("list")) {
           // This is a known issue with npm list command, it can return code 1 even when the command is "technically" successful
           if (this.installOptions.manager === PM.NPM) {
-            log.debug({ code, stderr }, "`npm list` returned non-zero exit code, but it MIGHT be expected (https://github.com/npm/npm/issues/17624). Check stderr for details.")
+            log.info({ code, stderr }, "`npm list` returned non-zero exit code, but it MIGHT be expected (https://github.com/npm/npm/issues/17624). Check stderr for details.")
           }
           return resolve()
         }
