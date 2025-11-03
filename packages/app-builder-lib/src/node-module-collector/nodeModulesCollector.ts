@@ -153,12 +153,25 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
           dir = path.dirname(dir)
         }
       } catch (err: any) {
-        log.info({ pkg, base, err: err.message }, "standard require.resolve failed")
+        // Special case: if the error is about missing exports but we can find the package.json,
+        // treat it as a success (common for @types packages)
+        if (err.message?.includes('No "exports" main defined')) {
+          // Extract the package.json path from the error message
+          const pkgJsonMatch = err.message.match(/in (.+package\.json)/)
+          if (pkgJsonMatch) {
+            const pkgJsonPath = pkgJsonMatch[1]
+            const dir = path.dirname(pkgJsonPath)
+            if (await exists(pkgJsonPath)) {
+              log.debug({ pkg, dir }, "resolved module via error message (no exports main)")
+              return dir
+            }
+          }
+        }
+
+        log.debug({ pkg, base, err: err.message }, "standard require.resolve failed")
       }
 
       // 2. Handle file: and file:// protocol or pnpm-style virtual paths
-      // Try file: protocol for virtualPath
-      // Try file: protocol for virtualPath
       if (virtualPath?.startsWith("file:")) {
         const filePath = virtualPath.replace(/^file:(\/\/)?/, "")
         const normalizedPath = filePath.replace(/\//g, path.sep)
@@ -180,23 +193,37 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
         candidatePaths.push(path.resolve(this.rootDir, normalizedPath))
 
         // If the path contains .pnpm, also try the non-pnpm version
-        // Extract package name from pnpm path: .pnpm/@types+fs-extra@9.0.13/node_modules/@types/fs-extra -> @types/fs-extra
         const pnpmMatch = normalizedPath.match(/\.pnpm[/\\][^/\\]+[/\\]node_modules[/\\](.+)$/)
         if (pnpmMatch) {
-          const pkgName = pnpmMatch[1].replace(/\\/g, "/") // normalize separators for package name
+          const pkgName = pnpmMatch[1].replace(/\\/g, "/")
+
+          // Try in rootDir
           candidatePaths.push(path.resolve(this.rootDir, "node_modules", pkgName))
-          log.error({ normalizedPath, extractedPkgName: pkgName }, "extracted package name from pnpm path")
+
+          // Walk up from base to find node_modules
+          let current = base
+          const visited = new Set<string>()
+          while (current && !visited.has(current)) {
+            visited.add(current)
+            candidatePaths.push(path.join(current, "node_modules", pkgName))
+            const next = path.dirname(current)
+            if (next === current) break
+            current = next
+          }
+
+          log.debug({ normalizedPath, extractedPkgName: pkgName }, "extracted package name from pnpm path")
         }
 
-        log.error({ pkg, virtualPath, candidatePaths }, "trying to resolve file dependency")
+        log.debug({ pkg, virtualPath, candidatePaths }, "trying to resolve file dependency")
 
         // Try each candidate path
         for (const candidatePath of candidatePaths) {
           try {
-            const resolvedPath = await fs.realpath(candidatePath)
-            // Verify it has a package.json
-            if (await exists(path.join(resolvedPath, "package.json"))) {
-              log.error({ pkg, resolvedPath }, "resolved file dependency")
+            // First check if package.json exists before trying realpath
+            const pkgJsonPath = path.join(candidatePath, "package.json")
+            if (await exists(pkgJsonPath)) {
+              const resolvedPath = await fs.realpath(candidatePath)
+              log.debug({ pkg, resolvedPath }, "resolved file dependency")
               return resolvedPath
             }
           } catch {
@@ -207,13 +234,14 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
 
         // None of the candidates worked
         if (isOptionalDependency) {
-          log.error({ pkg, virtualPath, candidatePaths }, "optional file dependency not found")
+          log.debug({ pkg, virtualPath, candidatePaths }, "optional file dependency not found")
           return null
         }
 
         log.error({ pkg, virtualPath, searchPaths: candidatePaths }, "cannot resolve file dependency")
         throw new Error(`Cannot resolve file dependency ${virtualPath}`)
       }
+
       // 3. Traverse node_modules hierarchy manually
       let current = base
       const visited = new Set<string>()
