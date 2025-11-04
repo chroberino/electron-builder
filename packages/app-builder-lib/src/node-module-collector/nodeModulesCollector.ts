@@ -87,9 +87,7 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
     return retry(
       async () => {
         await this.streamCollectorCommandToJsonFile(command, args, this.rootDir, tempOutputFile)
-
         const shellOutput = await fs.readFile(tempOutputFile, { encoding: "utf8" })
-        log.info({ shellOutput }, "PM list output")
         return await this.parseDependenciesTree(shellOutput)
       },
       {
@@ -162,13 +160,13 @@ export abstract class NodeModulesCollector<ProdDepType extends Dependency<ProdDe
             const pkgJsonPath = pkgJsonMatch[1]
             const dir = path.dirname(pkgJsonPath)
             if (await exists(pkgJsonPath)) {
-              log.debug({ pkg, dir }, "resolved module via error message (no exports main)")
+              log.info({ pkg, dir }, "resolved module via error message (no exports main)")
               return dir
             }
           }
         }
 
-        log.debug({ pkg, base, err: err.message }, "standard require.resolve failed")
+        log.info({ pkg, base, err: err.message }, "standard require.resolve failed")
       }
 
       // 2. Handle file: and file:// protocol or pnpm-style virtual paths

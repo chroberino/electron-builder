@@ -45,7 +45,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     if (tree.dependencies && appName) {
       for (const [key, dep] of Object.entries(tree.dependencies)) {
         if (dep.name === appName) {
-          log.debug({ name: dep.name, path: dep.path }, "skipping root app package from dependency tree")
+          log.info({ name: dep.name, path: dep.path }, "skipping root app package from dependency tree")
           delete tree.dependencies[key]
         }
       }
@@ -135,7 +135,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
     for (const node of tree) {
       const match = node.name.match(/^(.*)@([^@]+)$/)
       if (!match) {
-        log.debug({ name: node.name }, "invalid node name format")
+        log.info({ name: node.name }, "invalid node name format")
         continue
       }
 
@@ -144,7 +144,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
 
       const isShadow = node.shadow && node.color === "dim"
       if (isShadow) {
-        log.debug({ pkgName, version }, "skipping shadow node")
+        log.info({ pkgName, version }, "skipping shadow node")
         continue
       }
 
@@ -169,7 +169,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
         optionalDependencies: {},
       }
 
-      log.debug({ name: pkgName, version }, "+ normalize")
+      log.info({ name: pkgName, version }, "+ normalize")
 
       if (node.children && node.children.length > 0) {
         for (const child of node.children) {
@@ -183,7 +183,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
             continue
           }
 
-          log.debug({ parent: pkgName, childName, childVersion }, "  + normalize child")
+          log.info({ parent: pkgName, childName, childVersion }, "  + normalize child")
           const childDeps = this.normalizeTree([child], seen)
 
           for (const [childDepName, childDep] of Object.entries(childDeps)) {
@@ -235,7 +235,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
           })
         } catch (e) {
           if (treatAsOptional) {
-            log.debug({ pkg: this.cacheKey(value), name: value.name }, "failed to resolve optional dependency, skipping")
+            log.info({ pkg: this.cacheKey(value), name: value.name }, "failed to resolve optional dependency, skipping")
             failedPackages.add(value.name)
             continue
           }
@@ -243,7 +243,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
           // Special case: if this is not a direct root dependency and resolution failed,
           // it might be a transitive dep of an optional package
           if (!isDirectRootDep) {
-            log.debug({ pkg: this.cacheKey(value), name: value.name }, "failed to resolve transitive dependency, treating as optional")
+            log.info({ pkg: this.cacheKey(value), name: value.name }, "failed to resolve transitive dependency, treating as optional")
             failedPackages.add(value.name)
             continue
           }
@@ -254,7 +254,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
 
         // If resolution returned null (optional dependency not found), skip it
         if (!p) {
-          log.debug({ pkg: this.cacheKey(value), name: value.name }, "optional dependency not found, skipping")
+          log.info({ pkg: this.cacheKey(value), name: value.name }, "optional dependency not found, skipping")
           failedPackages.add(value.name)
           continue
         }
@@ -264,7 +264,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
         if (versionMatch) {
           resolvedVersion = versionMatch[1]
           if (resolvedVersion !== value.version) {
-            log.debug({ name: value.name, declared: value.version, resolved: resolvedVersion }, "resolved actual version from path")
+            log.info({ name: value.name, declared: value.version, resolved: resolvedVersion }, "resolved actual version from path")
           }
         }
 
@@ -296,7 +296,7 @@ export class YarnNodeModulesCollector extends NodeModulesCollector<YarnDependenc
       const cleanDependencies = (deps: Record<string, YarnDependency> = {}) => {
         for (const [key, dep] of Object.entries(deps)) {
           if (failedPackages.has(dep.name)) {
-            log.debug({ name: dep.name }, "removing failed package from tree")
+            log.info({ name: dep.name }, "removing failed package from tree")
             delete deps[key]
           } else {
             // Recursively clean children

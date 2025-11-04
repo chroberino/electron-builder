@@ -49,7 +49,7 @@ export class PnpmNodeModulesCollector extends NodeModulesCollector<PnpmDependenc
 
         // Then check if optional dependency path exists
         if (packageJson.optionalDependencies?.[packageName] && !fs.existsSync(dependency.path)) {
-          log.debug({ packageName, version: dependency.version, path: dependency.path }, `optional dependency path doesn't exist`)
+          log.info({ packageName, version: dependency.version, path: dependency.path }, `optional dependency path doesn't exist`)
           return false
         }
 

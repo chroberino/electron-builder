@@ -36,13 +36,19 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
 
   protected async collectAllDependencies(tree: NpmDependency) {
     for (const [, value] of Object.entries(tree.dependencies || {})) {
-      // Skip @types packages - they're type-only and not needed at runtime
-      if (value.name?.startsWith("@types/")) {
-        log.debug({ name: value.name }, "skipping @types package")
+      const name: string | undefined = value.name || undefined
+      if (!name) {
+        log.warn({ value }, "skipping dependency with no name")
         continue
       }
 
-      const { _dependencies = {}, dependencies = {} } = value
+      // Skip @types packages - they're type-only and not needed at runtime
+      if (name.startsWith("@types/")) {
+        log.info({ name }, "skipping @types package")
+        continue
+      }
+
+      const { _dependencies = {}, dependencies = {}, resolved } = value
       const isDuplicateDep = Object.keys(_dependencies).length > 0 && Object.keys(dependencies).length === 0
       if (isDuplicateDep) {
         continue
@@ -53,11 +59,11 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
       }
 
       try {
-        m.path = (await this.resolveModuleDir({ dependency: m, virtualPath: value.resolved }))!
+        m.path = (await this.resolveModuleDir({ dependency: m, virtualPath: resolved }))!
       } catch (err: any) {
         // If we can't resolve it and it's a type-related package, skip it
-        if (value.name.includes("-types") || value.resolved?.includes("@types+")) {
-          log.debug({ name: value.name, err: err.message }, "skipping unresolvable type package")
+        if (name.includes("-types") || resolved?.includes("@types+")) {
+          log.info({ name, err: err.message }, "skipping unresolvable type package")
           continue
         }
         throw err
@@ -71,7 +77,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
     for (const [key, value] of Object.entries(tree.optionalDependencies || {})) {
       // Skip @types packages
       if (key.startsWith("@types/")) {
-        log.debug({ name: key }, "skipping @types optional package")
+        log.info({ name: key }, "skipping @types optional package")
         continue
       }
 
@@ -146,7 +152,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
     const visited = new Set<string>()
 
     const buildFromPackage = async (pkgDir: string): Promise<NpmDependency> => {
-      log.debug({ pkgDir }, "building dependency node from package.json")
+      log.info({ pkgDir }, "building dependency node from package.json")
       const pkgPath = path.join(pkgDir, "package.json")
       const pkg: PackageJson = await readJson(pkgPath)
 

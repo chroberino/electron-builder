@@ -20,7 +20,7 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
   protected async getDependenciesTree(): Promise<NpmDependency> {
     const isPnp = await this.isPnP.value
     if (isPnp) {
-      // log.debug(null, "using Yarn PnP for dependency tree extraction")
+      // log.info(null, "using Yarn PnP for dependency tree extraction")
       // // Yarn PnP
       // // Reference: https://yarnpkg.com/features/pnp
       // // Note: .pnp.cjs is not always in the project root (can be in workspace root instead)
@@ -37,7 +37,7 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
     try {
       return await super.getDependenciesTree(PM.NPM)
     } catch (error: any) {
-      log.debug({ error: error.message }, "unable to process dependency tree, falling back to using manual node_modules traversal for yarn berry")
+      log.info({ error: error.message }, "unable to process dependency tree, falling back to using manual node_modules traversal for yarn berry")
     }
     // Yarn Berry node_modules linker fallback. (Slower due to system ops, so we only use it as a fallback)
     return await this.buildNodeModulesTreeManually(this.rootDir)
@@ -74,7 +74,7 @@ export class YarnBerryNodeModulesCollector extends NpmNodeModulesCollector {
       if (found) {
         return path.join(unpluggedDir, found, "node_modules", pkg)
       }
-      log.debug({ pkg, base, error: error.message }, "failed to resolve module dir, falling back to default resolution")
+      log.info({ pkg, base, error: error.message }, "failed to resolve module dir, falling back to default resolution")
     }
     // Yarn Berry PnP does not use node_modules, so we resolve directly to the package directory.
     const searchPath = path.join(this.rootDir, "node_modules", pkg)
