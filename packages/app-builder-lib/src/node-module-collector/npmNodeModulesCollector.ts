@@ -37,7 +37,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
   protected async collectAllDependencies(tree: NpmDependency) {
     for (const [, value] of Object.entries(tree.dependencies || {})) {
       // Skip @types packages - they're type-only and not needed at runtime
-      if (value.name.startsWith('@types/')) {
+      if (value.name?.startsWith("@types/")) {
         log.debug({ name: value.name }, "skipping @types package")
         continue
       }
@@ -56,7 +56,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
         m.path = (await this.resolveModuleDir({ dependency: m, virtualPath: value.resolved }))!
       } catch (err: any) {
         // If we can't resolve it and it's a type-related package, skip it
-        if (value.name.includes('-types') || value.resolved?.includes('@types+')) {
+        if (value.name.includes("-types") || value.resolved?.includes("@types+")) {
           log.debug({ name: value.name, err: err.message }, "skipping unresolvable type package")
           continue
         }
@@ -70,7 +70,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
     // Collect optional dependencies if they exist
     for (const [key, value] of Object.entries(tree.optionalDependencies || {})) {
       // Skip @types packages
-      if (key.startsWith('@types/')) {
+      if (key.startsWith("@types/")) {
         log.debug({ name: key }, "skipping @types optional package")
         continue
       }
@@ -117,7 +117,7 @@ export class NpmNodeModulesCollector extends NodeModulesCollector<NpmDependency,
     const productionDeps = Object.entries(resolvedDeps)
       .filter(([packageName]) => {
         // Filter out @types packages
-        if (packageName.startsWith('@types/')) {
+        if (packageName.startsWith("@types/")) {
           return false
         }
         return prodDependencies[packageName]
